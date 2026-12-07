@@ -1,0 +1,54 @@
+{
+  "task": "Model 2 Relation & Cardinality Sequence Classification Data Preparation",
+  "tokenizer": "models/tokenizers/distilbert-base-uncased",
+  "entity_marker_tokens": [
+    "[E1]",
+    "[/E1]",
+    "[E2]",
+    "[/E2]"
+  ],
+  "label_list": [
+    "NO_RELATION",
+    "1:1",
+    "1:N",
+    "N:1",
+    "M:N"
+  ],
+  "experimental_draft_smoke_test": true,
+  "total_pairs": 302,
+  "splits": {
+    "train": {
+      "num_pairs": 216,
+      "num_documents": 35,
+      "label_counts": {
+        "1:N": 61,
+        "M:N": 31,
+        "NO_RELATION": 77,
+        "N:1": 40,
+        "1:1": 7
+      }
+    },
+    "validation": {
+      "num_pairs": 46,
+      "num_documents": 8,
+      "label_counts": {
+        "1:N": 17,
+        "NO_RELATION": 13,
+        "N:1": 9,
+        "M:N": 6,
+        "1:1": 1
+      }
+    },
+    "test": {
+      "num_pairs": 40,
+      "num_documents": 7,
+      "label_counts": {
+        "1:N": 10,
+        "N:1": 12,
+        "NO_RELATION": 14,
+        "1:1": 2,
+        "M:N": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+Q1 & Q2 & Q3:-    
+    Entities: Hospital, doctor, department Patient
+    Relations: Hospital -- has -- doctor, Hospital -- has -- department, Doctor -- works in -- department, Patient -- visited -- Hospital, Patient appoints doctor
+    Cardinalities:
+        One Hospital can have many doctors
+        One Hospital can have many departments
+        One department may have many doctors
+        A Doctor looks at many patients
+        A Patient can have many appointments with many doctors
+
+Q4 & 5 &6 &7 &8:-
+    Entities: Pharmacists,Clinic,patients,Prescriptions,Medicines
+    Relations: 
+    Pharmacist -- works in -- Clinic
+    Patient -- visits -- Clinic
+    Patient -- receives -- Prescription
+    Prescription -- contains -- Medicine
+    Pharmacist -- dispenses -- Medicine
+    Cardinalities:
+        One Clinic can have many pharmacists
+        One Clinic can have many patients
+        One Patient can have many prescriptions
+        One Prescription can have many medicines
+        One Pharmacist can dispense many medicines
+    
+
+
+    

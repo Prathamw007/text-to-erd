@@ -1,0 +1,127 @@
+{
+  "task": "Model 2 v2 6-Class Relation & Cardinality Classification",
+  "entity_marker_tokens": [
+    "[E1]",
+    "[/E1]",
+    "[E2]",
+    "[/E2]"
+  ],
+  "label_list": [
+    "NO_RELATION",
+    "1:1",
+    "1:N",
+    "N:1",
+    "M:N",
+    "UNKNOWN"
+  ],
+  "experimental_draft_smoke_test": true,
+  "total_documents": 150,
+  "total_pairs": 586,
+  "splits": {
+    "train": {
+      "num_pairs": 419,
+      "num_documents": 109,
+      "domains": [
+        "aviation",
+        "banking",
+        "booking",
+        "climate_science",
+        "construction",
+        "cybersecurity",
+        "e-commerce",
+        "employee_management",
+        "energy_grid",
+        "event_management",
+        "film_production",
+        "gaming",
+        "healthcare",
+        "insurance",
+        "inventory",
+        "journalism",
+        "legal",
+        "library",
+        "logistics",
+        "manufacturing",
+        "museums",
+        "nonprofit",
+        "public_transit",
+        "real_estate",
+        "restaurant",
+        "smart_home",
+        "space_operations",
+        "sports_league",
+        "telecommunications",
+        "tourism",
+        "university",
+        "veterinary"
+      ],
+      "label_counts": {
+        "1:N": 103,
+        "NO_RELATION": 102,
+        "N:1": 93,
+        "M:N": 67,
+        "UNKNOWN": 16,
+        "1:1": 38
+      }
+    },
+    "validation": {
+      "num_pairs": 78,
+      "num_documents": 19,
+      "domains": [
+        "aviation",
+        "climate_science",
+        "construction",
+        "cybersecurity",
+        "e-commerce",
+        "energy_grid",
+        "event_management",
+        "film_production",
+        "inventory",
+        "library",
+        "logistics",
+        "manufacturing",
+        "museums",
+        "space_operations",
+        "university",
+        "veterinary"
+      ],
+      "label_counts": {
+        "1:N": 16,
+        "NO_RELATION": 22,
+        "N:1": 15,
+        "M:N": 10,
+        "1:1": 11,
+        "UNKNOWN": 4
+      }
+    },
+    "test": {
+      "num_pairs": 89,
+      "num_documents": 22,
+      "domains": [
+        "fitness_gym",
+        "hospital",
+        "music_streaming",
+        "podcast_publishing",
+        "ride_sharing",
+        "smart_agriculture"
+      ],
+      "label_counts": {
+        "1:N": 22,
+        "NO_RELATION": 16,
+        "N:1": 18,
+        "M:N": 15,
+        "1:1": 11,
+        "UNKNOWN": 7
+      }
+    }
+  },
+  "split_strategy": "unseen_domain_holdout",
+  "held_out_domains": [
+    "hospital",
+    "ride_sharing",
+    "music_streaming",
+    "smart_agriculture",
+    "podcast_publishing",
+    "fitness_gym"
+  ]
+}

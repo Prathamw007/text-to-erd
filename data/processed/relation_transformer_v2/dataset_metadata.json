@@ -1,0 +1,138 @@
+{
+  "task": "Model 2 v2 6-Class Relation & Cardinality Classification",
+  "entity_marker_tokens": [
+    "[E1]",
+    "[/E1]",
+    "[E2]",
+    "[/E2]"
+  ],
+  "label_list": [
+    "NO_RELATION",
+    "1:1",
+    "1:N",
+    "N:1",
+    "M:N",
+    "UNKNOWN"
+  ],
+  "experimental_draft_smoke_test": true,
+  "total_documents": 150,
+  "total_pairs": 586,
+  "splits": {
+    "train": {
+      "num_pairs": 434,
+      "num_documents": 105,
+      "domains": [
+        "aviation",
+        "banking",
+        "booking",
+        "climate_science",
+        "construction",
+        "cybersecurity",
+        "e-commerce",
+        "employee_management",
+        "energy_grid",
+        "event_management",
+        "film_production",
+        "fitness_gym",
+        "gaming",
+        "healthcare",
+        "hospital",
+        "insurance",
+        "inventory",
+        "journalism",
+        "legal",
+        "library",
+        "logistics",
+        "manufacturing",
+        "museums",
+        "music_streaming",
+        "nonprofit",
+        "podcast_publishing",
+        "public_transit",
+        "real_estate",
+        "restaurant",
+        "ride_sharing",
+        "smart_agriculture",
+        "smart_home",
+        "space_operations",
+        "sports_league",
+        "telecommunications",
+        "tourism",
+        "university",
+        "veterinary"
+      ],
+      "label_counts": {
+        "N:1": 109,
+        "UNKNOWN": 8,
+        "NO_RELATION": 117,
+        "M:N": 72,
+        "1:1": 22,
+        "1:N": 106
+      }
+    },
+    "validation": {
+      "num_pairs": 72,
+      "num_documents": 22,
+      "domains": [
+        "banking",
+        "construction",
+        "e-commerce",
+        "energy_grid",
+        "film_production",
+        "fitness_gym",
+        "gaming",
+        "logistics",
+        "museums",
+        "music_streaming",
+        "nonprofit",
+        "podcast_publishing",
+        "ride_sharing",
+        "smart_agriculture",
+        "smart_home",
+        "space_operations",
+        "tourism",
+        "veterinary"
+      ],
+      "label_counts": {
+        "1:1": 19,
+        "UNKNOWN": 9,
+        "1:N": 17,
+        "NO_RELATION": 11,
+        "N:1": 8,
+        "M:N": 8
+      }
+    },
+    "test": {
+      "num_pairs": 80,
+      "num_documents": 23,
+      "domains": [
+        "aviation",
+        "construction",
+        "cybersecurity",
+        "e-commerce",
+        "film_production",
+        "fitness_gym",
+        "healthcare",
+        "insurance",
+        "journalism",
+        "manufacturing",
+        "music_streaming",
+        "nonprofit",
+        "podcast_publishing",
+        "real_estate",
+        "smart_agriculture",
+        "space_operations",
+        "telecommunications"
+      ],
+      "label_counts": {
+        "1:1": 19,
+        "M:N": 12,
+        "UNKNOWN": 10,
+        "N:1": 9,
+        "1:N": 18,
+        "NO_RELATION": 12
+      }
+    }
+  },
+  "split_strategy": "stratified_by_document_70_15_15"
+}

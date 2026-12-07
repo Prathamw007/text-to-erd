@@ -1,0 +1,142 @@
+{
+  "task": "Model 1 BIO Token Classification Data Preparation",
+  "tokenizer": "models/tokenizers/distilbert-base-uncased",
+  "label_list": [
+    "O",
+    "B-ENTITY",
+    "I-ENTITY",
+    "B-ATTR",
+    "I-ATTR"
+  ],
+  "ignore_index": -100,
+  "seed": 42,
+  "experimental_draft_smoke_test": true,
+  "warning": "Contains synthetic_draft / draft_unverified records. For pipeline verification and experimental smoke-testing only.",
+  "total_documents": 50,
+  "splits": {
+    "train": {
+      "num_documents": 35,
+      "doc_ids": [
+        "pilot_002",
+        "exp_006",
+        "exp_039",
+        "exp_009",
+        "exp_017",
+        "exp_001",
+        "pilot_009",
+        "pilot_007",
+        "exp_036",
+        "exp_029",
+        "exp_021",
+        "exp_004",
+        "exp_010",
+        "pilot_004",
+        "exp_025",
+        "exp_024",
+        "exp_008",
+        "exp_007",
+        "exp_015",
+        "exp_011",
+        "exp_032",
+        "exp_038",
+        "exp_023",
+        "pilot_001",
+        "exp_027",
+        "exp_037",
+        "exp_035",
+        "exp_040",
+        "exp_005",
+        "exp_031",
+        "exp_002",
+        "exp_016",
+        "exp_022",
+        "exp_033",
+        "pilot_003"
+      ],
+      "domains": {
+        "banking": 2,
+        "booking": 2,
+        "e-commerce": 4,
+        "employee_management": 1,
+        "event_management": 3,
+        "healthcare": 4,
+        "hospital": 2,
+        "insurance": 3,
+        "inventory": 3,
+        "library": 2,
+        "logistics": 3,
+        "restaurant": 3,
+        "university": 3
+      },
+      "annotation_statuses": {
+        "draft_unverified": 35
+      },
+      "token_label_counts": {
+        "O": 767,
+        "B-ENTITY": 275,
+        "I-ENTITY": 204,
+        "B-ATTR": 185,
+        "I-ATTR": 192
+      }
+    },
+    "validation": {
+      "num_documents": 8,
+      "doc_ids": [
+        "pilot_008",
+        "exp_003",
+        "exp_013",
+        "exp_034",
+        "pilot_005",
+        "exp_018",
+        "exp_014",
+        "exp_019"
+      ],
+      "domains": {
+        "banking": 1,
+        "booking": 2,
+        "insurance": 1,
+        "library": 2,
+        "university": 2
+      },
+      "annotation_statuses": {
+        "draft_unverified": 8
+      },
+      "token_label_counts": {
+        "B-ENTITY": 65,
+        "O": 188,
+        "I-ENTITY": 37,
+        "B-ATTR": 47,
+        "I-ATTR": 47
+      }
+    },
+    "test": {
+      "num_documents": 7,
+      "doc_ids": [
+        "pilot_006",
+        "pilot_010",
+        "exp_028",
+        "exp_030",
+        "exp_012",
+        "exp_020",
+        "exp_026"
+      ],
+      "domains": {
+        "banking": 1,
+        "booking": 2,
+        "e-commerce": 1,
+        "employee_management": 2,
+        "logistics": 1
+      },
+      "annotation_statuses": {
+        "draft_unverified": 7
+      },
+      "token_label_counts": {
+        "O": 162,
+        "B-ENTITY": 54,
+        "I-ENTITY": 36,
+        "B-ATTR": 43,
+        "I-ATTR": 40
+      }
+    }
+  }
+}

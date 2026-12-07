@@ -1,0 +1,511 @@
+{
+  "gold_stem_collisions": {},
+  "candidate_stem_collisions": {
+    "Camperplus": {
+      "activ": [
+        "activities",
+        "activity"
+      ],
+      "camp group": [
+        "camp group",
+        "camp groups"
+      ],
+      "camp worker": [
+        "camp worker",
+        "camp workers"
+      ],
+      "camper": [
+        "camper",
+        "campers"
+      ],
+      "consent form": [
+        "consent form",
+        "consent forms"
+      ],
+      "counselor": [
+        "counselor",
+        "counselors"
+      ],
+      "event": [
+        "event",
+        "events"
+      ],
+      "form": [
+        "form",
+        "forms"
+      ],
+      "group": [
+        "group",
+        "groups"
+      ],
+      "manag": [
+        "management",
+        "manager"
+      ],
+      "parent": [
+        "parent",
+        "parents"
+      ],
+      "schedul": [
+        "schedule",
+        "schedules"
+      ],
+      "worker": [
+        "worker",
+        "workers"
+      ],
+      "year": [
+        "year",
+        "years"
+      ]
+    },
+    "Fish&Chips": {
+      "custom": [
+        "customer",
+        "customers"
+      ],
+      "employe": [
+        "employee",
+        "employees"
+      ],
+      "minut": [
+        "minute",
+        "minutes"
+      ],
+      "order": [
+        "order",
+        "ordering",
+        "orders"
+      ],
+      "order process": [
+        "order process",
+        "ordering process"
+      ],
+      "price": [
+        "price",
+        "prices"
+      ],
+      "product": [
+        "product",
+        "products"
+      ],
+      "tip": [
+        "tip",
+        "tips"
+      ],
+      "type": [
+        "type",
+        "types"
+      ]
+    },
+    "Grocery": {
+      "applic": [
+        "applicant",
+        "application"
+      ],
+      "complaint": [
+        "complaint",
+        "complaints"
+      ],
+      "contract": [
+        "contract",
+        "contracts"
+      ],
+      "employ": [
+        "employer",
+        "employment"
+      ],
+      "employe": [
+        "employee",
+        "employees"
+      ],
+      "manag": [
+        "management",
+        "manager"
+      ],
+      "notif": [
+        "notification",
+        "notifications"
+      ],
+      "payment": [
+        "payment",
+        "payments"
+      ],
+      "problem": [
+        "problem",
+        "problems"
+      ],
+      "salari statement": [
+        "salary statement",
+        "salary statements"
+      ],
+      "schedul": [
+        "schedule",
+        "scheduling"
+      ],
+      "statement": [
+        "statement",
+        "statements"
+      ],
+      "work": [
+        "work",
+        "working"
+      ],
+      "work hour": [
+        "work hours",
+        "working hours"
+      ]
+    },
+    "Planningpoker": {
+      "card": [
+        "card",
+        "cards"
+      ],
+      "date": [
+        "date",
+        "dates"
+      ],
+      "develop": [
+        "developer",
+        "developers"
+      ],
+      "draw": [
+        "draw",
+        "draws"
+      ],
+      "estim": [
+        "estimate",
+        "estimates"
+      ],
+      "estimator": [
+        "estimator",
+        "estimators"
+      ],
+      "game": [
+        "game",
+        "games"
+      ],
+      "item": [
+        "item",
+        "items"
+      ],
+      "page": [
+        "page",
+        "pages"
+      ],
+      "particip": [
+        "participant",
+        "participants"
+      ],
+      "round": [
+        "round",
+        "rounds"
+      ],
+      "team": [
+        "team",
+        "teams"
+      ],
+      "time": [
+        "time",
+        "times"
+      ],
+      "url": [
+        "url",
+        "urls"
+      ]
+    },
+    "Recycling": {
+      "account": [
+        "account",
+        "accountant"
+      ],
+      "activ": [
+        "activities",
+        "activity"
+      ],
+      "case": [
+        "case",
+        "cases"
+      ],
+      "center": [
+        "center",
+        "centers"
+      ],
+      "employe": [
+        "employee",
+        "employees"
+      ],
+      "facil": [
+        "facilities",
+        "facility"
+      ],
+      "map": [
+        "map",
+        "maps"
+      ],
+      "materi": [
+        "material",
+        "materials"
+      ],
+      "neighbourhood": [
+        "neighbourhood",
+        "neighbourhoods"
+      ],
+      "recycl center": [
+        "recycling center",
+        "recycling centers"
+      ],
+      "recycl facil": [
+        "recycling facilities",
+        "recycling facility"
+      ],
+      "schedul": [
+        "schedule",
+        "schedules"
+      ],
+      "site": [
+        "site",
+        "sites"
+      ],
+      "stuff": [
+        "stuff",
+        "stuffs"
+      ],
+      "type": [
+        "type",
+        "types"
+      ],
+      "user": [
+        "user",
+        "users"
+      ],
+      "websit": [
+        "website",
+        "websites"
+      ]
+    },
+    "School": {
+      "absenc form": [
+        "absence form",
+        "absence forms"
+      ],
+      "administr": [
+        "administrator",
+        "administrators"
+      ],
+      "answer": [
+        "answer",
+        "answers"
+      ],
+      "assign": [
+        "assignment",
+        "assignments"
+      ],
+      "class": [
+        "class",
+        "classes"
+      ],
+      "date": [
+        "date",
+        "dates"
+      ],
+      "detail": [
+        "detail",
+        "details"
+      ],
+      "form": [
+        "form",
+        "forms"
+      ],
+      "grade": [
+        "grade",
+        "grades"
+      ],
+      "guardian": [
+        "guardian",
+        "guardians"
+      ],
+      "learn modul": [
+        "learning module",
+        "learning modules"
+      ],
+      "mentor": [
+        "mentor",
+        "mentors"
+      ],
+      "messag": [
+        "message",
+        "messages"
+      ],
+      "modul": [
+        "module",
+        "modules"
+      ],
+      "page": [
+        "page",
+        "pages"
+      ],
+      "question": [
+        "question",
+        "questions"
+      ],
+      "schedul": [
+        "schedule",
+        "schedules"
+      ],
+      "student": [
+        "student",
+        "students"
+      ],
+      "submiss": [
+        "submission",
+        "submissions"
+      ],
+      "teacher": [
+        "teacher",
+        "teachers"
+      ],
+      "time": [
+        "time",
+        "times"
+      ],
+      "user": [
+        "user",
+        "users"
+      ],
+      "year": [
+        "year",
+        "years"
+      ]
+    },
+    "Sports": {
+      "book": [
+        "book",
+        "booking",
+        "bookings"
+      ],
+      "custom": [
+        "customer",
+        "customers"
+      ],
+      "fine": [
+        "fine",
+        "fines"
+      ],
+      "lesson": [
+        "lesson",
+        "lessons"
+      ],
+      "notif": [
+        "notification",
+        "notifications"
+      ],
+      "room": [
+        "room",
+        "rooms"
+      ],
+      "session": [
+        "session",
+        "sessions"
+      ],
+      "spot": [
+        "spot",
+        "spots"
+      ],
+      "time": [
+        "time",
+        "times"
+      ],
+      "train session": [
+        "training session",
+        "training sessions"
+      ]
+    },
+    "Supermarket": {
+      "custom": [
+        "customer",
+        "customers"
+      ],
+      "deliveri": [
+        "deliveries",
+        "delivery"
+      ],
+      "discount": [
+        "discount",
+        "discounts"
+      ],
+      "meal": [
+        "meal",
+        "meals"
+      ],
+      "product": [
+        "product",
+        "products"
+      ],
+      "recip": [
+        "recipe",
+        "recipes"
+      ]
+    },
+    "Ticket": {
+      "artist": [
+        "artist",
+        "artists"
+      ],
+      "event": [
+        "event",
+        "events"
+      ],
+      "order": [
+        "order",
+        "orders"
+      ],
+      "platform": [
+        "platform",
+        "platforms"
+      ],
+      "purchas": [
+        "purchase",
+        "purchasing"
+      ],
+      "resel": [
+        "reseller",
+        "resellers",
+        "reselling"
+      ],
+      "result": [
+        "result",
+        "results"
+      ],
+      "search result": [
+        "search result",
+        "search results"
+      ],
+      "seat": [
+        "seating",
+        "seats"
+      ],
+      "ticket": [
+        "ticket",
+        "tickets"
+      ],
+      "type": [
+        "type",
+        "types"
+      ],
+      "user": [
+        "user",
+        "users"
+      ],
+      "visitor": [
+        "visitor",
+        "visitors"
+      ]
+    }
+  },
+  "match_type_counts": {
+    "unmatched": 922,
+    "exact_normalized": 88,
+    "stemmed_match": 58
+  }
+}

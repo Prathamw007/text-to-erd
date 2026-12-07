@@ -1,0 +1,47 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS & Editor Artifacts
+.DS_Store
+*.swp
+*.swo
+
+# Large Model Checkpoints & Tokenizers (back up separately / Git LFS later)
+models/**/*.safetensors
+models/**/*.bin
+models/**/*.pt
+models/**/*.pth
+models/**/*.ckpt
+models/**/*.joblib
+models/**/*.pickle
+models/**/*.pkl
+models/tokenizers/
+
+# External Raw Repositories & Large/Quarantined Third-Party Raw Data
+data/raw/
+data/external_candidates/raw_repos/
+
+# Temporary Scratch, Bundles & Processed Binary Caches
+scratch/
+*.zip
+*.pickle
+*.pkl

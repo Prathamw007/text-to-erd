@@ -1,0 +1,350 @@
+{
+  "model_name": "distilbert-base-uncased",
+  "device": "cpu",
+  "experimental_draft_smoke_test": true,
+  "hyperparameters": {
+    "epochs": 10,
+    "batch_size": 16,
+    "learning_rate": 5e-05,
+    "weight_decay": 0.01,
+    "seed": 42,
+    "class_weight_mode": "sqrt_balanced",
+    "label_list": [
+      "NO_RELATION",
+      "1:1",
+      "1:N",
+      "N:1",
+      "M:N",
+      "UNKNOWN"
+    ],
+    "class_weights": [
+      0.7863,
+      1.8133,
+      0.8261,
+      0.8146,
+      1.0023,
+      3.0069
+    ]
+  },
+  "best_epoch": 8,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.7321,
+      "val_loss": 1.887,
+      "val_macro_f1": 0.1345,
+      "val_accuracy": 0.25
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.4827,
+      "val_loss": 1.6997,
+      "val_macro_f1": 0.4356,
+      "val_accuracy": 0.5417
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.2326,
+      "val_loss": 1.6158,
+      "val_macro_f1": 0.5539,
+      "val_accuracy": 0.6111
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.9058,
+      "val_loss": 0.9303,
+      "val_macro_f1": 0.6984,
+      "val_accuracy": 0.7083
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6963,
+      "val_loss": 0.9484,
+      "val_macro_f1": 0.6923,
+      "val_accuracy": 0.7083
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5044,
+      "val_loss": 0.878,
+      "val_macro_f1": 0.6944,
+      "val_accuracy": 0.7083
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.3597,
+      "val_loss": 0.8097,
+      "val_macro_f1": 0.7094,
+      "val_accuracy": 0.7222
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.2491,
+      "val_loss": 0.8338,
+      "val_macro_f1": 0.7106,
+      "val_accuracy": 0.7222
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.1734,
+      "val_loss": 0.939,
+      "val_macro_f1": 0.6961,
+      "val_accuracy": 0.7083
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.1453,
+      "val_loss": 0.9359,
+      "val_macro_f1": 0.6844,
+      "val_accuracy": 0.6944
+    }
+  ],
+  "best_validation_metrics": {
+    "accuracy": 0.7222,
+    "macro_precision": 0.724,
+    "macro_recall": 0.7084,
+    "macro_f1": 0.7106,
+    "per_class": {
+      "NO_RELATION": {
+        "precision": 0.7273,
+        "recall": 0.7273,
+        "f1": 0.7273,
+        "support": 11
+      },
+      "1:1": {
+        "precision": 0.8333,
+        "recall": 0.7895,
+        "f1": 0.8108,
+        "support": 19
+      },
+      "1:N": {
+        "precision": 0.6667,
+        "recall": 0.7059,
+        "f1": 0.6857,
+        "support": 17
+      },
+      "N:1": {
+        "precision": 0.5455,
+        "recall": 0.75,
+        "f1": 0.6316,
+        "support": 8
+      },
+      "M:N": {
+        "precision": 0.5714,
+        "recall": 0.5,
+        "f1": 0.5333,
+        "support": 8
+      },
+      "UNKNOWN": {
+        "precision": 1.0,
+        "recall": 0.7778,
+        "f1": 0.875,
+        "support": 9
+      }
+    },
+    "confusion_matrix": [
+      [
+        8,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        15,
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        12,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        6,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        2,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        7
+      ]
+    ],
+    "loss": 0.8338,
+    "threshold_sweep": [
+      {
+        "threshold": 0.25,
+        "kept": 72,
+        "total": 72,
+        "coverage": 1.0,
+        "precision_on_kept": 0.7222
+      },
+      {
+        "threshold": 0.3,
+        "kept": 71,
+        "total": 72,
+        "coverage": 0.9861,
+        "precision_on_kept": 0.7324
+      },
+      {
+        "threshold": 0.35,
+        "kept": 71,
+        "total": 72,
+        "coverage": 0.9861,
+        "precision_on_kept": 0.7324
+      },
+      {
+        "threshold": 0.4,
+        "kept": 71,
+        "total": 72,
+        "coverage": 0.9861,
+        "precision_on_kept": 0.7324
+      },
+      {
+        "threshold": 0.45,
+        "kept": 71,
+        "total": 72,
+        "coverage": 0.9861,
+        "precision_on_kept": 0.7324
+      },
+      {
+        "threshold": 0.5,
+        "kept": 71,
+        "total": 72,
+        "coverage": 0.9861,
+        "precision_on_kept": 0.7324
+      },
+      {
+        "threshold": 0.55,
+        "kept": 70,
+        "total": 72,
+        "coverage": 0.9722,
+        "precision_on_kept": 0.7429
+      },
+      {
+        "threshold": 0.6,
+        "kept": 69,
+        "total": 72,
+        "coverage": 0.9583,
+        "precision_on_kept": 0.7536
+      }
+    ]
+  },
+  "test_metrics": {
+    "accuracy": 0.7375,
+    "macro_precision": 0.749,
+    "macro_recall": 0.7274,
+    "macro_f1": 0.7227,
+    "per_class": {
+      "NO_RELATION": {
+        "precision": 0.625,
+        "recall": 0.4167,
+        "f1": 0.5,
+        "support": 12
+      },
+      "1:1": {
+        "precision": 0.9412,
+        "recall": 0.8421,
+        "f1": 0.8889,
+        "support": 19
+      },
+      "1:N": {
+        "precision": 0.8235,
+        "recall": 0.7778,
+        "f1": 0.8,
+        "support": 18
+      },
+      "N:1": {
+        "precision": 0.4118,
+        "recall": 0.7778,
+        "f1": 0.5385,
+        "support": 9
+      },
+      "M:N": {
+        "precision": 0.6923,
+        "recall": 0.75,
+        "f1": 0.72,
+        "support": 12
+      },
+      "UNKNOWN": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "support": 10
+      }
+    },
+    "confusion_matrix": [
+      [
+        5,
+        0,
+        2,
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        16,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        14,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        7,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        8
+      ]
+    ],
+    "loss": 0.7775
+  }
+}

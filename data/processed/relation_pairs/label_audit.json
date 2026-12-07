@@ -1,0 +1,420 @@
+{
+  "total_pairs": 730,
+  "total_csv_target_pos": 125,
+  "total_broad_target_pos": 135,
+  "total_strict_target_pos": 43,
+  "total_csv_vs_broad_diffs": 40,
+  "per_project": {
+    "camperplus": {
+      "total_pairs": 171,
+      "csv_target_pos": 34,
+      "broad_target_pos": 41,
+      "strict_target_pos": 17,
+      "csv_vs_broad_diffs": 13
+    },
+    "datahub": {
+      "total_pairs": 78,
+      "csv_target_pos": 16,
+      "broad_target_pos": 17,
+      "strict_target_pos": 7,
+      "csv_vs_broad_diffs": 3
+    },
+    "frictionless": {
+      "total_pairs": 136,
+      "csv_target_pos": 16,
+      "broad_target_pos": 18,
+      "strict_target_pos": 2,
+      "csv_vs_broad_diffs": 4
+    },
+    "planningpoker": {
+      "total_pairs": 28,
+      "csv_target_pos": 14,
+      "broad_target_pos": 14,
+      "strict_target_pos": 6,
+      "csv_vs_broad_diffs": 4
+    },
+    "recycling": {
+      "total_pairs": 36,
+      "csv_target_pos": 9,
+      "broad_target_pos": 8,
+      "strict_target_pos": 3,
+      "csv_vs_broad_diffs": 3
+    },
+    "unibath": {
+      "total_pairs": 91,
+      "csv_target_pos": 13,
+      "broad_target_pos": 14,
+      "strict_target_pos": 2,
+      "csv_vs_broad_diffs": 3
+    },
+    "zooniverse": {
+      "total_pairs": 190,
+      "csv_target_pos": 23,
+      "broad_target_pos": 23,
+      "strict_target_pos": 6,
+      "csv_vs_broad_diffs": 10
+    }
+  },
+  "csv_vs_broad_diff_examples": [
+    {
+      "project": "camperplus",
+      "name_a": "camp",
+      "name_b": "feedback",
+      "csv_target": 1,
+      "annotator_target_mean": 2.333333,
+      "target_reconciled_broad": 0,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "camperplus",
+      "name_a": "camp",
+      "name_b": "consent form",
+      "csv_target": 1,
+      "annotator_target_mean": 3.0,
+      "target_reconciled_broad": 0,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "camperplus",
+      "name_a": "camp",
+      "name_b": "behavior",
+      "csv_target": 1,
+      "annotator_target_mean": 3.0,
+      "target_reconciled_broad": 0,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "camperplus",
+      "name_a": "schedul",
+      "name_b": "camper",
+      "csv_target": 0,
+      "annotator_target_mean": 1.666667,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "camperplus",
+      "name_a": "facil",
+      "name_b": "event",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "camperplus",
+      "name_a": "activ",
+      "name_b": "staff memb",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "camperplus",
+      "name_a": "facil",
+      "name_b": "activ",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "camperplus",
+      "name_a": "task",
+      "name_b": "schedul",
+      "csv_target": 0,
+      "annotator_target_mean": 1.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 1
+    },
+    {
+      "project": "camperplus",
+      "name_a": "parent",
+      "name_b": "consent form",
+      "csv_target": 0,
+      "annotator_target_mean": 1.666667,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "camperplus",
+      "name_a": "camp",
+      "name_b": "activ",
+      "csv_target": 0,
+      "annotator_target_mean": 1.666667,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "camperplus",
+      "name_a": "activ",
+      "name_b": "event",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "camperplus",
+      "name_a": "camper",
+      "name_b": "event",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "camperplus",
+      "name_a": "staff memb",
+      "name_b": "camper",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "datahub",
+      "name_a": "consum",
+      "name_b": "data",
+      "csv_target": 1,
+      "annotator_target_mean": 2.333333,
+      "target_reconciled_broad": 0,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "datahub",
+      "name_a": "billing system",
+      "name_b": "site deploy",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "datahub",
+      "name_a": "site deploy",
+      "name_b": "configuration paramet",
+      "csv_target": 0,
+      "annotator_target_mean": 1.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 1
+    },
+    {
+      "project": "frictionless",
+      "name_a": "ckan",
+      "name_b": "github",
+      "csv_target": 1,
+      "annotator_target_mean": 2.333333,
+      "target_reconciled_broad": 0,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "frictionless",
+      "name_a": "github",
+      "name_b": "dataset",
+      "csv_target": 0,
+      "annotator_target_mean": 1.666667,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "frictionless",
+      "name_a": "data packag",
+      "name_b": "github",
+      "csv_target": 0,
+      "annotator_target_mean": 1.666667,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "frictionless",
+      "name_a": "stata",
+      "name_b": "visual",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "planningpoker",
+      "name_a": "account",
+      "name_b": "game",
+      "csv_target": 1,
+      "annotator_target_mean": 2.666667,
+      "target_reconciled_broad": 0,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "planningpoker",
+      "name_a": "round",
+      "name_b": "estimator",
+      "csv_target": 1,
+      "annotator_target_mean": 2.333333,
+      "target_reconciled_broad": 0,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "planningpoker",
+      "name_a": "estimator",
+      "name_b": "game",
+      "csv_target": 0,
+      "annotator_target_mean": 1.666667,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "planningpoker",
+      "name_a": "game",
+      "name_b": "team",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "recycling",
+      "name_a": "user",
+      "name_b": "websit",
+      "csv_target": 1,
+      "annotator_target_mean": 2.666667,
+      "target_reconciled_broad": 0,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "recycling",
+      "name_a": "map",
+      "name_b": "user",
+      "csv_target": 1,
+      "annotator_target_mean": 2.666667,
+      "target_reconciled_broad": 0,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "recycling",
+      "name_a": "user",
+      "name_b": "donation cent",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "unibath",
+      "name_a": "archiv",
+      "name_b": "research",
+      "csv_target": 1,
+      "annotator_target_mean": 2.666667,
+      "target_reconciled_broad": 0,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "unibath",
+      "name_a": "virtual research environ",
+      "name_b": "dataset",
+      "csv_target": 0,
+      "annotator_target_mean": 1.666667,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "unibath",
+      "name_a": "research",
+      "name_b": "metadata",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "zooniverse",
+      "name_a": "video",
+      "name_b": "area",
+      "csv_target": 1,
+      "annotator_target_mean": 2.666667,
+      "target_reconciled_broad": 0,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "zooniverse",
+      "name_a": "user",
+      "name_b": "product",
+      "csv_target": 1,
+      "annotator_target_mean": 2.666667,
+      "target_reconciled_broad": 0,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "zooniverse",
+      "name_a": "user",
+      "name_b": "music",
+      "csv_target": 1,
+      "annotator_target_mean": 2.333333,
+      "target_reconciled_broad": 0,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "zooniverse",
+      "name_a": "user",
+      "name_b": "ringback ton",
+      "csv_target": 1,
+      "annotator_target_mean": 2.333333,
+      "target_reconciled_broad": 0,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "zooniverse",
+      "name_a": "user",
+      "name_b": "point of interest",
+      "csv_target": 1,
+      "annotator_target_mean": 2.333333,
+      "target_reconciled_broad": 0,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "zooniverse",
+      "name_a": "imag",
+      "name_b": "content identif",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "zooniverse",
+      "name_a": "video",
+      "name_b": "topic",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "zooniverse",
+      "name_a": "video",
+      "name_b": "content identif",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "zooniverse",
+      "name_a": "annot",
+      "name_b": "video",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    },
+    {
+      "project": "zooniverse",
+      "name_a": "content identif",
+      "name_b": "pictur",
+      "csv_target": 0,
+      "annotator_target_mean": 2.0,
+      "target_reconciled_broad": 1,
+      "target_reconciled_strict": 0
+    }
+  ]
+}

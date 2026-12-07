@@ -1,0 +1,74 @@
+{
+  "total_pairs": 730,
+  "total_projects": 7,
+  "per_project": {
+    "camperplus": {
+      "total": 171,
+      "broad_pos": 41,
+      "broad_neg": 130,
+      "disagreement": 36,
+      "cooccurring": 59,
+      "unanimous_cooccurring_pos": 23,
+      "unanimous_cooccurring_neg": 13
+    },
+    "datahub": {
+      "total": 78,
+      "broad_pos": 17,
+      "broad_neg": 61,
+      "disagreement": 17,
+      "cooccurring": 45,
+      "unanimous_cooccurring_pos": 10,
+      "unanimous_cooccurring_neg": 20
+    },
+    "frictionless": {
+      "total": 136,
+      "broad_pos": 18,
+      "broad_neg": 118,
+      "disagreement": 15,
+      "cooccurring": 68,
+      "unanimous_cooccurring_pos": 16,
+      "unanimous_cooccurring_neg": 37
+    },
+    "planningpoker": {
+      "total": 28,
+      "broad_pos": 14,
+      "broad_neg": 14,
+      "disagreement": 11,
+      "cooccurring": 20,
+      "unanimous_cooccurring_pos": 7,
+      "unanimous_cooccurring_neg": 3
+    },
+    "recycling": {
+      "total": 36,
+      "broad_pos": 8,
+      "broad_neg": 28,
+      "disagreement": 11,
+      "cooccurring": 13,
+      "unanimous_cooccurring_pos": 6,
+      "unanimous_cooccurring_neg": 2
+    },
+    "unibath": {
+      "total": 91,
+      "broad_pos": 14,
+      "broad_neg": 77,
+      "disagreement": 14,
+      "cooccurring": 30,
+      "unanimous_cooccurring_pos": 9,
+      "unanimous_cooccurring_neg": 7
+    },
+    "zooniverse": {
+      "total": 190,
+      "broad_pos": 23,
+      "broad_neg": 167,
+      "disagreement": 37,
+      "cooccurring": 69,
+      "unanimous_cooccurring_pos": 10,
+      "unanimous_cooccurring_neg": 29
+    }
+  },
+  "recommended_sentence_level_subset": {
+    "cooccurring_pairs": 304,
+    "unanimous_cooccurring_pos": 81,
+    "unanimous_cooccurring_neg": 111
+  }
+}

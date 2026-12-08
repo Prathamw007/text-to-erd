@@ -22,7 +22,7 @@ from src.ml.relation_transformer.data_preparation import (
 )
 
 DEFAULT_NER_MODEL_DIR = Path("models/ner_distilbert_smoke/best_model")
-DEFAULT_REL_MODEL_DIR = Path("models/relation_distilbert_smoke/best_model")
+DEFAULT_REL_MODEL_DIR = Path("models/relation_distilbert_v2/best_model")
 
 
 def _is_identifier_context(raw_text: str, start_char: int, attr_text: str) -> bool:
@@ -44,7 +44,7 @@ class TextToERDPipeline:
         ner_model_dir: Path = DEFAULT_NER_MODEL_DIR,
         rel_model_dir: Path = DEFAULT_REL_MODEL_DIR,
         spacy_model_name: str = "en_core_web_sm",
-        rel_confidence_threshold: float = 0.45,
+        rel_confidence_threshold: float = 0.55,
     ) -> None:
         if not ner_model_dir.exists():
             raise FileNotFoundError(
@@ -54,7 +54,7 @@ class TextToERDPipeline:
         if not rel_model_dir.exists():
             raise FileNotFoundError(
                 f"Model 2 checkpoint not found at {rel_model_dir}. "
-                "Please unzip relation_distilbert_smoke_best.zip into models/relation_distilbert_smoke/."
+                "Please place the trained Model 2 checkpoint in models/relation_distilbert_v2/best_model."
             )
 
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -72,6 +72,17 @@ class TextToERDPipeline:
             str(rel_model_dir)
         ).to(self.device)
         self.rel_model.eval()
+
+        raw_id2label = getattr(self.rel_model.config, "id2label", None)
+        if raw_id2label:
+            self.rel_id2label: dict[int, str] = {
+                int(k): str(v) for k, v in raw_id2label.items()
+            }
+        else:
+            self.rel_id2label = dict(REL_ID2LABEL)
+        self.no_relation_id: int = next(
+            (idx for idx, lbl in self.rel_id2label.items() if lbl == "NO_RELATION"), 0
+        )
 
     def _split_sentences(self, raw_text: str) -> list[dict]:
         doc = self.nlp(raw_text)
@@ -453,17 +464,21 @@ class TextToERDPipeline:
                         probs = torch.softmax(logits, dim=-1).cpu()
 
                     pred_id = int(torch.argmax(probs).item())
-                    pred_lbl = REL_ID2LABEL[pred_id]
+                    pred_lbl = self.rel_id2label[pred_id]
                     pred_conf = round(float(probs[pred_id].item()), 4)
-                    exist_conf = round(1.0 - float(probs[0].item()), 4)
+                    exist_conf = round(1.0 - float(probs[self.no_relation_id].item()), 4)
 
                     if pred_lbl == "NO_RELATION":
                         continue
 
                     cardinality = (
-                        pred_lbl
-                        if pred_conf >= self.rel_confidence_threshold
-                        else "UNKNOWN"
+                        "UNKNOWN"
+                        if pred_lbl == "UNKNOWN"
+                        else (
+                            pred_lbl
+                            if pred_conf >= self.rel_confidence_threshold
+                            else "UNKNOWN"
+                        )
                     )
                     between = re.sub(
                         r"\s+", " ", raw_text[e1["end_char"] : e2["start_char"]].strip()

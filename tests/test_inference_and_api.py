@@ -146,3 +146,136 @@ def test_mn_junction_table_and_relationship_direction():
     assert "member_id" in j_cols and "fitness_class_id" in j_cols
     assert "CREATE TABLE" in to_sql_ddl(schema)
     assert "erDiagram" in to_mermaid_erd(schema)
+
+
+@pytest.mark.skipif(not MODELS_PRESENT, reason="Trained DistilBERT checkpoints not yet placed in models/")
+def test_v2_six_class_id2label_and_unknown_prediction_no_keyerror(monkeypatch):
+    import torch
+    from src.api.main import get_pipeline
+
+    get_pipeline.cache_clear()
+    pipe = get_pipeline()
+    assert pipe.rel_confidence_threshold == 0.55
+    assert set(pipe.rel_id2label.values()) == {
+        "NO_RELATION",
+        "1:1",
+        "1:N",
+        "N:1",
+        "M:N",
+        "UNKNOWN",
+    }
+
+    # Force class 5 (UNKNOWN) logits to verify UNKNOWN never triggers KeyError
+    orig_rel_model = pipe.rel_model
+
+    class _UnknownLogitsWrapper:
+        config = orig_rel_model.config
+
+        def __call__(self, **kwargs):
+            class _Out:
+                logits = torch.tensor([[-5.0, -5.0, -5.0, -5.0, -5.0, 10.0]])
+
+            return _Out()
+
+    monkeypatch.setattr(pipe, "rel_model", _UnknownLogitsWrapper())
+    res = pipe.run("Drivers complete safety inspections.")
+    rels = res["extracted_facts"]["relationships"]
+    assert len(rels) == 1
+    assert rels[0]["cardinality"] == "UNKNOWN"
+    assert any(u["reason"] == "UNKNOWN_CARDINALITY" for u in res["relational_schema"]["unresolved_items"])
+
+
+@pytest.mark.skipif(not MODELS_PRESENT, reason="Trained DistilBERT checkpoints not yet placed in models/")
+def test_v2_demo_prompts_relationships_and_junctions():
+    from src.api.main import get_pipeline
+
+    get_pipeline.cache_clear()
+    pipe = get_pipeline()
+
+    uni = pipe.run(
+        "A university has many departments, and each department has a name and building. "
+        "Each department offers multiple courses with a unique course code, title, and credits. "
+        "A department also has many students, where each student has a full name, email, and records a phone number. "
+        "Students enroll in many courses, and each course can have many students."
+    )
+    assert any(t["is_junction"] and t["name"] == "student_course" for t in uni["relational_schema"]["tables"])
+
+    ecom = pipe.run(
+        "Customers create accounts with a unique email and shipping address. "
+        "A customer can place many orders, where each order records an order date and total amount. "
+        "Each order contains one or more order items, and each order item references a product with a quantity and unit price."
+    )
+    ecom_cols = {t["name"]: [c["name"] for c in t["columns"]] for t in ecom["relational_schema"]["tables"]}
+    assert "order_id" not in ecom_cols["product"]
+    assert "product_id" in ecom_cols["order_item"]
+
+    hosp = pipe.run(
+        "A hospital employs many doctors, and each doctor belongs to one medical department. "
+        "Each doctor has a full name, specialty, and unique license number. "
+        "A patient can book multiple appointments with doctors, and each appointment has an appointment date and notes."
+    )
+    hosp_cols = {t["name"]: [c["name"] for c in t["columns"]] for t in hosp["relational_schema"]["tables"]}
+    assert "patient_id" not in hosp_cols["doctor"]
+    assert "patient_id" in hosp_cols["appointment"]
+    assert "doctor_id" in hosp_cols["appointment"]
+
+
+@pytest.mark.skipif(not MODELS_PRESENT, reason="Trained DistilBERT checkpoints not yet placed in models/")
+def test_v2_one_to_one_prediction_end_to_end(monkeypatch):
+    import torch
+    from src.api.main import get_pipeline
+
+    get_pipeline.cache_clear()
+    pipe = get_pipeline()
+    orig_rel_model = pipe.rel_model
+
+    class _OneToOneLogitsWrapper:
+        config = orig_rel_model.config
+
+        def __call__(self, **kwargs):
+            class _Out:
+                # Class 1 ("1:1") with high confidence
+                logits = torch.tensor([[-5.0, 10.0, -5.0, -5.0, -5.0, -5.0]])
+
+            return _Out()
+
+    monkeypatch.setattr(pipe, "rel_model", _OneToOneLogitsWrapper())
+    res = pipe.run("Each driver operates one vehicle.")
+    rels = res["extracted_facts"]["relationships"]
+    assert len(rels) == 1
+    assert rels[0]["cardinality"] == "1:1"
+    schema = res["relational_schema"]
+    assert len(schema["foreign_keys"]) == 1
+    assert any(rc["cardinality"] == "1:1" for rc in schema["relationship_constraints"])
+    assert "UNIQUE" in res["sql_ddl"]
+
+
+@pytest.mark.skipif(not MODELS_PRESENT, reason="Trained DistilBERT checkpoints not yet placed in models/")
+def test_v2_low_confidence_directional_falls_back_to_unknown(monkeypatch):
+    import torch
+    from src.api.main import get_pipeline
+
+    get_pipeline.cache_clear()
+    pipe = get_pipeline()
+    orig_rel_model = pipe.rel_model
+
+    class _LowConfDirectionalWrapper:
+        config = orig_rel_model.config
+
+        def __call__(self, **kwargs):
+            class _Out:
+                # Tie between class 2 ("1:N") and class 3 ("N:1") -> argmax=2 ("1:N") with exact prob 0.50
+                logits = torch.tensor([[-100.0, -100.0, 0.0, 0.0, -100.0, -100.0]])
+
+            return _Out()
+
+    monkeypatch.setattr(pipe, "rel_model", _LowConfDirectionalWrapper())
+    res = pipe.run("A driver operates a vehicle.")
+    rels = res["extracted_facts"]["relationships"]
+    assert len(rels) == 1
+    assert rels[0]["cardinality_confidence"] == 0.5
+    assert rels[0]["cardinality"] == "UNKNOWN"
+    schema = res["relational_schema"]
+    assert schema["foreign_keys"] == []
+    assert not any(t["is_junction"] for t in schema["tables"])
+    assert any(u["reason"] == "UNKNOWN_CARDINALITY" for u in schema["unresolved_items"])

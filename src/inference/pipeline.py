@@ -304,11 +304,96 @@ class TextToERDPipeline:
 
         # Case 1: Noun-phrase prepositional attachment (e.g., "payment with amount", "readings with timestamp")
         if cur.dep_ == "pobj" and cur.head.dep_ == "prep":
-            prep_head = cur.head.head
+            prep_tok = cur.head
+            prep_head = prep_tok.head
             if prep_head.pos_ in ("NOUN", "PROPN"):
                 owner = _entity_for_token(prep_head)
                 if owner is not None:
-                    return owner
+                    competing_conj = any(
+                        (ce := _entity_for_token(conj_tok)) is not None and ce != owner
+                        for conj_tok in prep_head.conjuncts
+                        if conj_tok.i < prep_tok.i
+                    )
+                    if not competing_conj:
+                        return owner
+                    return None
+
+            # Case 1b: spaCy often attaches a post-nominal "with <attrs>" PP to the verb
+            # (e.g., "Each department offers multiple courses with a unique course code, title, and credits.").
+            # Resolve to the preceding direct object entity only when grammatically and semantically unambiguous.
+            if prep_head.pos_ in ("VERB", "AUX") and prep_tok.text.lower() == "with":
+                dobj_toks = [
+                    child
+                    for child in prep_head.children
+                    if child.dep_ in ("dobj", "attr") and child.i < prep_tok.i
+                ]
+                if len(dobj_toks) == 1:
+                    dobj_tok = dobj_toks[0]
+                    between = spacy_doc.text[dobj_tok.idx : prep_tok.idx]
+                    dobj_eid = _entity_for_token(dobj_tok)
+                    competing_obj = dobj_eid is not None and any(
+                        (ce := _entity_for_token(conj_tok)) is not None and ce != dobj_eid
+                        for conj_tok in dobj_tok.conjuncts
+                        if conj_tok.i < prep_tok.i
+                    )
+                    if (
+                        dobj_eid is not None
+                        and not competing_obj
+                        and "," not in between
+                        and ";" not in between
+                    ):
+                        subj_eids = list(
+                            dict.fromkeys(
+                                eid
+                                for child in prep_head.children
+                                if child.dep_ in ("nsubj", "nsubjpass")
+                                if (eid := _entity_for_token(child)) is not None
+                            )
+                        )
+                        if not subj_eids:
+                            return dobj_eid
+
+                        ent_canon = {e["id"]: e["canonical_hint"] for e in entities}
+                        dobj_canon = ent_canon.get(dobj_eid, "")
+                        subj_canons = {ent_canon.get(eid, "") for eid in subj_eids} - {""}
+                        phrase_tokens = {
+                            t.lemma_.lower()
+                            for t in cur.subtree
+                            if t.pos_ in ("NOUN", "PROPN", "ADJ")
+                        } | {
+                            t.text.lower()
+                            for t in cur.subtree
+                            if t.pos_ in ("NOUN", "PROPN", "ADJ")
+                        }
+
+                        def _matches_canon(canon: str) -> bool:
+                            parts = {p for p in canon.split("_") if p}
+                            return bool(parts and parts.issubset(phrase_tokens))
+
+                        matches_subj = any(_matches_canon(sc) for sc in subj_canons)
+                        matches_dobj = _matches_canon(dobj_canon)
+                        dobj_with_attr_verbs = {
+                            "offer",
+                            "provide",
+                            "create",
+                            "contain",
+                            "include",
+                            "produce",
+                            "issue",
+                            "publish",
+                            "store",
+                            "record",
+                            "manage",
+                            "maintain",
+                            "define",
+                            "specify",
+                            "have",
+                            "hold",
+                        }
+                        if not matches_subj and (
+                            matches_dobj or prep_head.lemma_.lower() in dobj_with_attr_verbs
+                        ):
+                            return dobj_eid
 
         # Case 2: Direct object / attribute of a verb (or coordinated verb conjunct),
         # e.g., "Each ride is assigned to one driver and records a pickup location, dropoff location, and fare."

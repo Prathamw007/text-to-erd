@@ -279,3 +279,92 @@ def test_v2_low_confidence_directional_falls_back_to_unknown(monkeypatch):
     assert schema["foreign_keys"] == []
     assert not any(t["is_junction"] for t in schema["tables"])
     assert any(u["reason"] == "UNKNOWN_CARDINALITY" for u in schema["unresolved_items"])
+
+
+@pytest.mark.skipif(not MODELS_PRESENT, reason="Trained DistilBERT checkpoints not yet placed in models/")
+def test_with_phrase_attribute_ownership_university_department_and_ambiguity():
+    from src.api.main import get_pipeline
+
+    pipe = get_pipeline()
+
+    # 1. University case: "with" phrase after direct object attaches all coordinated attributes to Course
+    course_res = pipe.run(
+        "Each department offers multiple courses with a unique course code, title, and credits."
+    )
+    course_facts = course_res["extracted_facts"]
+    course_ents = {e["id"]: e["canonical_hint"] for e in course_facts["entities"]}
+    course_attrs = {
+        a["raw_name"]: course_ents.get(a["entity_id"]) for a in course_facts["attributes"]
+    }
+    assert course_attrs.get("course code") == "course"
+    assert course_attrs.get("title") == "course"
+    assert course_attrs.get("credits") == "course"
+    assert not any(
+        u["reason"] == "AMBIGUOUS_ATTRIBUTE_OWNER"
+        for u in course_res["relational_schema"]["unresolved_items"]
+    )
+
+    # 2. Attribute phrase clearly belonging to Department (noun-attached "with" + subject)
+    dept_res = pipe.run(
+        "Each department with a unique department code and building offers multiple courses."
+    )
+    dept_facts = dept_res["extracted_facts"]
+    dept_ents = {e["id"]: e["canonical_hint"] for e in dept_facts["entities"]}
+    dept_attrs = {
+        a["raw_name"]: dept_ents.get(a["entity_id"]) for a in dept_facts["attributes"]
+    }
+    assert dept_attrs.get("department code") == "department"
+    assert dept_attrs.get("building") == "department"
+
+    # 3. Genuinely ambiguous "with" phrase remains unresolved (AMBIGUOUS_ATTRIBUTE_OWNER)
+    amb_res = pipe.run("A member joins a gym with a unique membership number and email.")
+    amb_facts = amb_res["extracted_facts"]
+    assert any(a["entity_id"] is None for a in amb_facts["attributes"])
+    assert any(
+        u["reason"] == "AMBIGUOUS_ATTRIBUTE_OWNER"
+        for u in amb_res["relational_schema"]["unresolved_items"]
+    )
+
+
+@pytest.mark.skipif(not MODELS_PRESENT, reason="Trained DistilBERT checkpoints not yet placed in models/")
+def test_with_phrase_attribute_ownership_edge_cases():
+    from src.api.main import get_pipeline
+
+    pipe = get_pipeline()
+
+    def _attr_owners(text: str) -> tuple[dict[str, str | None], list[dict]]:
+        res = pipe.run(text)
+        facts = res["extracted_facts"]
+        ents = {e["id"]: e["canonical_hint"] for e in facts["entities"]}
+        owners = {a["raw_name"]: ents.get(a["entity_id"]) for a in facts["attributes"]}
+        return owners, res["relational_schema"]["unresolved_items"]
+
+    # Clear object ownership
+    owners, _ = _attr_owners("Each department offers courses with a unique course code and title.")
+    assert owners.get("course code") == "course"
+    assert owners.get("title") == "course"
+
+    owners, _ = _attr_owners("Each order contains products with a SKU and unit price.")
+    assert owners.get("SKU") == "product"
+    assert owners.get("unit price") == "product"
+
+    owners, _ = _attr_owners("Each library maintains books with an ISBN and publication year.")
+    assert owners.get("ISBN") == "book"
+    assert owners.get("publication year") == "book"
+
+    # Clear subject ownership
+    owners, _ = _attr_owners("Each department with a unique department code offers multiple courses.")
+    assert owners.get("code") == "department"
+
+    owners, _ = _attr_owners("Each customer with a membership number places orders.")
+    assert owners.get("number") == "customer"
+
+    # Genuine ambiguity (action/purchase verb)
+    owners, unresolved = _attr_owners("A customer buys a product with a discount.")
+    assert owners.get("discount") is None
+    assert any(u["reason"] == "AMBIGUOUS_ATTRIBUTE_OWNER" for u in unresolved)
+
+    # Multiple competing objects ("courses and programs") must stay unresolved
+    owners, unresolved = _attr_owners("Each department offers courses and programs with a unique code.")
+    assert owners.get("code") is None
+    assert any(u["reason"] == "AMBIGUOUS_ATTRIBUTE_OWNER" for u in unresolved)

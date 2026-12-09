@@ -368,3 +368,76 @@ def test_with_phrase_attribute_ownership_edge_cases():
     owners, unresolved = _attr_owners("Each department offers courses and programs with a unique code.")
     assert owners.get("code") is None
     assert any(u["reason"] == "AMBIGUOUS_ATTRIBUTE_OWNER" for u in unresolved)
+
+
+def test_unique_context_does_not_bleed_across_comma_lists():
+    from src.inference.pipeline import _is_identifier_context
+
+    lib_text = "each book has a unique ISBN, title, and publication year."
+    assert _is_identifier_context(lib_text, lib_text.index("ISBN"), "ISBN") is True
+    assert _is_identifier_context(lib_text, lib_text.index("title"), "title") is False
+    assert (
+        _is_identifier_context(lib_text, lib_text.index("publication year"), "publication year")
+        is False
+    )
+
+    inv_text = "each item has a unique SKU, item name, and stock quantity."
+    assert _is_identifier_context(inv_text, inv_text.index("SKU"), "SKU") is True
+    assert _is_identifier_context(inv_text, inv_text.index("item name"), "item name") is False
+
+
+@pytest.mark.skipif(not MODELS_PRESENT, reason="Trained DistilBERT checkpoints not yet placed in models/")
+def test_cross_domain_api_and_sqlite_validation():
+    import sqlite3
+
+    client = TestClient(app)
+    domains = [
+        (
+            "banking",
+            "A bank manages many branches, and each branch has a branch code and city. "
+            "Each branch holds many accounts, where each account has an account number, account type, and balance. "
+            "A customer can own multiple accounts, and each account belongs to one customer.",
+            {"bank", "branch", "account", "customer"},
+        ),
+        (
+            "hotel",
+            "A hotel has many rooms, and each room has a room number, floor, and nightly rate. "
+            "A guest can make multiple reservations, and each reservation has a check in date and total price. "
+            "Each reservation books one room.",
+            {"hotel", "room", "guest", "reservation"},
+        ),
+        (
+            "hospital_appointments",
+            "A clinic employs many physicians, and each physician has a full name, specialty, and phone number. "
+            "A patient can schedule multiple visits with physicians, and each visit has a visit date and diagnosis. "
+            "Each visit can include many prescriptions, and each prescription has a medication name and dosage.",
+            {"clinic", "physician", "patient", "visit", "prescription"},
+        ),
+        (
+            "marketplace",
+            "A seller lists many products, and each product has a product name, price, and category. "
+            "A buyer can place multiple orders, and each order has an order date and status. "
+            "Each order can include many products, and each product can appear in many orders.",
+            {"seller", "product", "buyer", "order", "order_product"},
+        ),
+        (
+            "lms",
+            "An instructor teaches many courses, and each course has a course code, title, and credits. "
+            "Each course contains many modules, where each module has a module title and duration. "
+            "A student can enroll in many courses, and each course can have many students.",
+            {"instructor", "course", "module", "student", "student_course"},
+        ),
+    ]
+
+    for name, prompt, expected_tables in domains:
+        res = client.post("/api/generate-erd", json={"text": prompt})
+        assert res.status_code == 200, f"{name} failed: {res.text}"
+        data = res.json()
+        tbl_names = {t["name"] for t in data["relational_schema"]["tables"]}
+        assert expected_tables.issubset(tbl_names), f"{name}: {tbl_names} missing {expected_tables}"
+        assert data["unresolved_items"] == [], f"{name}: unexpected unresolved {data['unresolved_items']}"
+
+        conn = sqlite3.connect(":memory:")
+        conn.execute("PRAGMA foreign_keys = ON;")
+        conn.executescript(data["sql_ddl"])
+        conn.close()

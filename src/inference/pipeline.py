@@ -27,8 +27,9 @@ DEFAULT_REL_MODEL_DIR = Path("models/relation_distilbert_v2/best_model")
 
 def _is_identifier_context(raw_text: str, start_char: int, attr_text: str) -> bool:
     prefix = raw_text[max(0, start_char - 15) : start_char].lower()
+    local_prefix = re.split(r"[,;]|\band\b|\bor\b", prefix)[-1]
     lower = attr_text.lower()
-    if "unique" in prefix:
+    if "unique" in local_prefix:
         return True
     return any(
         lower.endswith(suf) or suf in lower.split()

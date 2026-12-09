@@ -197,7 +197,8 @@ def generate_relational_schema(facts: dict) -> dict:
             }
         )
 
-    # 1. Create entity tables + synthesize surrogate PKs
+    # 1. Create entity tables + promote explicit `<table_name>_id` or synthesize surrogate PKs
+    promoted_attr_ids: set[str] = set()
     for ent in facts["entities"]:
         base_name = normalize_table_name(ent["raw_name"], ent.get("canonical_hint"))
         tbl_name = base_name
@@ -210,18 +211,43 @@ def generate_relational_schema(facts: dict) -> dict:
         tbl_id = f"tbl_{tbl_name}"
         pk_name = f"{tbl_name}_id"
         pk_col_id = f"col_{tbl_name}_{pk_name}"
-        pk_col = {
-            "id": pk_col_id,
-            "name": pk_name,
-            "data_type": "INT",
-            "type_decision_source": "rule_surrogate_pk",
-            "nullable": False,
-            "unique": True,
-            "is_primary_key": True,
-            "is_foreign_key": False,
-            "decision_source": "rule_synthesized_pk",
-            "source_attribute_id": None,
-        }
+        explicit_pk_attr = next(
+            (
+                attr
+                for attr in facts["attributes"]
+                if attr.get("entity_id") == ent["id"]
+                and to_snake_case(attr["raw_name"]) == pk_name
+            ),
+            None,
+        )
+        if explicit_pk_attr is not None:
+            promoted_attr_ids.add(explicit_pk_attr["id"])
+            sql_type, type_src = infer_sql_type(pk_name, is_identifier_hint=True)
+            pk_col = {
+                "id": pk_col_id,
+                "name": pk_name,
+                "data_type": sql_type,
+                "type_decision_source": type_src,
+                "nullable": False,
+                "unique": True,
+                "is_primary_key": True,
+                "is_foreign_key": False,
+                "decision_source": "ml_attribute",
+                "source_attribute_id": explicit_pk_attr["id"],
+            }
+        else:
+            pk_col = {
+                "id": pk_col_id,
+                "name": pk_name,
+                "data_type": "INT",
+                "type_decision_source": "rule_surrogate_pk",
+                "nullable": False,
+                "unique": True,
+                "is_primary_key": True,
+                "is_foreign_key": False,
+                "decision_source": "rule_synthesized_pk",
+                "source_attribute_id": None,
+            }
         tbl = {
             "id": tbl_id,
             "name": tbl_name,
@@ -235,15 +261,25 @@ def generate_relational_schema(facts: dict) -> dict:
         tables.append(tbl)
         table_by_id[tbl_id] = tbl
         ent_to_table_id[ent["id"]] = tbl_id
-        add_diag(
-            "INFO",
-            "SURROGATE_PK_SYNTHESIZED",
-            tbl_id,
-            f"Synthesized surrogate primary key '{pk_name}' for table '{tbl_name}'.",
-        )
+        if explicit_pk_attr is not None:
+            add_diag(
+                "INFO",
+                "EXPLICIT_PK_PROMOTED",
+                tbl_id,
+                f"Promoted explicit identifier attribute '{pk_name}' as primary key for table '{tbl_name}'.",
+            )
+        else:
+            add_diag(
+                "INFO",
+                "SURROGATE_PK_SYNTHESIZED",
+                tbl_id,
+                f"Synthesized surrogate primary key '{pk_name}' for table '{tbl_name}'.",
+            )
 
     # 2. Place attached attributes; route ambiguous attributes to unresolved_items
     for attr in facts["attributes"]:
+        if attr["id"] in promoted_attr_ids:
+            continue
         eid = attr.get("entity_id")
         if eid is None:
             cand_tbls = [

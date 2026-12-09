@@ -124,3 +124,72 @@ def test_validator_rejects_unattached_attribute_without_ambiguity():
     facts["ambiguities"] = []
     with pytest.raises(ValueError, match="UNATTACHED_ATTRIBUTE"):
         validate_extracted_facts(facts)
+
+
+def test_explicit_entity_id_promoted_to_pk_without_duplicate_or_overpromotion():
+    raw = (
+        "A Teacher has multiple Students. "
+        "A Student has a name, address, student id, email, and tax id. "
+        "A student has multiple subjects."
+    )
+    facts = {
+        "schema_version": "1.0.0",
+        "input": {
+            "raw_text": raw,
+            "sentences": [{"sentence_index": 0, "text": raw, "start_char": 0, "end_char": len(raw)}],
+        },
+        "entities": [
+            {"id": "ent_1", "raw_name": "Teacher", "canonical_hint": "teacher", "evidence": [{"text": "Teacher", "start_char": raw.index("Teacher"), "end_char": raw.index("Teacher") + 7, "sentence_index": 0}]},
+            {"id": "ent_2", "raw_name": "Students", "canonical_hint": "student", "evidence": [{"text": "Students", "start_char": raw.index("Students"), "end_char": raw.index("Students") + 8, "sentence_index": 0}]},
+            {"id": "ent_3", "raw_name": "subjects", "canonical_hint": "subject", "evidence": [{"text": "subjects", "start_char": raw.index("subjects"), "end_char": raw.index("subjects") + 8, "sentence_index": 0}]},
+        ],
+        "attributes": [
+            {"id": "attr_1", "raw_name": "name", "entity_id": "ent_2", "candidate_entity_ids": [], "is_identifier_hint": False, "evidence": {"text": "name", "start_char": raw.index("name"), "end_char": raw.index("name") + 4, "sentence_index": 0}},
+            {"id": "attr_2", "raw_name": "address", "entity_id": "ent_2", "candidate_entity_ids": [], "is_identifier_hint": False, "evidence": {"text": "address", "start_char": raw.index("address"), "end_char": raw.index("address") + 7, "sentence_index": 0}},
+            {"id": "attr_3", "raw_name": "student id", "entity_id": "ent_2", "candidate_entity_ids": [], "is_identifier_hint": True, "evidence": {"text": "student id", "start_char": raw.index("student id"), "end_char": raw.index("student id") + 10, "sentence_index": 0}},
+            {"id": "attr_4", "raw_name": "email", "entity_id": "ent_2", "candidate_entity_ids": [], "is_identifier_hint": True, "evidence": {"text": "email", "start_char": raw.index("email"), "end_char": raw.index("email") + 5, "sentence_index": 0}},
+            {"id": "attr_5", "raw_name": "tax id", "entity_id": "ent_2", "candidate_entity_ids": [], "is_identifier_hint": False, "evidence": {"text": "tax id", "start_char": raw.index("tax id"), "end_char": raw.index("tax id") + 6, "sentence_index": 0}},
+        ],
+        "relationships": [
+            {"id": "rel_1", "source_entity_id": "ent_1", "target_entity_id": "ent_2", "predicate_text": "has multiple", "cardinality": "1:N"},
+            {"id": "rel_2", "source_entity_id": "ent_2", "target_entity_id": "ent_3", "predicate_text": "has multiple", "cardinality": "1:N"},
+        ],
+        "ambiguities": [],
+    }
+    schema = generate_relational_schema(facts)
+
+    # 1. Explicit student_id is promoted to PK with no student_id_2 duplicate
+    student = next(t for t in schema["tables"] if t["name"] == "student")
+    s_cols = {c["name"]: c for c in student["columns"]}
+    assert "student_id_2" not in s_cols
+    assert s_cols["student_id"]["is_primary_key"] is True
+    assert s_cols["student_id"]["decision_source"] == "ml_attribute"
+    assert s_cols["student_id"]["source_attribute_id"] == "attr_3"
+    assert s_cols["student_id"]["data_type"] == "VARCHAR(255)"
+
+    # 2. Natural unique key (email) stays UNIQUE non-PK
+    assert s_cols["email"]["is_primary_key"] is False
+    assert s_cols["email"]["unique"] is True
+
+    # 3. Ordinary attribute containing "id" (tax_id) is NOT promoted to PK
+    assert s_cols["tax_id"]["is_primary_key"] is False
+    assert s_cols["tax_id"]["unique"] is False
+
+    # 4. Entities without explicit <entity>_id still get synthesized surrogate INT PKs
+    teacher = next(t for t in schema["tables"] if t["name"] == "teacher")
+    t_pk = next(c for c in teacher["columns"] if c["is_primary_key"])
+    assert t_pk["name"] == "teacher_id"
+    assert t_pk["decision_source"] == "rule_synthesized_pk"
+    assert t_pk["data_type"] == "INT"
+
+    # 5. FK referencing student(student_id) matches promoted PK type and executes in SQLite
+    subject = next(t for t in schema["tables"] if t["name"] == "subject")
+    subj_fk = next(c for c in subject["columns"] if c["name"] == "student_id")
+    assert subj_fk["is_foreign_key"] is True
+    assert subj_fk["data_type"] == "VARCHAR(255)"
+
+    ddl = to_sql_ddl(schema)
+    conn = sqlite3.connect(":memory:")
+    conn.execute("PRAGMA foreign_keys = ON;")
+    conn.executescript(ddl)
+    conn.close()

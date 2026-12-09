@@ -37,6 +37,183 @@ def _is_identifier_context(raw_text: str, start_char: int, attr_text: str) -> bo
     )
 
 
+def _flip_cardinality(label: str) -> str:
+    """Flip directional cardinality when entity markers are in reverse canonical order."""
+    if label == "1:N":
+        return "N:1"
+    if label == "N:1":
+        return "1:N"
+    return label
+
+
+def _split_sentence_clauses(sentence_text: str, sentence_start: int) -> list[dict]:
+    """Split a sentence into clause spans on comma/semicolon boundaries."""
+    clauses: list[dict] = []
+    start = 0
+    for m in re.finditer(r"[,;]", sentence_text):
+        end = m.start()
+        frag = sentence_text[start:end]
+        c_start = start + (len(frag) - len(frag.lstrip()))
+        c_end = end - (len(frag) - len(frag.rstrip()))
+        if c_end > c_start:
+            clauses.append(
+                {
+                    "clause_index": len(clauses),
+                    "text": sentence_text[c_start:c_end],
+                    "start_char": sentence_start + c_start,
+                    "end_char": sentence_start + c_end,
+                }
+            )
+        start = m.end()
+    frag = sentence_text[start:]
+    c_start = start + (len(frag) - len(frag.lstrip()))
+    c_end = len(sentence_text) - (len(frag) - len(frag.rstrip()))
+    if c_end > c_start:
+        clauses.append(
+            {
+                "clause_index": len(clauses),
+                "text": sentence_text[c_start:c_end],
+                "start_char": sentence_start + c_start,
+                "end_char": sentence_start + c_end,
+            }
+        )
+    return clauses
+
+
+def _span_head_token(span: dict, spacy_doc: spacy.tokens.Doc) -> spacy.tokens.Token | None:
+    toks = [t for t in spacy_doc if span["start_char"] <= t.idx < span["end_char"]]
+    if not toks:
+        return None
+    return min(toks, key=lambda t: 0 if t.head not in toks else 1)
+
+
+def _governing_verb(
+    tok: spacy.tokens.Token | None,
+) -> spacy.tokens.Token | None:
+    if tok is None:
+        return None
+    cur = tok
+    seen = {cur.i}
+    while cur.pos_ not in ("VERB", "AUX") and cur.head.i not in seen and cur.head != cur:
+        cur = cur.head
+        seen.add(cur.i)
+    return cur if cur.pos_ in ("VERB", "AUX") else None
+
+
+def _dependency_clause_key(
+    ma: dict,
+    mb: dict,
+    spacy_doc: spacy.tokens.Doc,
+    raw_text: str,
+) -> tuple | None:
+    """Return a hashable clause key if ma and mb are grammatically linked across a comma."""
+    left, right = (ma, mb) if ma["start_char"] < mb["start_char"] else (mb, ma)
+    between = raw_text[left["end_char"] : right["start_char"]]
+    if ";" in between or re.search(r",\s*(?:and|or|but|while|whereas)\b", between, re.I):
+        return None
+
+    ha = _span_head_token(ma, spacy_doc)
+    hb = _span_head_token(mb, spacy_doc)
+    gov_a = _governing_verb(ha)
+    gov_b = _governing_verb(hb)
+
+    if gov_a is not None and gov_a == gov_b:
+        return ("verb", gov_a.i)
+
+    if gov_b is not None and gov_b.dep_ == "relcl" and ma["start_char"] <= gov_b.head.idx < ma["end_char"]:
+        return ("relcl", gov_b.i)
+    if gov_a is not None and gov_a.dep_ == "relcl" and mb["start_char"] <= gov_a.head.idx < mb["end_char"]:
+        return ("relcl", gov_a.i)
+
+    def _subord_matrix_match(
+        sub_gov: spacy.tokens.Token | None,
+        subj_tok: spacy.tokens.Token | None,
+        subj_gov: spacy.tokens.Token | None,
+    ) -> tuple | None:
+        if sub_gov is None or subj_tok is None or subj_gov is None:
+            return None
+        if sub_gov.dep_ not in ("pcomp", "advcl") or subj_tok.dep_ not in ("nsubj", "nsubjpass"):
+            return None
+        mat = sub_gov.head
+        while mat.pos_ not in ("VERB", "AUX") and mat.head != mat:
+            mat = mat.head
+        if mat == subj_gov:
+            return ("subord", sub_gov.i)
+        return None
+
+    return _subord_matrix_match(gov_b, ha, gov_a) or _subord_matrix_match(gov_a, hb, gov_b)
+
+
+def _apply_relation_threshold(label: str, confidence: float, threshold: float) -> str:
+    """Downgrade directional/M:N predictions below threshold to UNKNOWN."""
+    if label in ("NO_RELATION", "UNKNOWN"):
+        return label
+    return label if confidence >= threshold else "UNKNOWN"
+
+
+def _reconcile_clause_predictions(
+    clause_preds: list[dict], threshold: float
+) -> tuple[str, float, float]:
+    """Reconcile canonicalized predictions across distinct clauses conservatively."""
+    if not clause_preds:
+        return "NO_RELATION", 0.0, 0.0
+
+    # Deduplicate by clause_index so repeated mentions in the same clause never double-count
+    by_clause: dict[int, dict] = {}
+    for pred in clause_preds:
+        ci = pred["clause_index"]
+        if ci not in by_clause:
+            by_clause[ci] = pred
+
+    deduped = list(by_clause.values())
+    supported: list[tuple[int, str, float, float]] = []
+    for pred in deduped:
+        lbl = _apply_relation_threshold(
+            pred["oriented_label"], pred["confidence"], threshold
+        )
+        if lbl not in ("NO_RELATION", "UNKNOWN"):
+            supported.append(
+                (
+                    pred["clause_index"],
+                    lbl,
+                    pred["confidence"],
+                    pred["existence_confidence"],
+                )
+            )
+
+    if not supported:
+        if all(p["oriented_label"] == "NO_RELATION" for p in deduped):
+            best = max(deduped, key=lambda p: p["confidence"])
+            return "NO_RELATION", best["confidence"], best["existence_confidence"]
+        best = max(deduped, key=lambda p: p["confidence"])
+        return "UNKNOWN", best["confidence"], best["existence_confidence"]
+
+    labels_present = {lbl for _, lbl, _, _ in supported}
+    distinct_clauses = {ci for ci, _, _, _ in supported}
+    max_exist = max(ex for _, _, _, ex in supported)
+
+    if "M:N" in labels_present and "1:1" not in labels_present:
+        conf_mn = max(conf for _, lbl, conf, _ in supported if lbl == "M:N")
+        return "M:N", conf_mn, max_exist
+
+    if (
+        "1:N" in labels_present
+        and "N:1" in labels_present
+        and "1:1" not in labels_present
+        and len(distinct_clauses) >= 2
+    ):
+        conf_1n = max(conf for _, lbl, conf, _ in supported if lbl == "1:N")
+        conf_n1 = max(conf for _, lbl, conf, _ in supported if lbl == "N:1")
+        return "M:N", round(min(conf_1n, conf_n1), 4), max_exist
+
+    if len(labels_present) == 1:
+        only_lbl = next(iter(labels_present))
+        max_conf = max(conf for _, lbl, conf, _ in supported if lbl == only_lbl)
+        return only_lbl, max_conf, max_exist
+
+    return "UNKNOWN", round(min(conf for _, _, conf, _ in supported), 4), max_exist
+
+
 class TextToERDPipeline:
     """Runs local Model 1 (NER) + Model 2 (Relation) + Deterministic Schema Engine."""
 
@@ -46,6 +223,7 @@ class TextToERDPipeline:
         rel_model_dir: Path = DEFAULT_REL_MODEL_DIR,
         spacy_model_name: str = "en_core_web_sm",
         rel_confidence_threshold: float = 0.55,
+        use_multi_mention_relations: bool = True,
     ) -> None:
         if not ner_model_dir.exists():
             raise FileNotFoundError(
@@ -60,6 +238,7 @@ class TextToERDPipeline:
 
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.rel_confidence_threshold = rel_confidence_threshold
+        self.use_multi_mention_relations = use_multi_mention_relations
         self.nlp = spacy.load(spacy_model_name)
 
         self.ner_tokenizer = AutoTokenizer.from_pretrained(str(ner_model_dir))
@@ -430,7 +609,131 @@ class TextToERDPipeline:
 
         return None
 
-    def predict_extracted_facts(self, raw_text: str) -> dict:
+    def _score_marked_sentence(self, marked_text: str) -> tuple[str, float, float]:
+        """Run Model 2 on a marked sentence and return (label, confidence, existence_confidence)."""
+        enc = self.rel_tokenizer(
+            marked_text, return_tensors="pt", truncation=True, max_length=256
+        )
+        inputs = {k: v.to(self.device) for k, v in enc.items()}
+        with torch.no_grad():
+            logits = self.rel_model(**inputs).logits[0]
+            probs = torch.softmax(logits, dim=-1).cpu()
+
+        pred_id = int(torch.argmax(probs).item())
+        pred_lbl = self.rel_id2label[pred_id]
+        pred_conf = round(float(probs[pred_id].item()), 4)
+        exist_conf = round(1.0 - float(probs[self.no_relation_id].item()), 4)
+        return pred_lbl, pred_conf, exist_conf
+
+    def _predict_pair_multi_mention(
+        self,
+        sentence: dict,
+        clauses: list[dict],
+        spacy_doc: spacy.tokens.Doc,
+        raw_text: str,
+        mentions_a: list[dict],
+        mentions_b: list[dict],
+        id_a: str,
+    ) -> tuple[str, float, float, dict | None, dict | None]:
+        """Evaluate same-clause mention pairs and reconcile conservatively."""
+        candidate_pairs: list[tuple[object, dict, dict, dict | None]] = []
+        seen_span_pairs: set[tuple[int, int]] = set()
+        seen_dep_keys: set[tuple] = set()
+
+        for cl in clauses:
+            in_cl_a = [
+                m
+                for m in mentions_a
+                if cl["start_char"] <= m["start_char"] and m["end_char"] <= cl["end_char"]
+            ]
+            in_cl_b = [
+                m
+                for m in mentions_b
+                if cl["start_char"] <= m["start_char"] and m["end_char"] <= cl["end_char"]
+            ]
+            if not in_cl_a or not in_cl_b:
+                continue
+            ma0 = min(in_cl_a, key=lambda m: m["start_char"])
+            mb0 = min(in_cl_b, key=lambda m: m["start_char"])
+            span_key = (min(ma0["start_char"], mb0["start_char"]), max(ma0["start_char"], mb0["start_char"]))
+            if span_key not in seen_span_pairs:
+                seen_span_pairs.add(span_key)
+                candidate_pairs.append((cl["clause_index"], ma0, mb0, cl))
+
+        # Bridge parenthetical/relative/subordinate clauses separated by commas
+        for ma in sorted(mentions_a, key=lambda m: m["start_char"]):
+            for mb in sorted(mentions_b, key=lambda m: m["start_char"]):
+                dep_key = _dependency_clause_key(ma, mb, spacy_doc, raw_text)
+                if dep_key is not None and dep_key not in seen_dep_keys:
+                    seen_dep_keys.add(dep_key)
+                    span_key = (min(ma["start_char"], mb["start_char"]), max(ma["start_char"], mb["start_char"]))
+                    if span_key not in seen_span_pairs:
+                        seen_span_pairs.add(span_key)
+                        candidate_pairs.append((dep_key, ma, mb, None))
+
+        # Use isolated clause text when a pair appears in only a single surface clause of a
+        # multi-clause sentence (prevents adjacent clauses from biasing chained pairs to N:1);
+        # preserve full-sentence text when a pair spans multiple clauses (reciprocal M:N).
+        use_isolated_clause = (
+            len(candidate_pairs) == 1
+            and len(clauses) > 1
+            and candidate_pairs[0][3] is not None
+        )
+
+        clause_preds: list[dict] = []
+        for clause_key, ma, mb, cl_obj in candidate_pairs:
+            if ma["start_char"] < mb["start_char"]:
+                c_e1, c_e2, orientation = ma, mb, "forward"
+            else:
+                c_e1, c_e2, orientation = mb, ma, "reverse"
+
+            if use_isolated_clause and cl_obj is not None:
+                marked = format_marked_sentence(
+                    sentence_text=cl_obj["text"],
+                    sentence_start_char=cl_obj["start_char"],
+                    e1_span=c_e1,
+                    e2_span=c_e2,
+                )
+            else:
+                marked = format_marked_sentence(
+                    sentence_text=sentence["text"],
+                    sentence_start_char=sentence["start_char"],
+                    e1_span=c_e1,
+                    e2_span=c_e2,
+                )
+            raw_lbl, raw_conf, exist_conf = self._score_marked_sentence(marked)
+            oriented_lbl = (
+                raw_lbl if orientation == "forward" else _flip_cardinality(raw_lbl)
+            )
+            clause_preds.append(
+                {
+                    "clause_index": clause_key,
+                    "oriented_label": oriented_lbl,
+                    "confidence": raw_conf,
+                    "existence_confidence": exist_conf,
+                    "e1": c_e1,
+                    "e2": c_e2,
+                }
+            )
+
+        card, conf, exist = _reconcile_clause_predictions(
+            clause_preds, self.rel_confidence_threshold
+        )
+        best_pred = max(clause_preds, key=lambda p: p["confidence"]) if clause_preds else None
+        return (
+            card,
+            conf,
+            exist,
+            best_pred["e1"] if best_pred else None,
+            best_pred["e2"] if best_pred else None,
+        )
+
+    def predict_extracted_facts(
+        self,
+        raw_text: str,
+        *,
+        use_multi_mention_relations: bool | None = None,
+    ) -> dict:
         """Run Model 1 + Model 2 on raw_text and return ExtractedFacts."""
         raw_text = raw_text.strip()
         if not raw_text:
@@ -520,54 +823,66 @@ class TextToERDPipeline:
                 )
 
         # Model 2: within-sentence entity pairs
+        multi_mention = (
+            self.use_multi_mention_relations
+            if use_multi_mention_relations is None
+            else use_multi_mention_relations
+        )
         relationships: list[dict] = []
         rel_counter = 0
         for s in sentences:
             si = s["sentence_index"]
             mentions: dict[str, dict] = {}
+            all_in_sent: dict[str, list[dict]] = {}
             for ent in entities:
                 for ev in ent["evidence"]:
                     if ev["sentence_index"] == si:
+                        all_in_sent.setdefault(ent["id"], []).append(
+                            {**ev, "entity_id": ent["id"]}
+                        )
                         if ent["id"] not in mentions or ev["start_char"] < mentions[ent["id"]]["start_char"]:
                             mentions[ent["id"]] = {**ev, "entity_id": ent["id"]}
 
             ordered = sorted(mentions.values(), key=lambda m: m["start_char"])
+            clauses = _split_sentence_clauses(s["text"], s["start_char"]) if multi_mention else []
             for i in range(len(ordered)):
                 for j in range(i + 1, len(ordered)):
                     e1, e2 = ordered[i], ordered[j]
-                    marked = format_marked_sentence(
-                        sentence_text=s["text"],
-                        sentence_start_char=s["start_char"],
-                        e1_span=e1,
-                        e2_span=e2,
-                    )
-                    enc = self.rel_tokenizer(
-                        marked, return_tensors="pt", truncation=True, max_length=256
-                    )
-                    inputs = {k: v.to(self.device) for k, v in enc.items()}
-                    with torch.no_grad():
-                        logits = self.rel_model(**inputs).logits[0]
-                        probs = torch.softmax(logits, dim=-1).cpu()
-
-                    pred_id = int(torch.argmax(probs).item())
-                    pred_lbl = self.rel_id2label[pred_id]
-                    pred_conf = round(float(probs[pred_id].item()), 4)
-                    exist_conf = round(1.0 - float(probs[self.no_relation_id].item()), 4)
-
-                    if pred_lbl == "NO_RELATION":
-                        continue
-
-                    cardinality = (
-                        "UNKNOWN"
-                        if pred_lbl == "UNKNOWN"
-                        else (
-                            pred_lbl
-                            if pred_conf >= self.rel_confidence_threshold
-                            else "UNKNOWN"
+                    if multi_mention:
+                        cardinality, pred_conf, exist_conf, span_e1, span_e2 = (
+                            self._predict_pair_multi_mention(
+                                s,
+                                clauses,
+                                spacy_doc,
+                                raw_text,
+                                all_in_sent[e1["entity_id"]],
+                                all_in_sent[e2["entity_id"]],
+                                e1["entity_id"],
+                            )
                         )
-                    )
+                        if cardinality == "NO_RELATION":
+                            continue
+                        label_e1 = span_e1 or e1
+                        label_e2 = span_e2 or e2
+                    else:
+                        marked = format_marked_sentence(
+                            sentence_text=s["text"],
+                            sentence_start_char=s["start_char"],
+                            e1_span=e1,
+                            e2_span=e2,
+                        )
+                        pred_lbl, pred_conf, exist_conf = self._score_marked_sentence(marked)
+                        if pred_lbl == "NO_RELATION":
+                            continue
+                        cardinality = _apply_relation_threshold(
+                            pred_lbl, pred_conf, self.rel_confidence_threshold
+                        )
+                        label_e1, label_e2 = e1, e2
+
                     between = re.sub(
-                        r"\s+", " ", raw_text[e1["end_char"] : e2["start_char"]].strip()
+                        r"\s+",
+                        " ",
+                        raw_text[label_e1["end_char"] : label_e2["start_char"]].strip(),
                     )
                     pred_text = " ".join(between.split()[:4]) if between else "relates to"
 
@@ -599,9 +914,16 @@ class TextToERDPipeline:
             "ambiguities": ambiguities,
         }
 
-    def run(self, raw_text: str) -> dict:
+    def run(
+        self,
+        raw_text: str,
+        *,
+        use_multi_mention_relations: bool | None = None,
+    ) -> dict:
         """Run full pipeline and return ExtractedFacts, RelationalSchema, SQL, and Mermaid."""
-        facts = self.predict_extracted_facts(raw_text)
+        facts = self.predict_extracted_facts(
+            raw_text, use_multi_mention_relations=use_multi_mention_relations
+        )
         schema = generate_relational_schema(facts)
         sql_ddl = to_sql_ddl(schema)
         mermaid_erd = to_mermaid_erd(schema)

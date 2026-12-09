@@ -441,3 +441,336 @@ def test_cross_domain_api_and_sqlite_validation():
         conn.execute("PRAGMA foreign_keys = ON;")
         conn.executescript(data["sql_ddl"])
         conn.close()
+
+
+def test_strategy_e_reconciliation_unit_edge_cases():
+    from src.inference.pipeline import (
+        _flip_cardinality,
+        _reconcile_clause_predictions,
+        _split_sentence_clauses,
+    )
+
+    # Reversed entity orientation
+    assert _flip_cardinality("1:N") == "N:1"
+    assert _flip_cardinality("N:1") == "1:N"
+    assert _flip_cardinality("1:1") == "1:1"
+    assert _flip_cardinality("M:N") == "M:N"
+
+    # Unrelated clauses (no co-occurring clause pair) -> NO_RELATION
+    assert _reconcile_clause_predictions([], 0.55) == ("NO_RELATION", 0.0, 0.0)
+
+    # Duplicate mention pairs in the SAME clause must NOT count as independent reciprocal evidence
+    same_clause_dup = [
+        {"clause_index": 0, "oriented_label": "1:N", "confidence": 0.90, "existence_confidence": 0.95},
+        {"clause_index": 0, "oriented_label": "N:1", "confidence": 0.85, "existence_confidence": 0.90},
+    ]
+    lbl, conf, _ = _reconcile_clause_predictions(same_clause_dup, 0.55)
+    assert lbl == "1:N"
+    assert conf == 0.90
+
+    # Independent 1:N and N:1 across distinct clauses -> M:N with min confidence
+    recip = [
+        {"clause_index": 0, "oriented_label": "1:N", "confidence": 0.90, "existence_confidence": 0.95},
+        {"clause_index": 1, "oriented_label": "N:1", "confidence": 0.65, "existence_confidence": 0.80},
+    ]
+    lbl, conf, _ = _reconcile_clause_predictions(recip, 0.55)
+    assert lbl == "M:N"
+    assert conf == 0.65
+
+    # Conflicting evidence (1:1 vs 1:N across distinct clauses) -> UNKNOWN
+    conflict = [
+        {"clause_index": 0, "oriented_label": "1:1", "confidence": 0.85, "existence_confidence": 0.90},
+        {"clause_index": 1, "oriented_label": "1:N", "confidence": 0.80, "existence_confidence": 0.90},
+    ]
+    lbl, conf, _ = _reconcile_clause_predictions(conflict, 0.55)
+    assert lbl == "UNKNOWN"
+    assert conf == 0.80
+
+    # Insufficient confidence across all clauses -> UNKNOWN
+    low_conf = [
+        {"clause_index": 0, "oriented_label": "1:N", "confidence": 0.54, "existence_confidence": 0.90},
+        {"clause_index": 1, "oriented_label": "M:N", "confidence": 0.41, "existence_confidence": 0.60},
+    ]
+    lbl, _, _ = _reconcile_clause_predictions(low_conf, 0.55)
+    assert lbl == "UNKNOWN"
+
+    # Clause splitter preserves offsets
+    clauses = _split_sentence_clauses("A reviews B, and A approves C.", 10)
+    assert len(clauses) == 2
+    assert clauses[0]["text"] == "A reviews B"
+    assert clauses[0]["start_char"] == 10
+    assert clauses[1]["text"] == "and A approves C."
+
+
+@pytest.mark.skipif(not MODELS_PRESENT, reason="Trained DistilBERT checkpoints not yet placed in models/")
+def test_multi_mention_strategy_e_vs_legacy_across_all_scenarios():
+    import sqlite3
+    from src.api.main import get_pipeline
+
+    pipe = get_pipeline()
+    assert pipe.use_multi_mention_relations is True
+
+    scenarios = [
+        (
+            "Library",
+            "A library has many books, and each book has a unique ISBN, title, and publication year. "
+            "A member can borrow multiple books, and each book can be borrowed by many members. "
+            "Each member has a full name, email, and membership date.",
+            {("library", "book"): "1:N", ("member", "book"): "UNKNOWN"},
+            {("library", "book"): "1:N", ("member", "book"): "UNKNOWN"},
+        ),
+        (
+            "Inventory",
+            "A warehouse stores many items, and each item has a unique SKU, item name, and stock quantity. "
+            "A supplier provides multiple items, and each item can be supplied by many suppliers. "
+            "Each supplier has a company name and phone number.",
+            {("warehouse", "item"): "1:N", ("supplier", "item"): "1:N"},
+            {("warehouse", "item"): "1:N", ("supplier", "item"): "M:N"},
+        ),
+        (
+            "Airline",
+            "An airline operates many flights, and each flight has a flight number, origin, and destination. "
+            "A passenger can book multiple flights, and each flight can carry many passengers. "
+            "Each passenger has a full name, passport number, and email.",
+            {("airline", "flight"): "1:N", ("passenger", "flight"): "1:N"},
+            {("airline", "flight"): "1:N", ("passenger", "flight"): "M:N"},
+        ),
+        (
+            "University",
+            "A university has many departments, and each department has a name and building. "
+            "Each department offers multiple courses with a unique course code, title, and credits. "
+            "A department also has many students, where each student has a full name, email, and phone number. "
+            "Students enroll in many courses, and each course can have many students.",
+            {("university", "department"): "1:N", ("department", "course"): "1:N", ("department", "student"): "1:N", ("student", "course"): "M:N"},
+            {("university", "department"): "1:N", ("department", "course"): "1:N", ("department", "student"): "1:N", ("student", "course"): "M:N"},
+        ),
+        (
+            "Marketplace",
+            "A seller lists many products, and each product has a product name, price, and category. "
+            "A buyer can place multiple orders, and each order has an order date and status. "
+            "Each order can include many products, and each product can appear in many orders.",
+            {("seller", "product"): "1:N", ("buyer", "order"): "1:N", ("order", "product"): "M:N"},
+            {("seller", "product"): "1:N", ("buyer", "order"): "1:N", ("order", "product"): "M:N"},
+        ),
+        (
+            "LMS",
+            "An instructor teaches many courses, and each course has a course code, title, and credits. "
+            "Each course contains many modules, where each module has a module title and duration. "
+            "A student can enroll in many courses, and each course can have many students.",
+            {("instructor", "course"): "1:N", ("course", "module"): "1:N", ("student", "course"): "M:N"},
+            {("instructor", "course"): "1:N", ("course", "module"): "1:N", ("student", "course"): "M:N"},
+        ),
+        (
+            "Banking",
+            "A bank manages many branches, and each branch has a branch code and city. "
+            "Each branch holds many accounts, where each account has an account number, account type, and balance. "
+            "A customer can own multiple accounts, and each account belongs to one customer.",
+            {("bank", "branch"): "1:N", ("branch", "account"): "1:N", ("customer", "account"): "1:N"},
+            {("bank", "branch"): "1:N", ("branch", "account"): "1:N", ("customer", "account"): "1:N"},
+        ),
+        (
+            "Hotel",
+            "A hotel has many rooms, and each room has a room number, floor, and nightly rate. "
+            "A guest can make multiple reservations, and each reservation has a check in date and total price. "
+            "Each reservation books one room.",
+            {("hotel", "room"): "1:N", ("guest", "reservation"): "1:N", ("reservation", "room"): "N:1"},
+            {("hotel", "room"): "1:N", ("guest", "reservation"): "1:N", ("reservation", "room"): "N:1"},
+        ),
+        (
+            "E-Commerce",
+            "Customers create accounts with a unique email and shipping address. "
+            "A customer can place many orders, where each order records an order date and total amount. "
+            "Each order contains one or more order items, and each order item references a product with a quantity and unit price.",
+            {("customer", "account"): "1:N", ("customer", "order"): "1:N", ("order", "order_item"): "1:N", ("order_item", "product"): "N:1"},
+            {("customer", "account"): "1:N", ("customer", "order"): "1:N", ("order", "order_item"): "1:N", ("order_item", "product"): "N:1"},
+        ),
+        (
+            "Hospital",
+            "A hospital employs many doctors, and each doctor belongs to one medical department. "
+            "Each doctor has a full name, specialty, and unique license number. "
+            "A patient can book multiple appointments with doctors, and each appointment has an appointment date and notes.",
+            {("hospital", "doctor"): "1:N", ("doctor", "medical_department"): "N:1", ("patient", "appointment"): "1:N", ("appointment", "doctor"): "N:1"},
+            {("hospital", "doctor"): "1:N", ("doctor", "medical_department"): "N:1", ("patient", "appointment"): "1:N", ("appointment", "doctor"): "N:1"},
+        ),
+        (
+            "Teacher-Student",
+            "A Teacher has multiple Students. A student has multiple subjects. "
+            "A Student has a name, address, student id. A subject has multiple Chapters. A chapter has multiple pages.",
+            {("teacher", "student"): "1:N", ("student", "subject"): "1:N", ("subject", "chapter"): "1:N", ("chapter", "page"): "1:N"},
+            {("teacher", "student"): "1:N", ("student", "subject"): "1:N", ("subject", "chapter"): "1:N", ("chapter", "page"): "1:N"},
+        ),
+        (
+            "True-1N-Control-1",
+            "A league organizes many teams, and each team competes in one league.",
+            {("league", "team"): "1:N"},
+            {("league", "team"): "1:N"},
+        ),
+        (
+            "True-1N-Control-2",
+            "A company employs many workers, and each worker reports to one company.",
+            {("company", "worker"): "1:N"},
+            {("company", "worker"): "1:N"},
+        ),
+        (
+            "True-N1-Control",
+            "Each employee belongs to one department.",
+            {("employee", "department"): "N:1"},
+            {("employee", "department"): "N:1"},
+        ),
+        (
+            "NO_RELATION-Control",
+            "A manager reviews budgets, and a manager approves vacations.",
+            {("manager", "budget"): "1:N", ("budget", "vacation"): "N:1"},
+            {("manager", "budget"): "UNKNOWN", ("manager", "vacation"): "UNKNOWN"},
+        ),
+        (
+            "UNKNOWN-Control",
+            "A member joins a gym.",
+            {("member", "gym"): "UNKNOWN"},
+            {("member", "gym"): "UNKNOWN"},
+        ),
+    ]
+
+    for name, text, exp_legacy, exp_multi in scenarios:
+        res_leg = pipe.run(text, use_multi_mention_relations=False)
+        res_mul = pipe.run(text, use_multi_mention_relations=True)
+
+        # Model 1 entities & attributes remain identical
+        assert res_leg["extracted_facts"]["entities"] == res_mul["extracted_facts"]["entities"], name
+        assert res_leg["extracted_facts"]["attributes"] == res_mul["extracted_facts"]["attributes"], name
+
+        def _rel_map(res: dict) -> dict[tuple[str, str], str]:
+            ents = {e["id"]: e["canonical_hint"] for e in res["extracted_facts"]["entities"]}
+            return {
+                (ents[r["source_entity_id"]], ents[r["target_entity_id"]]): r["cardinality"]
+                for r in res["extracted_facts"]["relationships"]
+            }
+
+        assert _rel_map(res_leg) == exp_legacy, f"{name} legacy: {_rel_map(res_leg)}"
+        assert _rel_map(res_mul) == exp_multi, f"{name} multi: {_rel_map(res_mul)}"
+
+        for mode_name, res in (("legacy", res_leg), ("multi", res_mul)):
+            conn = sqlite3.connect(":memory:")
+            conn.execute("PRAGMA foreign_keys = ON;")
+            conn.executescript(res["sql_ddl"])
+            conn.close()
+
+
+@pytest.mark.skipif(not MODELS_PRESENT, reason="Trained DistilBERT checkpoints not yet placed in models/")
+def test_multi_mention_dependency_clause_relevance_across_commas_and_subordinates():
+    import sqlite3
+    from src.api.main import get_pipeline
+    from src.inference.pipeline import _dependency_clause_key
+
+    pipe = get_pipeline()
+
+    # 1. Dependency bridge links matrix subject/object across parenthetical relative/subordinate commas
+    s1 = "A company, which operates several offices, employs many workers."
+    doc1 = pipe.nlp(s1)
+    assert (
+        _dependency_clause_key(
+            {"start_char": s1.index("company"), "end_char": s1.index("company") + 7},
+            {"start_char": s1.index("workers"), "end_char": s1.index("workers") + 7},
+            doc1,
+            s1,
+        )
+        is not None
+    )
+    assert (
+        _dependency_clause_key(
+            {"start_char": s1.index("offices"), "end_char": s1.index("offices") + 7},
+            {"start_char": s1.index("workers"), "end_char": s1.index("workers") + 7},
+            doc1,
+            s1,
+        )
+        is None
+    )
+
+    # 2. Unrelated coordinated clauses ("reviews budgets, and another manager approves vacations") must NOT bridge
+    s5 = "A manager reviews budgets, and another manager approves vacations."
+    doc5 = pipe.nlp(s5)
+    assert (
+        _dependency_clause_key(
+            {"start_char": s5.index("budgets"), "end_char": s5.index("budgets") + 7},
+            {"start_char": s5.index("vacations"), "end_char": s5.index("vacations") + 9},
+            doc5,
+            s5,
+        )
+        is None
+    )
+
+    # 3. End-to-end checks on subordinate/relative comma sentences & attribute ownership
+    def _rels(res: dict) -> dict[tuple[str, str], str]:
+        ents = {e["id"]: e["canonical_hint"] for e in res["extracted_facts"]["entities"]}
+        return {
+            (ents[r["source_entity_id"]], ents[r["target_entity_id"]]): r["cardinality"]
+            for r in res["extracted_facts"]["relationships"]
+        }
+
+    # Department with relative-clause attribute + offers courses
+    r4 = pipe.run(
+        "A department, which has a unique department code, offers multiple courses.",
+        use_multi_mention_relations=True,
+    )
+    assert _rels(r4) == {("department", "course"): "1:N"}
+    ents4 = {e["id"]: e["canonical_hint"] for e in r4["extracted_facts"]["entities"]}
+    attrs4 = {a["raw_name"]: ents4.get(a["entity_id"]) for a in r4["extracted_facts"]["attributes"]}
+    assert attrs4.get("department code") == "department"
+
+    # Order with subordinate passive clause ("after being placed by a customer") avoids false customer->item
+    r3 = pipe.run(
+        "Each order, after being placed by a customer, contains multiple items.",
+        use_multi_mention_relations=True,
+    )
+    rels3 = _rels(r3)
+    assert rels3.get(("order", "customer")) == "N:1"
+    assert ("customer", "item") not in rels3
+
+    # Unrelated coordinated clauses never fabricate budget -> vacation
+    r5 = pipe.run(s5, use_multi_mention_relations=True)
+    assert ("budget", "vacation") not in _rels(r5)
+
+    for res in (r3, r4, r5):
+        conn = sqlite3.connect(":memory:")
+        conn.execute("PRAGMA foreign_keys = ON;")
+        conn.executescript(res["sql_ddl"])
+        conn.close()
+
+
+@pytest.mark.skipif(not MODELS_PRESENT, reason="Trained DistilBERT checkpoints not yet placed in models/")
+def test_chained_comma_clauses_book_page_line_word_token():
+    import sqlite3
+    from src.api.main import get_pipeline
+
+    pipe = get_pipeline()
+    text = (
+        "A student has many book. "
+        "A book has many pages, a page has many lines. "
+        "A line has many words. "
+        "A word has only one token."
+    )
+    res = pipe.run(text, use_multi_mention_relations=True)
+    facts = res["extracted_facts"]
+    ents = {e["id"]: e["canonical_hint"] for e in facts["entities"]}
+    rels = {
+        (ents[r["source_entity_id"]], ents[r["target_entity_id"]]): (
+            r["cardinality"],
+            r["predicate_text"],
+        )
+        for r in facts["relationships"]
+    }
+
+    assert rels.get(("student", "book")) == ("1:N", "has many")
+    assert rels.get(("book", "page")) == ("1:N", "has many")
+    assert rels.get(("page", "line")) == ("1:N", "has many")
+    assert rels.get(("line", "word")) == ("1:N", "has many")
+    assert rels.get(("word", "token")) == ("1:1", "has only one")
+    assert ("book", "line") not in rels
+    assert len(rels) == 5
+    for _, pred in rels.values():
+        assert "," not in pred
+
+    conn = sqlite3.connect(":memory:")
+    conn.execute("PRAGMA foreign_keys = ON;")
+    conn.executescript(res["sql_ddl"])
+    conn.close()

@@ -14,6 +14,17 @@ _SQL_RESERVED = {
     "references", "right", "select", "set", "table", "then", "time", "to",
     "transaction", "true", "union", "unique", "update", "user", "using",
     "values", "when", "where", "with",
+    # Remaining PostgreSQL reserved keywords (a table named `grant` or
+    # `window` is otherwise emitted unquoted and the DDL fails to parse).
+    "analyse", "analyze", "any", "array", "asymmetric", "authorization",
+    "binary", "both", "cast", "collate", "collation", "concurrently",
+    "current_catalog", "current_role", "current_schema", "current_timestamp",
+    "current_user", "deferrable", "do", "except", "fetch", "freeze", "grant",
+    "ilike", "initially", "intersect", "isnull", "lateral", "leading",
+    "localtime", "localtimestamp", "natural", "notnull", "offset", "only",
+    "overlaps", "placing", "returning", "session_user", "similar", "some",
+    "symmetric", "system_user", "tablesample", "trailing", "variadic",
+    "verbose", "window",
 }
 
 

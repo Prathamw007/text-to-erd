@@ -1,0 +1,21 @@
+.git
+.gitignore
+.venv
+.venv-*
+.pytest_cache
+__pycache__
+*.pyc
+*.pyo
+*.zip
+.DS_Store
+
+# Exclude frontend, datasets, docs, notebooks, tests, scripts, and models from image context.
+# ONNX models are mounted read-only at /app/models/onnx in local staging (or fetched in cloud builds).
+frontend
+data
+docs
+notebooks
+scratch
+scripts
+tests
+models

@@ -133,3 +133,9 @@ def validate_relational_schema(schema: dict) -> None:
             parent_tables = {fk["to_table_id"] for fk in j_fks}
             if len(j_fks) < 2 or len(parent_tables) < 2:
                 raise ValueError(f"Junction table {tbl['id']} must reference >=2 distinct parent tables")
+
+    for urel in schema.get("unresolved_relationships", []):
+        if urel["source_table_id"] not in table_map or urel["target_table_id"] not in table_map:
+            raise ValueError(f"Unresolved conceptual relationship {urel['id']} references unknown table")
+        if urel.get("cardinality") != "UNKNOWN":
+            raise ValueError(f"Unresolved conceptual relationship {urel['id']} must have cardinality='UNKNOWN'")

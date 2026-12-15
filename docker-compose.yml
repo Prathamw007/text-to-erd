@@ -1,0 +1,14 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      TEXT_TO_ERD_INFERENCE_BACKEND: onnx
+      TEXT_TO_ERD_REL_MODEL: v2
+      TEXT_TO_ERD_CORS_ORIGINS: ${TEXT_TO_ERD_CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+    volumes:
+      - ./models/onnx:/app/models/onnx:ro
+    restart: unless-stopped

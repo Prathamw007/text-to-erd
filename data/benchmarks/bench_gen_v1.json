@@ -1,0 +1,1027 @@
+{
+  "benchmark_name": "Bench-Gen v1",
+  "version": "1.0.0",
+  "created_date": "2026-12-14",
+  "policy": "Strict text-grounded cardinality across the full document. Excluded from all training, validation, and tuning workflows.",
+  "examples": [
+    {
+      "id": "BG-01",
+      "category": "S1_cross_sentence",
+      "group_id": null,
+      "domain": "horology",
+      "text": "Each watchmaker can assemble multiple timepieces, where each timepiece has a serial number and caliber name. Each timepiece can also be serviced by multiple watchmakers.",
+      "expected": {
+        "entities": ["watchmaker", "timepiece"],
+        "attributes": [
+          {"owner": "timepiece", "name": "serial_number", "unique": true},
+          {"owner": "timepiece", "name": "caliber_name", "unique": false}
+        ],
+        "relationships": [
+          {"source": "watchmaker", "target": "timepiece", "predicate": "assembles/services", "cardinality": "M:N"}
+        ],
+        "tables": ["watchmaker", "timepiece", "watchmaker_timepiece"],
+        "foreign_keys": [],
+        "junction_tables": [{"pair": ["watchmaker", "timepiece"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-02",
+      "category": "S1_cross_sentence",
+      "group_id": null,
+      "domain": "astronomy_observatory",
+      "text": "A telescope captures multiple observations with an exposure duration and timestamp. Each observation is recorded by exactly one telescope.",
+      "expected": {
+        "entities": ["telescope", "observation"],
+        "attributes": [
+          {"owner": "observation", "name": "exposure_duration", "unique": false},
+          {"owner": "observation", "name": "timestamp", "unique": false}
+        ],
+        "relationships": [
+          {"source": "telescope", "target": "observation", "predicate": "captures", "cardinality": "1:N"}
+        ],
+        "tables": ["telescope", "observation"],
+        "foreign_keys": [{"from_table": "observation", "to_table": "telescope", "unique": false}],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-03",
+      "category": "S1_cross_sentence",
+      "group_id": null,
+      "domain": "minting_security",
+      "text": "Each bullion vault is secured by at most one master key. Each master key unlocks only one bullion vault.",
+      "expected": {
+        "entities": ["bullion_vault", "master_key"],
+        "attributes": [],
+        "relationships": [
+          {"source": "bullion_vault", "target": "master_key", "predicate": "secured by", "cardinality": "1:1"}
+        ],
+        "tables": ["bullion_vault", "master_key"],
+        "foreign_keys": [{"from_table": "master_key", "to_table": "bullion_vault", "unique": true}],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-04",
+      "category": "S1_cross_sentence",
+      "group_id": null,
+      "domain": "ceramics_studio",
+      "text": "A potter can fire pieces in multiple kilns. Each kiln records a peak temperature and chamber volume. Each kiln can be used by many potters.",
+      "expected": {
+        "entities": ["potter", "kiln"],
+        "attributes": [
+          {"owner": "kiln", "name": "peak_temperature", "unique": false},
+          {"owner": "kiln", "name": "chamber_volume", "unique": false}
+        ],
+        "relationships": [
+          {"source": "potter", "target": "kiln", "predicate": "uses", "cardinality": "M:N"}
+        ],
+        "tables": ["potter", "kiln", "potter_kiln"],
+        "foreign_keys": [],
+        "junction_tables": [{"pair": ["potter", "kiln"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-05",
+      "category": "S1_cross_sentence",
+      "group_id": null,
+      "domain": "coffee_roastery",
+      "text": "Each origin lot is roasted by exactly one roaster. A roaster processes multiple origin lots. A roaster supplies multiple cafes, and each cafe buys beans from many roasters.",
+      "expected": {
+        "entities": ["origin_lot", "roaster", "cafe"],
+        "attributes": [],
+        "relationships": [
+          {"source": "origin_lot", "target": "roaster", "predicate": "roasted by", "cardinality": "N:1"},
+          {"source": "roaster", "target": "cafe", "predicate": "supplies", "cardinality": "M:N"}
+        ],
+        "tables": ["origin_lot", "roaster", "cafe", "roaster_cafe"],
+        "foreign_keys": [{"from_table": "origin_lot", "to_table": "roaster", "unique": false}],
+        "junction_tables": [{"pair": ["roaster", "cafe"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-06",
+      "category": "S1_cross_sentence",
+      "group_id": null,
+      "domain": "symphony_orchestra",
+      "text": "Each conductor owns at most one ceremonial baton. Each ceremonial baton belongs to only one conductor. A musician attends multiple rehearsals. Each rehearsal includes many musicians.",
+      "expected": {
+        "entities": ["conductor", "ceremonial_baton", "musician", "rehearsal"],
+        "attributes": [],
+        "relationships": [
+          {"source": "conductor", "target": "ceremonial_baton", "predicate": "owns", "cardinality": "1:1"},
+          {"source": "musician", "target": "rehearsal", "predicate": "attends", "cardinality": "M:N"}
+        ],
+        "tables": ["conductor", "ceremonial_baton", "musician", "rehearsal", "musician_rehearsal"],
+        "foreign_keys": [{"from_table": "ceremonial_baton", "to_table": "conductor", "unique": true}],
+        "junction_tables": [{"pair": ["musician", "rehearsal"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-07",
+      "category": "S2_paraphrase_invariance",
+      "group_id": "P1_herbarium",
+      "domain": "botanical_herbarium",
+      "text": "Each herbarium houses multiple specimens, and each specimen belongs to exactly one herbarium. Every specimen has a unique catalog code and species name. A botanist can examine multiple specimens, and each specimen can be examined by multiple botanists. Each botanist has an email.",
+      "expected": {
+        "entities": ["herbarium", "specimen", "botanist"],
+        "attributes": [
+          {"owner": "specimen", "name": "catalog_code", "unique": true},
+          {"owner": "specimen", "name": "species_name", "unique": false},
+          {"owner": "botanist", "name": "email", "unique": true}
+        ],
+        "relationships": [
+          {"source": "herbarium", "target": "specimen", "predicate": "houses", "cardinality": "1:N"},
+          {"source": "botanist", "target": "specimen", "predicate": "examines", "cardinality": "M:N"}
+        ],
+        "tables": ["herbarium", "specimen", "botanist", "botanist_specimen"],
+        "foreign_keys": [{"from_table": "specimen", "to_table": "herbarium", "unique": false}],
+        "junction_tables": [{"pair": ["botanist", "specimen"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-08",
+      "category": "S2_paraphrase_invariance",
+      "group_id": "P1_herbarium",
+      "domain": "botanical_herbarium",
+      "text": "Every specimen is stored inside a single herbarium, while one herbarium preserves many specimens. Specimens record a unique catalog code and a species name. Botanists inspect many specimens, and any specimen may be inspected by several botanists; each botanist has an email.",
+      "expected": {
+        "entities": ["specimen", "herbarium", "botanist"],
+        "attributes": [
+          {"owner": "specimen", "name": "catalog_code", "unique": true},
+          {"owner": "specimen", "name": "species_name", "unique": false},
+          {"owner": "botanist", "name": "email", "unique": true}
+        ],
+        "relationships": [
+          {"source": "specimen", "target": "herbarium", "predicate": "stored inside", "cardinality": "N:1"},
+          {"source": "botanist", "target": "specimen", "predicate": "inspects", "cardinality": "M:N"}
+        ],
+        "tables": ["specimen", "herbarium", "botanist", "botanist_specimen"],
+        "foreign_keys": [{"from_table": "specimen", "to_table": "herbarium", "unique": false}],
+        "junction_tables": [{"pair": ["botanist", "specimen"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-09",
+      "category": "S2_paraphrase_invariance",
+      "group_id": "P1_herbarium",
+      "domain": "botanical_herbarium",
+      "text": "A botanist, who has an email, can study multiple specimens. Each specimen can be studied by many botanists. Each specimen has a unique catalog code and species name. One herbarium keeps numerous specimens. Every specimen is kept in only one herbarium.",
+      "expected": {
+        "entities": ["botanist", "specimen", "herbarium"],
+        "attributes": [
+          {"owner": "botanist", "name": "email", "unique": true},
+          {"owner": "specimen", "name": "catalog_code", "unique": true},
+          {"owner": "specimen", "name": "species_name", "unique": false}
+        ],
+        "relationships": [
+          {"source": "botanist", "target": "specimen", "predicate": "studies", "cardinality": "M:N"},
+          {"source": "herbarium", "target": "specimen", "predicate": "keeps", "cardinality": "1:N"}
+        ],
+        "tables": ["botanist", "specimen", "herbarium", "botanist_specimen"],
+        "foreign_keys": [{"from_table": "specimen", "to_table": "herbarium", "unique": false}],
+        "junction_tables": [{"pair": ["botanist", "specimen"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-10",
+      "category": "S2_paraphrase_invariance",
+      "group_id": "P2_vineyard",
+      "domain": "vineyard_winemaking",
+      "text": "A vineyard has a region and produces multiple vintages, and each vintage comes from exactly one vineyard. Each vintage has a harvest year and fills multiple barrels, where each barrel belongs to one vintage and carries a unique serial number.",
+      "expected": {
+        "entities": ["vineyard", "vintage", "barrel"],
+        "attributes": [
+          {"owner": "vineyard", "name": "region", "unique": false},
+          {"owner": "vintage", "name": "harvest_year", "unique": false},
+          {"owner": "barrel", "name": "serial_number", "unique": true}
+        ],
+        "relationships": [
+          {"source": "vineyard", "target": "vintage", "predicate": "produces", "cardinality": "1:N"},
+          {"source": "vintage", "target": "barrel", "predicate": "fills", "cardinality": "1:N"}
+        ],
+        "tables": ["vineyard", "vintage", "barrel"],
+        "foreign_keys": [
+          {"from_table": "vintage", "to_table": "vineyard", "unique": false},
+          {"from_table": "barrel", "to_table": "vintage", "unique": false}
+        ],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-11",
+      "category": "S2_paraphrase_invariance",
+      "group_id": "P2_vineyard",
+      "domain": "vineyard_winemaking",
+      "text": "Every barrel, identified by a unique serial number, holds wine from a single vintage. One vintage is aged across several barrels and records a harvest year. Every vintage originates from one vineyard, whereas each vineyard yields many vintages and specifies a region.",
+      "expected": {
+        "entities": ["barrel", "vintage", "vineyard"],
+        "attributes": [
+          {"owner": "barrel", "name": "serial_number", "unique": true},
+          {"owner": "vintage", "name": "harvest_year", "unique": false},
+          {"owner": "vineyard", "name": "region", "unique": false}
+        ],
+        "relationships": [
+          {"source": "barrel", "target": "vintage", "predicate": "holds", "cardinality": "N:1"},
+          {"source": "vintage", "target": "vineyard", "predicate": "originates from", "cardinality": "N:1"}
+        ],
+        "tables": ["barrel", "vintage", "vineyard"],
+        "foreign_keys": [
+          {"from_table": "barrel", "to_table": "vintage", "unique": false},
+          {"from_table": "vintage", "to_table": "vineyard", "unique": false}
+        ],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-12",
+      "category": "S2_paraphrase_invariance",
+      "group_id": "P2_vineyard",
+      "domain": "vineyard_winemaking",
+      "text": "Vineyards record a region. A vineyard releases many vintages. Each vintage is tied to a single vineyard and tracks a harvest year. A vintage is stored in multiple barrels. Each barrel has a unique serial number and is filled with only one vintage.",
+      "expected": {
+        "entities": ["vineyard", "vintage", "barrel"],
+        "attributes": [
+          {"owner": "vineyard", "name": "region", "unique": false},
+          {"owner": "vintage", "name": "harvest_year", "unique": false},
+          {"owner": "barrel", "name": "serial_number", "unique": true}
+        ],
+        "relationships": [
+          {"source": "vineyard", "target": "vintage", "predicate": "releases", "cardinality": "1:N"},
+          {"source": "vintage", "target": "barrel", "predicate": "stored in", "cardinality": "1:N"}
+        ],
+        "tables": ["vineyard", "vintage", "barrel"],
+        "foreign_keys": [
+          {"from_table": "vintage", "to_table": "vineyard", "unique": false},
+          {"from_table": "barrel", "to_table": "vintage", "unique": false}
+        ],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-13",
+      "category": "S3_order_voice_permutation",
+      "group_id": "O1_brewery",
+      "domain": "craft_brewery",
+      "text": "A brewer formulates multiple recipes, and each recipe is authored by exactly one brewer. Each recipe fills many kegs, and every keg contains only one recipe.",
+      "expected": {
+        "entities": ["brewer", "recipe", "keg"],
+        "attributes": [],
+        "relationships": [
+          {"source": "brewer", "target": "recipe", "predicate": "formulates", "cardinality": "1:N"},
+          {"source": "recipe", "target": "keg", "predicate": "fills", "cardinality": "1:N"}
+        ],
+        "tables": ["brewer", "recipe", "keg"],
+        "foreign_keys": [
+          {"from_table": "recipe", "to_table": "brewer", "unique": false},
+          {"from_table": "keg", "to_table": "recipe", "unique": false}
+        ],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-14",
+      "category": "S3_order_voice_permutation",
+      "group_id": "O1_brewery",
+      "domain": "craft_brewery",
+      "text": "Every keg is filled with only one recipe, while each recipe fills many kegs. Each recipe is authored by exactly one brewer, and a brewer formulates multiple recipes.",
+      "expected": {
+        "entities": ["keg", "recipe", "brewer"],
+        "attributes": [],
+        "relationships": [
+          {"source": "keg", "target": "recipe", "predicate": "filled with", "cardinality": "N:1"},
+          {"source": "recipe", "target": "brewer", "predicate": "authored by", "cardinality": "N:1"}
+        ],
+        "tables": ["keg", "recipe", "brewer"],
+        "foreign_keys": [
+          {"from_table": "keg", "to_table": "recipe", "unique": false},
+          {"from_table": "recipe", "to_table": "brewer", "unique": false}
+        ],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-15",
+      "category": "S3_order_voice_permutation",
+      "group_id": "O2_regatta",
+      "domain": "sailboat_regatta",
+      "text": "Each skipper commands at most one yacht, and each yacht is commanded by only one skipper. A yacht can enter multiple regattas, and each regatta hosts many yachts.",
+      "expected": {
+        "entities": ["skipper", "yacht", "regatta"],
+        "attributes": [],
+        "relationships": [
+          {"source": "skipper", "target": "yacht", "predicate": "commands", "cardinality": "1:1"},
+          {"source": "yacht", "target": "regatta", "predicate": "enters", "cardinality": "M:N"}
+        ],
+        "tables": ["skipper", "yacht", "regatta", "yacht_regatta"],
+        "foreign_keys": [{"from_table": "yacht", "to_table": "skipper", "unique": true}],
+        "junction_tables": [{"pair": ["yacht", "regatta"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-16",
+      "category": "S3_order_voice_permutation",
+      "group_id": "O2_regatta",
+      "domain": "sailboat_regatta",
+      "text": "Each regatta hosts many yachts, and a yacht can enter multiple regattas. Each yacht is commanded by only one skipper, and each skipper commands at most one yacht.",
+      "expected": {
+        "entities": ["regatta", "yacht", "skipper"],
+        "attributes": [],
+        "relationships": [
+          {"source": "regatta", "target": "yacht", "predicate": "hosts", "cardinality": "M:N"},
+          {"source": "yacht", "target": "skipper", "predicate": "commanded by", "cardinality": "1:1"}
+        ],
+        "tables": ["regatta", "yacht", "skipper", "regatta_yacht"],
+        "foreign_keys": [{"from_table": "skipper", "to_table": "yacht", "unique": true}],
+        "junction_tables": [{"pair": ["regatta", "yacht"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-17",
+      "category": "S4_strict_cardinality_contrast",
+      "group_id": null,
+      "domain": "custom_tailoring",
+      "text": "Each patron has at most one custom mannequin, and each custom mannequin is fitted exclusively for one patron. Each patron has a full name and phone number.",
+      "expected": {
+        "entities": ["patron", "custom_mannequin"],
+        "attributes": [
+          {"owner": "patron", "name": "full_name", "unique": false},
+          {"owner": "patron", "name": "phone_number", "unique": true}
+        ],
+        "relationships": [
+          {"source": "patron", "target": "custom_mannequin", "predicate": "has", "cardinality": "1:1"}
+        ],
+        "tables": ["patron", "custom_mannequin"],
+        "foreign_keys": [{"from_table": "custom_mannequin", "to_table": "patron", "unique": true}],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-18",
+      "category": "S4_strict_cardinality_contrast",
+      "group_id": null,
+      "domain": "puppet_theater",
+      "text": "Every performance is staged on exactly one stage, while a stage hosts many performances.",
+      "expected": {
+        "entities": ["performance", "stage"],
+        "attributes": [],
+        "relationships": [
+          {"source": "performance", "target": "stage", "predicate": "staged on", "cardinality": "N:1"}
+        ],
+        "tables": ["performance", "stage"],
+        "foreign_keys": [{"from_table": "performance", "to_table": "stage", "unique": false}],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-19",
+      "category": "S4_strict_cardinality_contrast",
+      "group_id": null,
+      "domain": "aquaponics",
+      "text": "Each tank relies on a single pump, and one pump circulates water for several tanks.",
+      "expected": {
+        "entities": ["tank", "pump"],
+        "attributes": [],
+        "relationships": [
+          {"source": "tank", "target": "pump", "predicate": "relies on", "cardinality": "N:1"}
+        ],
+        "tables": ["tank", "pump"],
+        "foreign_keys": [{"from_table": "tank", "to_table": "pump", "unique": false}],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-20",
+      "category": "S4_strict_cardinality_contrast",
+      "group_id": null,
+      "domain": "printmaking_studio",
+      "text": "A printmaker exhibits in several galleries; each gallery represents multiple printmakers.",
+      "expected": {
+        "entities": ["printmaker", "gallery"],
+        "attributes": [],
+        "relationships": [
+          {"source": "printmaker", "target": "gallery", "predicate": "exhibits in", "cardinality": "M:N"}
+        ],
+        "tables": ["printmaker", "gallery", "printmaker_gallery"],
+        "foreign_keys": [],
+        "junction_tables": [{"pair": ["printmaker", "gallery"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-21",
+      "category": "S5_genuine_unknown",
+      "group_id": null,
+      "domain": "glassblowing",
+      "text": "Glassblowers craft sculptures for collectors.",
+      "expected": {
+        "entities": ["glassblower", "sculpture", "collector"],
+        "attributes": [],
+        "relationships": [
+          {"source": "glassblower", "target": "sculpture", "predicate": "craft", "cardinality": "UNKNOWN"},
+          {"source": "sculpture", "target": "collector", "predicate": "for", "cardinality": "UNKNOWN"}
+        ],
+        "tables": ["glassblower", "sculpture", "collector"],
+        "foreign_keys": [],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": [["glassblower", "sculpture"], ["sculpture", "collector"]]
+      }
+    },
+    {
+      "id": "BG-22",
+      "category": "S5_genuine_unknown",
+      "group_id": null,
+      "domain": "apiculture",
+      "text": "Each beekeeper inspects multiple hives, where each hive records a queen age and colony strength.",
+      "expected": {
+        "entities": ["beekeeper", "hive"],
+        "attributes": [
+          {"owner": "hive", "name": "queen_age", "unique": false},
+          {"owner": "hive", "name": "colony_strength", "unique": false}
+        ],
+        "relationships": [
+          {"source": "beekeeper", "target": "hive", "predicate": "inspects", "cardinality": "UNKNOWN"}
+        ],
+        "tables": ["beekeeper", "hive"],
+        "foreign_keys": [],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": [["beekeeper", "hive"]]
+      }
+    },
+    {
+      "id": "BG-23",
+      "category": "S5_genuine_unknown",
+      "group_id": null,
+      "domain": "rare_book_binding",
+      "text": "A binder restores a manuscript with a parchment grade and binding style.",
+      "expected": {
+        "entities": ["binder", "manuscript"],
+        "attributes": [
+          {"owner": "manuscript", "name": "parchment_grade", "unique": false},
+          {"owner": "manuscript", "name": "binding_style", "unique": false}
+        ],
+        "relationships": [
+          {"source": "binder", "target": "manuscript", "predicate": "restores", "cardinality": "UNKNOWN"}
+        ],
+        "tables": ["binder", "manuscript"],
+        "foreign_keys": [],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": [["binder", "manuscript"]]
+      }
+    },
+    {
+      "id": "BG-24",
+      "category": "S5_genuine_unknown",
+      "group_id": null,
+      "domain": "philately",
+      "text": "A philatelist owns multiple albums, and each album belongs to one philatelist. Philatelists trade stamps.",
+      "expected": {
+        "entities": ["philatelist", "album", "stamp"],
+        "attributes": [],
+        "relationships": [
+          {"source": "philatelist", "target": "album", "predicate": "owns", "cardinality": "1:N"},
+          {"source": "philatelist", "target": "stamp", "predicate": "trade", "cardinality": "UNKNOWN"}
+        ],
+        "tables": ["philatelist", "album", "stamp"],
+        "foreign_keys": [{"from_table": "album", "to_table": "philatelist", "unique": false}],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": [["philatelist", "stamp"]]
+      }
+    },
+    {
+      "id": "BG-25",
+      "category": "S6_hard_negatives_and_context",
+      "group_id": null,
+      "domain": "bonsai_nursery",
+      "text": "A nursery wants to build a digital catalog portal where cultivators can register bonsai trees and schedule pruning sessions. Each cultivator has a full name. Each bonsai belongs to one cultivator, and a cultivator cares for many bonsais.",
+      "expected": {
+        "entities": ["cultivator", "bonsai", "pruning_session"],
+        "attributes": [
+          {"owner": "cultivator", "name": "full_name", "unique": false}
+        ],
+        "relationships": [
+          {"source": "cultivator", "target": "bonsai", "predicate": "cares for", "cardinality": "1:N"},
+          {"source": "cultivator", "target": "pruning_session", "predicate": "schedules", "cardinality": "UNKNOWN"}
+        ],
+        "tables": ["cultivator", "bonsai", "pruning_session"],
+        "foreign_keys": [{"from_table": "bonsai", "to_table": "cultivator", "unique": false}],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": [["cultivator", "pruning_session"]]
+      }
+    },
+    {
+      "id": "BG-26",
+      "category": "S6_hard_negatives_and_context",
+      "group_id": null,
+      "domain": "zoo_conservation",
+      "text": "Each enclosure houses several animals and contains multiple sensors. Every animal lives in one enclosure, and every sensor is installed in one enclosure.",
+      "expected": {
+        "entities": ["enclosure", "animal", "sensor"],
+        "attributes": [],
+        "relationships": [
+          {"source": "enclosure", "target": "animal", "predicate": "houses", "cardinality": "1:N"},
+          {"source": "enclosure", "target": "sensor", "predicate": "contains", "cardinality": "1:N"}
+        ],
+        "tables": ["enclosure", "animal", "sensor"],
+        "foreign_keys": [
+          {"from_table": "animal", "to_table": "enclosure", "unique": false},
+          {"from_table": "sensor", "to_table": "enclosure", "unique": false}
+        ],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-27",
+      "category": "S6_hard_negatives_and_context",
+      "group_id": null,
+      "domain": "alpine_mountaineering",
+      "text": "A guide leads multiple expeditions, and each expedition has one guide; meanwhile, a ranger checks multiple permits, and each permit is verified by one ranger.",
+      "expected": {
+        "entities": ["guide", "expedition", "ranger", "permit"],
+        "attributes": [],
+        "relationships": [
+          {"source": "guide", "target": "expedition", "predicate": "leads", "cardinality": "1:N"},
+          {"source": "ranger", "target": "permit", "predicate": "checks", "cardinality": "1:N"}
+        ],
+        "tables": ["guide", "expedition", "ranger", "permit"],
+        "foreign_keys": [
+          {"from_table": "expedition", "to_table": "guide", "unique": false},
+          {"from_table": "permit", "to_table": "ranger", "unique": false}
+        ],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-28",
+      "category": "S6_hard_negatives_and_context",
+      "group_id": null,
+      "domain": "chess_federation",
+      "text": "The platform manages multiple chess clubs. Each club has a club name and registers many players, and each player belongs to exactly one club.",
+      "expected": {
+        "entities": ["club", "player"],
+        "attributes": [
+          {"owner": "club", "name": "club_name", "unique": false}
+        ],
+        "relationships": [
+          {"source": "club", "target": "player", "predicate": "registers", "cardinality": "1:N"}
+        ],
+        "tables": ["club", "player"],
+        "foreign_keys": [{"from_table": "player", "to_table": "club", "unique": false}],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-29",
+      "category": "S7_multi_relationship_pair",
+      "group_id": null,
+      "domain": "comic_publishing",
+      "text": "An illustrator draws many issues, and each issue is drawn by one illustrator. An illustrator can also collect many issues, and each issue can be collected by many illustrators.",
+      "expected": {
+        "entities": ["illustrator", "issue"],
+        "attributes": [],
+        "relationships": [
+          {"source": "illustrator", "target": "issue", "predicate": "draws", "cardinality": "1:N"},
+          {"source": "illustrator", "target": "issue", "predicate": "collects", "cardinality": "M:N"}
+        ],
+        "tables": ["illustrator", "issue", "illustrator_issue"],
+        "foreign_keys": [{"from_table": "issue", "to_table": "illustrator", "unique": false}],
+        "junction_tables": [{"pair": ["illustrator", "issue"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-30",
+      "category": "S7_multi_relationship_pair",
+      "group_id": null,
+      "domain": "patent_prosecution",
+      "text": "Each examiner drafts reports for many patents, and each patent is reviewed by one examiner. Each examiner also signs off on many patents, and each patent is approved by one examiner.",
+      "expected": {
+        "entities": ["examiner", "patent"],
+        "attributes": [],
+        "relationships": [
+          {"source": "examiner", "target": "patent", "predicate": "reviews", "cardinality": "1:N"},
+          {"source": "examiner", "target": "patent", "predicate": "approves", "cardinality": "1:N"}
+        ],
+        "tables": ["examiner", "patent"],
+        "foreign_keys": [
+          {"from_table": "patent", "to_table": "examiner", "unique": false},
+          {"from_table": "patent", "to_table": "examiner", "unique": false}
+        ],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-31",
+      "category": "S7_multi_relationship_pair",
+      "group_id": null,
+      "domain": "maritime_salvage",
+      "text": "Each salvage vessel deploys multiple divers, and each diver is assigned to one salvage vessel. A diver can inspect multiple wrecks, and each wreck can be inspected by multiple divers.",
+      "expected": {
+        "entities": ["salvage_vessel", "diver", "wreck"],
+        "attributes": [],
+        "relationships": [
+          {"source": "salvage_vessel", "target": "diver", "predicate": "deploys", "cardinality": "1:N"},
+          {"source": "diver", "target": "wreck", "predicate": "inspects", "cardinality": "M:N"}
+        ],
+        "tables": ["salvage_vessel", "diver", "wreck", "diver_wreck"],
+        "foreign_keys": [{"from_table": "diver", "to_table": "salvage_vessel", "unique": false}],
+        "junction_tables": [{"pair": ["diver", "wreck"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-32",
+      "category": "S7_multi_relationship_pair",
+      "group_id": null,
+      "domain": "symphony_orchestra",
+      "text": "Each ensemble has exactly one principal musician, and a musician serves as principal of at most one ensemble. Separately, a musician can perform in multiple ensembles, and each ensemble includes many musicians.",
+      "expected": {
+        "entities": ["ensemble", "musician"],
+        "attributes": [],
+        "relationships": [
+          {"source": "ensemble", "target": "musician", "predicate": "principal", "cardinality": "1:1"},
+          {"source": "musician", "target": "ensemble", "predicate": "performs in", "cardinality": "M:N"}
+        ],
+        "tables": ["ensemble", "musician", "musician_ensemble"],
+        "foreign_keys": [{"from_table": "musician", "to_table": "ensemble", "unique": true}],
+        "junction_tables": [{"pair": ["musician", "ensemble"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-33",
+      "category": "S8_coreference_pronouns",
+      "group_id": null,
+      "domain": "subterranean_caving",
+      "text": "A speleologist maps multiple caverns. Each of them is surveyed by only one speleologist.",
+      "expected": {
+        "entities": ["speleologist", "cavern"],
+        "attributes": [],
+        "relationships": [
+          {"source": "speleologist", "target": "cavern", "predicate": "maps", "cardinality": "1:N"}
+        ],
+        "tables": ["speleologist", "cavern"],
+        "foreign_keys": [{"from_table": "cavern", "to_table": "speleologist", "unique": false}],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-34",
+      "category": "S8_coreference_pronouns",
+      "group_id": null,
+      "domain": "coffee_roastery",
+      "text": "A roaster crafts several blends. Each of them can be produced by multiple roasters.",
+      "expected": {
+        "entities": ["roaster", "blend"],
+        "attributes": [],
+        "relationships": [
+          {"source": "roaster", "target": "blend", "predicate": "crafts", "cardinality": "M:N"}
+        ],
+        "tables": ["roaster", "blend", "roaster_blend"],
+        "foreign_keys": [],
+        "junction_tables": [{"pair": ["roaster", "blend"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-35",
+      "category": "S8_coreference_pronouns",
+      "group_id": null,
+      "domain": "custom_tailoring",
+      "text": "Each garment uses at most one pattern. Each one is drafted exclusively for a single garment.",
+      "expected": {
+        "entities": ["garment", "pattern"],
+        "attributes": [],
+        "relationships": [
+          {"source": "garment", "target": "pattern", "predicate": "uses", "cardinality": "1:1"}
+        ],
+        "tables": ["garment", "pattern"],
+        "foreign_keys": [{"from_table": "pattern", "to_table": "garment", "unique": true}],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-36",
+      "category": "S8_coreference_pronouns",
+      "group_id": null,
+      "domain": "astronomy_observatory",
+      "text": "An astronomer reserves multiple telescopes, and each telescope can be reserved by multiple astronomers. A dome houses one telescope, and each telescope stands inside one dome. Its diameter and shutter status are logged daily.",
+      "expected": {
+        "entities": ["astronomer", "telescope", "dome"],
+        "attributes": [
+          {"owner": "dome", "name": "diameter", "unique": false},
+          {"owner": "dome", "name": "shutter_status", "unique": false}
+        ],
+        "relationships": [
+          {"source": "astronomer", "target": "telescope", "predicate": "reserves", "cardinality": "M:N"},
+          {"source": "dome", "target": "telescope", "predicate": "houses", "cardinality": "1:1"}
+        ],
+        "tables": ["astronomer", "telescope", "dome", "astronomer_telescope"],
+        "foreign_keys": [{"from_table": "telescope", "to_table": "dome", "unique": true}],
+        "junction_tables": [{"pair": ["astronomer", "telescope"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-37",
+      "category": "S9_long_multi_paragraph",
+      "group_id": null,
+      "domain": "maritime_salvage_long",
+      "text": "Our maritime operations division coordinates deep-sea recovery missions across international waters with strict safety auditing, weather forecasting, equipment certification, and environmental compliance documentation before every voyage departs port. Operations planners review maritime charts, tide tables, fuel reserves, and regulatory permits well in advance to keep crews safe during extended offshore stays. Each salvage company operates multiple rescue ships, and each rescue ship belongs to one salvage company. Every rescue ship has a unique hull number, vessel name, and displacement tonnage. Before sailing, engineering officers inspect generators, cranes, sonar rigs, and decompression chambers, while port authorities verify crew manifests, radio frequencies, emergency beacon batteries, and coastal transit clearances across every waypoint along the planned maritime corridor. Weather briefings are archived every six hours alongside acoustic sea-floor maps, current velocity measurements, and visibility logs so marine surveyors can review operational conditions after each expedition concludes. Each rescue ship carries multiple submersibles, and each submersible is assigned to one rescue ship. Every submersible records a maximum depth and battery capacity. During offshore surveys, support engineers calibrate thrusters, hydraulic manipulators, optical cameras, tether winches, and pressure hulls under strict quality checklists while mission coordinators document shift rotations, diving logs, oxygen mixes, and contingency evacuation procedures for nearby coast guard stations. Once on site, crews deploy acoustic transponders, establish surface exclusion zones, monitor sea-state telemetry continuously, and transmit hourly progress bulletins back to onshore dispatchers who coordinate tugboats, barges, and customs brokers for recovered cargo handling. After recovery operations begin, each submersible inspects multiple shipwrecks, and each shipwreck can be inspected by multiple submersibles. Every shipwreck has a wreck code and discovery year. Finally, each salvage contract covers one shipwreck, and each shipwreck has at most one active salvage contract, with each salvage contract recording a contract value and signing date.",
+      "expected": {
+        "entities": ["salvage_company", "rescue_ship", "submersible", "shipwreck", "salvage_contract"],
+        "attributes": [
+          {"owner": "rescue_ship", "name": "hull_number", "unique": true},
+          {"owner": "rescue_ship", "name": "vessel_name", "unique": false},
+          {"owner": "rescue_ship", "name": "displacement_tonnage", "unique": false},
+          {"owner": "submersible", "name": "maximum_depth", "unique": false},
+          {"owner": "submersible", "name": "battery_capacity", "unique": false},
+          {"owner": "shipwreck", "name": "wreck_code", "unique": true},
+          {"owner": "shipwreck", "name": "discovery_year", "unique": false},
+          {"owner": "salvage_contract", "name": "contract_value", "unique": false},
+          {"owner": "salvage_contract", "name": "signing_date", "unique": false}
+        ],
+        "relationships": [
+          {"source": "salvage_company", "target": "rescue_ship", "predicate": "operates", "cardinality": "1:N"},
+          {"source": "rescue_ship", "target": "submersible", "predicate": "carries", "cardinality": "1:N"},
+          {"source": "submersible", "target": "shipwreck", "predicate": "inspects", "cardinality": "M:N"},
+          {"source": "salvage_contract", "target": "shipwreck", "predicate": "covers", "cardinality": "1:1"}
+        ],
+        "tables": ["salvage_company", "rescue_ship", "submersible", "shipwreck", "salvage_contract", "submersible_shipwreck"],
+        "foreign_keys": [
+          {"from_table": "rescue_ship", "to_table": "salvage_company", "unique": false},
+          {"from_table": "submersible", "to_table": "rescue_ship", "unique": false},
+          {"from_table": "shipwreck", "to_table": "salvage_contract", "unique": true}
+        ],
+        "junction_tables": [{"pair": ["submersible", "shipwreck"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-38",
+      "category": "S9_long_multi_paragraph",
+      "group_id": null,
+      "domain": "botanical_exhibitions",
+      "text": "A conservatory manages multiple glasshouses, and each glasshouse belongs to one conservatory. Each glasshouse has a unique wing code and humidity level. A glasshouse cultivates multiple orchids, and each orchid grows in one glasshouse; every orchid records a botanical name and bloom season. A curator oversees multiple glasshouses, and each glasshouse can be overseen by multiple curators. Each curator has a full name and email. Curators also organize exhibitions.",
+      "expected": {
+        "entities": ["conservatory", "glasshouse", "orchid", "curator", "exhibition"],
+        "attributes": [
+          {"owner": "glasshouse", "name": "wing_code", "unique": true},
+          {"owner": "glasshouse", "name": "humidity_level", "unique": false},
+          {"owner": "orchid", "name": "botanical_name", "unique": false},
+          {"owner": "orchid", "name": "bloom_season", "unique": false},
+          {"owner": "curator", "name": "full_name", "unique": false},
+          {"owner": "curator", "name": "email", "unique": true}
+        ],
+        "relationships": [
+          {"source": "conservatory", "target": "glasshouse", "predicate": "manages", "cardinality": "1:N"},
+          {"source": "glasshouse", "target": "orchid", "predicate": "cultivates", "cardinality": "1:N"},
+          {"source": "curator", "target": "glasshouse", "predicate": "oversees", "cardinality": "M:N"},
+          {"source": "curator", "target": "exhibition", "predicate": "organize", "cardinality": "UNKNOWN"}
+        ],
+        "tables": ["conservatory", "glasshouse", "orchid", "curator", "exhibition", "curator_glasshouse"],
+        "foreign_keys": [
+          {"from_table": "glasshouse", "to_table": "conservatory", "unique": false},
+          {"from_table": "orchid", "to_table": "glasshouse", "unique": false}
+        ],
+        "junction_tables": [{"pair": ["curator", "glasshouse"], "attributes": []}],
+        "unresolved_unknown_pairs": [["curator", "exhibition"]]
+      }
+    },
+    {
+      "id": "BG-39",
+      "category": "S9_long_multi_paragraph",
+      "group_id": null,
+      "domain": "aquaponics_operations",
+      "text": "An aquaponics farm operates multiple grow beds. Each grow bed has a bed code and surface area. Each grow bed belongs to one aquaponics farm. A grower monitors multiple grow beds. Each grow bed can be monitored by multiple growers. A grow bed supports multiple crops, and each crop is planted in one grow bed, recording a variety name and harvest date.",
+      "expected": {
+        "entities": ["aquaponics_farm", "grow_bed", "grower", "crop"],
+        "attributes": [
+          {"owner": "grow_bed", "name": "bed_code", "unique": true},
+          {"owner": "grow_bed", "name": "surface_area", "unique": false},
+          {"owner": "crop", "name": "variety_name", "unique": false},
+          {"owner": "crop", "name": "harvest_date", "unique": false}
+        ],
+        "relationships": [
+          {"source": "aquaponics_farm", "target": "grow_bed", "predicate": "operates", "cardinality": "1:N"},
+          {"source": "grower", "target": "grow_bed", "predicate": "monitors", "cardinality": "M:N"},
+          {"source": "grow_bed", "target": "crop", "predicate": "supports", "cardinality": "1:N"}
+        ],
+        "tables": ["aquaponics_farm", "grow_bed", "grower", "crop", "grower_grow_bed"],
+        "foreign_keys": [
+          {"from_table": "grow_bed", "to_table": "aquaponics_farm", "unique": false},
+          {"from_table": "crop", "to_table": "grow_bed", "unique": false}
+        ],
+        "junction_tables": [{"pair": ["grower", "grow_bed"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-40",
+      "category": "S10_complex_er_constructs",
+      "group_id": null,
+      "domain": "chess_federation",
+      "text": "A player competes in multiple tournaments with a final rank and rating delta, and each tournament hosts many players.",
+      "expected": {
+        "entities": ["player", "tournament"],
+        "attributes": [
+          {"owner": "player_tournament", "name": "final_rank", "unique": false},
+          {"owner": "player_tournament", "name": "rating_delta", "unique": false}
+        ],
+        "relationships": [
+          {"source": "player", "target": "tournament", "predicate": "competes in", "cardinality": "M:N"}
+        ],
+        "tables": ["player", "tournament", "player_tournament"],
+        "foreign_keys": [],
+        "junction_tables": [{"pair": ["player", "tournament"], "attributes": ["final_rank", "rating_delta"]}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-41",
+      "category": "S10_complex_er_constructs",
+      "group_id": null,
+      "domain": "botanical_taxonomy",
+      "text": "Each taxon has a scientific name and can contain multiple child taxa, while each taxon belongs to at most one parent taxon.",
+      "expected": {
+        "entities": ["taxon"],
+        "attributes": [
+          {"owner": "taxon", "name": "scientific_name", "unique": false}
+        ],
+        "relationships": [
+          {"source": "taxon", "target": "taxon", "predicate": "parent of", "cardinality": "1:N"}
+        ],
+        "tables": ["taxon"],
+        "foreign_keys": [{"from_table": "taxon", "to_table": "taxon", "unique": false}],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-42",
+      "category": "S10_complex_er_constructs",
+      "group_id": null,
+      "domain": "sailboat_regatta",
+      "text": "A crew consists of between 2 and 8 sailors, and each sailor sails on exactly 1 crew.",
+      "expected": {
+        "entities": ["crew", "sailor"],
+        "attributes": [],
+        "relationships": [
+          {"source": "crew", "target": "sailor", "predicate": "consists of", "cardinality": "1:N"}
+        ],
+        "tables": ["crew", "sailor"],
+        "foreign_keys": [{"from_table": "sailor", "to_table": "crew", "unique": false}],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-43",
+      "category": "S10_complex_er_constructs",
+      "group_id": null,
+      "domain": "glassblowing",
+      "text": "Each sculpture may optionally be displayed in at most one gallery, while a gallery displays multiple sculptures.",
+      "expected": {
+        "entities": ["sculpture", "gallery"],
+        "attributes": [],
+        "relationships": [
+          {"source": "sculpture", "target": "gallery", "predicate": "displayed in", "cardinality": "N:1"}
+        ],
+        "tables": ["sculpture", "gallery"],
+        "foreign_keys": [{"from_table": "sculpture", "to_table": "gallery", "unique": false}],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-44",
+      "category": "S11_lexical_and_morphology",
+      "group_id": null,
+      "domain": "scholarship_jury",
+      "text": "Each jury evaluates multiple criteria, and each criterion belongs to one jury. Each criterion has a weight and rubric title.",
+      "expected": {
+        "entities": ["jury", "criterion"],
+        "attributes": [
+          {"owner": "criterion", "name": "weight", "unique": false},
+          {"owner": "criterion", "name": "rubric_title", "unique": false}
+        ],
+        "relationships": [
+          {"source": "jury", "target": "criterion", "predicate": "evaluates", "cardinality": "1:N"}
+        ],
+        "tables": ["jury", "criterion"],
+        "foreign_keys": [{"from_table": "criterion", "to_table": "jury", "unique": false}],
+        "junction_tables": [],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-45",
+      "category": "S11_lexical_and_morphology",
+      "group_id": null,
+      "domain": "tapestry_patronage",
+      "text": "Each patron commissions multiple tapestries, and every tapestry is commissioned by a single patron. A weaver restores multiple tapestries, and each tapestry may be restored by several weavers.",
+      "expected": {
+        "entities": ["patron", "tapestry", "weaver"],
+        "attributes": [],
+        "relationships": [
+          {"source": "patron", "target": "tapestry", "predicate": "commissions", "cardinality": "1:N"},
+          {"source": "weaver", "target": "tapestry", "predicate": "restores", "cardinality": "M:N"}
+        ],
+        "tables": ["patron", "tapestry", "weaver", "weaver_tapestry"],
+        "foreign_keys": [{"from_table": "tapestry", "to_table": "patron", "unique": false}],
+        "junction_tables": [{"pair": ["weaver", "tapestry"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-46",
+      "category": "S11_lexical_and_morphology",
+      "group_id": null,
+      "domain": "rare_book_auction",
+      "text": "A collector bids on several manuscripts. Each manuscript can receive bids from multiple buyers.",
+      "expected": {
+        "entities": ["collector", "manuscript"],
+        "attributes": [],
+        "relationships": [
+          {"source": "collector", "target": "manuscript", "predicate": "bids on", "cardinality": "M:N"}
+        ],
+        "tables": ["collector", "manuscript", "collector_manuscript"],
+        "foreign_keys": [],
+        "junction_tables": [{"pair": ["collector", "manuscript"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-47",
+      "category": "S12_casual_noisy_prose",
+      "group_id": null,
+      "domain": "artisan_bakery",
+      "text": "So basically a bakery bakes lots of pastries and each pastry is made by just one bakery, plus a bakery supplies many cafes and every cafe can work with many bakeries.",
+      "expected": {
+        "entities": ["bakery", "pastry", "cafe"],
+        "attributes": [],
+        "relationships": [
+          {"source": "bakery", "target": "pastry", "predicate": "bakes", "cardinality": "1:N"},
+          {"source": "bakery", "target": "cafe", "predicate": "supplies", "cardinality": "M:N"}
+        ],
+        "tables": ["bakery", "pastry", "cafe", "bakery_cafe"],
+        "foreign_keys": [{"from_table": "pastry", "to_table": "bakery", "unique": false}],
+        "junction_tables": [{"pair": ["bakery", "cafe"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    },
+    {
+      "id": "BG-48",
+      "category": "S12_casual_noisy_prose",
+      "group_id": null,
+      "domain": "apiculture_notes",
+      "text": "Apiary has many hives with a unique hive id and location. Each hive belongs to 1 apiary. Beekeeper tends many hives; each hive is tended by many beekeepers. Harvest has weight and harvest date, and each harvest comes from 1 hive while a hive yields many harvests.",
+      "expected": {
+        "entities": ["apiary", "hive", "beekeeper", "harvest"],
+        "attributes": [
+          {"owner": "hive", "name": "hive_id", "unique": true},
+          {"owner": "hive", "name": "location", "unique": false},
+          {"owner": "harvest", "name": "weight", "unique": false},
+          {"owner": "harvest", "name": "harvest_date", "unique": false}
+        ],
+        "relationships": [
+          {"source": "apiary", "target": "hive", "predicate": "has", "cardinality": "1:N"},
+          {"source": "beekeeper", "target": "hive", "predicate": "tends", "cardinality": "M:N"},
+          {"source": "harvest", "target": "hive", "predicate": "comes from", "cardinality": "N:1"}
+        ],
+        "tables": ["apiary", "hive", "beekeeper", "harvest", "beekeeper_hive"],
+        "foreign_keys": [
+          {"from_table": "hive", "to_table": "apiary", "unique": false},
+          {"from_table": "harvest", "to_table": "hive", "unique": false}
+        ],
+        "junction_tables": [{"pair": ["beekeeper", "hive"], "attributes": []}],
+        "unresolved_unknown_pairs": []
+      }
+    }
+  ]
+}

@@ -103,6 +103,7 @@ def _employee_facts(cardinality: str) -> dict:
         ("feedback_score", "INT"),  # "fee" in "feedback" -> DECIMAL
         ("province", "VARCHAR(255)"),  # "vin" in "province" -> VARCHAR(50)
         ("biology_grade", "VARCHAR(255)"),  # "bio" in "biology" -> TEXT
+        ("operating_system", "VARCHAR(255)"),  # "rating" in "operating" -> INT
         # Intended behaviour that must be preserved.
         ("created_at", "TIMESTAMP"),
         ("updated_at", "TIMESTAMP"),
@@ -130,6 +131,7 @@ def _employee_facts(cardinality: str) -> dict:
         ("number_of_pages", "INT"),
         ("birth_year", "INT"),
         ("rating", "INT"),
+        ("user_ratings", "INT"),
         ("notes", "TEXT"),
         ("bio", "TEXT"),
         ("course_code", "VARCHAR(50)"),

@@ -785,9 +785,10 @@ def normalize_table_name(raw_name: str, canonical_hint: str | None = None) -> st
 
 # Short keywords that commonly appear inside unrelated words (e.g. "age" in
 # "manager"/"message"/"language", "rate" in "corporate", "fee" in "coffee",
-# "count" in "account", "date" in "candidate") only match a whole name token.
+# "count" in "account", "date" in "candidate", "rating" in "operating")
+# only match a whole name token.
 _EXACT_TOKEN_TYPE_KEYWORDS: frozenset[str] = frozenset(
-    {"age", "at", "bio", "cost", "count", "date", "doi", "fee", "rate", "rent", "sku", "time", "vin"}
+    {"age", "at", "bio", "cost", "count", "date", "doi", "fee", "rate", "rating", "rent", "sku", "time", "vin"}
 )
 
 

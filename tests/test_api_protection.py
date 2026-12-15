@@ -84,6 +84,7 @@ def _stub_pipeline_result() -> dict[str, Any]:
         },
         "sql_ddl": "CREATE TABLE library (library_id INTEGER PRIMARY KEY);",
         "mermaid_erd": "erDiagram\n    LIBRARY {\n        int library_id PK\n    }",
+        "conceptual_mermaid_erd": "erDiagram\n    LIBRARY {\n        int library_id PK\n    }",
     }
 
 
@@ -142,6 +143,7 @@ def test_direct_unauthenticated_requests_rejected_403_before_model_load(monkeypa
         "relational_schema",
         "sql_ddl",
         "mermaid_erd",
+        "conceptual_mermaid_erd",
         "unresolved_items",
         "diagnostics",
     }

@@ -416,7 +416,8 @@ def test_health_endpoint_exposes_cardinality_policy(monkeypatch: pytest.MonkeyPa
     body_six = r_six.json()
     assert body_six["rel_architecture"] == "six_class"
     assert body_six["cardinality_policy"] == "six_class_direct"
-    assert body_six["models_loaded"] is False
+    # `models_loaded` is only reported once model files are present; health must never load them.
+    assert body_six.get("models_loaded", False) is False
 
     # Factored ONNX explicitly selected -> reports closed_world_many (default) and strict
     monkeypatch.setenv(REL_ARCH_ENV_VAR, "factored")
@@ -426,8 +427,8 @@ def test_health_endpoint_exposes_cardinality_policy(monkeypatch: pytest.MonkeyPa
     assert body_cw["rel_architecture"] == "factored"
     assert body_cw["rel_runtime"] == "onnx"
     assert body_cw["cardinality_policy"] == "closed_world_many"
-    assert body_cw["rel_model"] == "models/onnx/relation_factored_stage2"
-    assert body_cw["models_loaded"] is False
+    assert Path(body_cw["rel_model"]) == Path("models/onnx/relation_factored_stage2")
+    assert body_cw.get("models_loaded", False) is False
 
     monkeypatch.setenv(CARDINALITY_POLICY_ENV_VAR, "strict")
     r2 = client.get("/api/health")

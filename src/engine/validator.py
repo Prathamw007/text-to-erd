@@ -130,9 +130,11 @@ def validate_relational_schema(schema: dict) -> None:
             if len(tbl["primary_key"]) < 2:
                 raise ValueError(f"Junction table {tbl['id']} must have composite PK (>=2 cols)")
             j_fks = fks_by_from_table.get(tbl["id"], [])
-            parent_tables = {fk["to_table_id"] for fk in j_fks}
-            if len(j_fks) < 2 or len(parent_tables) < 2:
-                raise ValueError(f"Junction table {tbl['id']} must reference >=2 distinct parent tables")
+            # A self-referential M:N (employee mentors employee) legitimately
+            # points both FKs at one parent table, through distinct columns.
+            fk_columns = {fk["from_column_id"] for fk in j_fks}
+            if len(j_fks) < 2 or len(fk_columns) < 2:
+                raise ValueError(f"Junction table {tbl['id']} must reference its parent table(s) through >=2 distinct FK columns")
 
     for urel in schema.get("unresolved_relationships", []):
         if urel["source_table_id"] not in table_map or urel["target_table_id"] not in table_map:

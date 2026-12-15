@@ -783,88 +783,111 @@ def normalize_table_name(raw_name: str, canonical_hint: str | None = None) -> st
     return "_".join(parts)
 
 
-def infer_sql_type(col_name: str, is_identifier_hint: bool = False) -> tuple[str, str]:
-    """Deterministically infer (sql_type, type_decision_source) from column name."""
-    name = col_name.lower()
+# Short keywords that commonly appear inside unrelated words (e.g. "age" in
+# "manager"/"message"/"language", "rate" in "corporate", "fee" in "coffee",
+# "count" in "account", "date" in "candidate") only match a whole name token.
+_EXACT_TOKEN_TYPE_KEYWORDS: frozenset[str] = frozenset(
+    {"age", "at", "bio", "cost", "count", "date", "doi", "fee", "rate", "rent", "sku", "time", "vin"}
+)
 
-    if any(k in name for k in ("timestamp", "_at")) or name == "created_date":
+
+def _name_has_keyword(tokens: list[str], keywords: tuple[str, ...]) -> bool:
+    """Whether any snake_case token of a column name matches one of `keywords`.
+
+    A token matches a keyword exactly or as a simple plural (`prices`, `fees`).
+    Longer keywords also match as the suffix of a compound token
+    (`username` -> name, `zipcode` -> code, `unitprice` -> price).
+    """
+    for kw in keywords:
+        for tok in tokens:
+            if tok in (kw, f"{kw}s", f"{kw}es"):
+                return True
+            if kw not in _EXACT_TOKEN_TYPE_KEYWORDS and tok.endswith((kw, f"{kw}s")):
+                return True
+    return False
+
+
+def infer_sql_type(col_name: str, is_identifier_hint: bool = False) -> tuple[str, str]:
+    """Deterministically infer (sql_type, type_decision_source) from column name.
+
+    Keywords are matched against whole snake_case tokens rather than raw
+    substrings, so `manager_name` is not typed INT because it contains "age".
+    """
+    name = col_name.lower()
+    tokens = [t for t in name.split("_") if t]
+
+    def has(*keywords: str) -> bool:
+        return _name_has_keyword(tokens, keywords)
+
+    if has("timestamp") or (len(tokens) > 1 and tokens[-1] == "at") or name == "created_date":
         return "TIMESTAMP", "rule_name_heuristic"
-    if name.endswith("_date") or "date_" in name or "deadline" in name:
+    if has("date", "deadline"):
         return "DATE", "rule_name_heuristic"
-    if name.endswith("_time") or "time_" in name or name == "recorded_time":
+    if has("time") or name == "recorded_time":
         return "TIME", "rule_name_heuristic"
     if name.startswith(("is_", "has_")) or name.endswith("_flag"):
         return "BOOLEAN", "rule_name_heuristic"
-    if any(
-        k in name
-        for k in (
-            "price",
-            "amount",
-            "balance",
-            "fee",
-            "cost",
-            "rate",
-            "salary",
-            "revenue",
-            "deductible",
-            "copay",
-            "limit",
-            "weight",
-            "percentage",
-            "value",
-            "deposit",
-            "rent",
-        )
+    if has(
+        "price",
+        "amount",
+        "balance",
+        "fee",
+        "cost",
+        "rate",
+        "salary",
+        "revenue",
+        "deductible",
+        "copay",
+        "limit",
+        "weight",
+        "percentage",
+        "value",
+        "deposit",
+        "rent",
     ):
         return "DECIMAL(10,2)", "rule_name_heuristic"
-    if any(
-        k in name
-        for k in (
-            "count",
-            "credits",
-            "quantity",
-            "capacity",
-            "year",
-            "century",
-            "floor",
-            "duration",
-            "age",
-            "hours",
-            "score",
-            "rating",
-            "size",
-            "mileage",
-            "stock",
-            "threshold",
-            "seats",
-        )
+    if name.startswith(("num_", "number_of_", "no_of_")) or has(
+        "count",
+        "credits",
+        "quantity",
+        "capacity",
+        "year",
+        "century",
+        "floor",
+        "duration",
+        "age",
+        "hours",
+        "score",
+        "rating",
+        "size",
+        "mileage",
+        "stock",
+        "threshold",
+        "seats",
     ):
         return "INT", "rule_name_heuristic"
-    if any(k in name for k in ("notes", "description", "comment", "bio", "summary")):
+    if has("notes", "description", "comment", "bio", "summary"):
         return "TEXT", "rule_name_heuristic"
-    if any(k in name for k in ("code", "sku", "isbn", "doi", "vin", "barcode", "slug", "license")):
+    if has("code", "sku", "isbn", "doi", "vin", "barcode", "slug", "license"):
         return "VARCHAR(50)", "rule_name_heuristic"
     if (
         is_identifier_hint
         or name == "name"
-        or any(
-            k in name
-            for k in (
-                "email",
-                "url",
-                "name",
-                "title",
-                "address",
-                "city",
-                "location",
-                "type",
-                "status",
-                "tier",
-                "grade",
-                "number",
-                "phone",
-                "id",
-            )
+        or has(
+            "email",
+            "url",
+            "name",
+            "title",
+            "address",
+            "city",
+            "location",
+            "type",
+            "status",
+            "tier",
+            "grade",
+            "number",
+            "phone",
+            "id",
         )
     ):
         return "VARCHAR(255)", "rule_name_heuristic"
@@ -886,6 +909,7 @@ def generate_relational_schema(facts: dict) -> dict:
     ent_to_table_id: dict[str, str] = {}
     table_by_id: dict[str, dict] = {}
     used_table_names: set[str] = set()
+    used_col_ids: set[str] = set()
     diag_counter = 0
     unres_counter = 0
 
@@ -901,6 +925,19 @@ def generate_relational_schema(facts: dict) -> dict:
                 "message": message,
             }
         )
+
+    def new_col_id(tbl_name: str, col_name: str) -> str:
+        # `col_{table}_{column}` is ambiguous across tables (table `order` +
+        # column `item_status` vs table `order_item` + column `status`), so
+        # suffix the rare colliding id to keep column ids globally unique.
+        base = f"col_{tbl_name}_{col_name}"
+        col_id = base
+        n = 2
+        while col_id in used_col_ids:
+            col_id = f"{base}_{n}"
+            n += 1
+        used_col_ids.add(col_id)
+        return col_id
 
     def add_unresolved(
         source_ir_id: str, reason: str, suggested_options: list[str], message: str
@@ -930,7 +967,7 @@ def generate_relational_schema(facts: dict) -> dict:
 
         tbl_id = f"tbl_{tbl_name}"
         pk_name = f"{tbl_name}_id"
-        pk_col_id = f"col_{tbl_name}_{pk_name}"
+        pk_col_id = new_col_id(tbl_name, pk_name)
         explicit_pk_attr = next(
             (
                 attr
@@ -1036,7 +1073,7 @@ def generate_relational_schema(facts: dict) -> dict:
 
         is_id_hint = bool(attr.get("is_identifier_hint", False))
         sql_type, type_src = infer_sql_type(col_name, is_identifier_hint=is_id_hint)
-        col_id = f"col_{tbl['name']}_{col_name}"
+        col_id = new_col_id(tbl["name"], col_name)
         tbl["columns"].append(
             {
                 "id": col_id,
@@ -1072,6 +1109,9 @@ def generate_relational_schema(facts: dict) -> dict:
         rel_id: str,
     ) -> dict:
         nonlocal fk_counter
+        # A self-referential FK (employee.manager -> employee) must be nullable,
+        # otherwise the first row can never be inserted.
+        is_self_reference = child_tbl["id"] == parent_tbl["id"]
         parent_pk_id = parent_tbl["primary_key"][0]
         parent_pk_col = next(c for c in parent_tbl["columns"] if c["id"] == parent_pk_id)
 
@@ -1083,14 +1123,14 @@ def generate_relational_schema(facts: dict) -> dict:
             fk_name = f"{fk_base}_{suf}"
             suf += 1
 
-        fk_col_id = f"col_{child_tbl['name']}_{fk_name}"
+        fk_col_id = new_col_id(child_tbl["name"], fk_name)
         child_tbl["columns"].append(
             {
                 "id": fk_col_id,
                 "name": fk_name,
                 "data_type": parent_pk_col["data_type"],
                 "type_decision_source": "rule_fk_match",
-                "nullable": False,
+                "nullable": is_self_reference and not is_pk,
                 "unique": unique_fk,
                 "is_primary_key": is_pk,
                 "is_foreign_key": True,

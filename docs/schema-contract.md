@@ -247,7 +247,7 @@ To keep the system debuggable, testable, and free of silent hallucinations, the 
 1. **Non-Empty Primary Key**: Every table in `tables[]` MUST have `len(primary_key) >= 1`, and every ID in `primary_key` MUST exist in that table's `columns[]` with `is_primary_key: true` and `nullable: false`.
 2. **Unique Names**: All `tables[].name` values MUST be unique. Within each table, all `columns[].name` values MUST be unique.
 3. **Foreign Key Integrity**: Every `foreign_keys[]` entry MUST reference valid `from_table_id`/`from_column_id` and `to_table_id`/`to_column_id`, where `to_column_id` is a primary key (or unique) column of `to_table_id`.
-4. **Junction Table Invariant**: Every table with `is_junction: true` MUST have `len(primary_key) >= 2` and at least 2 entries in `foreign_keys[]` pointing to distinct parent tables.
+4. **Junction Table Invariant**: Every table with `is_junction: true` MUST have `len(primary_key) >= 2` and at least 2 entries in `foreign_keys[]` from distinct FK columns. These normally point to distinct parent tables; a self-referential M:N relationship points both at the same parent table (e.g. `employee_employee.employee_id` and `employee_employee.employee_id_2`).
 5. **Provenance Completeness**:
    - Any column with `decision_source == "ml_attribute"` MUST have a non-null `source_attribute_id`.
    - Any column with `decision_source == "rule_synthesized_pk"` or `"rule_synthesized_fk"` MUST have `source_attribute_id == null` and a corresponding `SURROGATE_PK_SYNTHESIZED` or `FK_SYNTHESIZED` entry in `diagnostics[]`.

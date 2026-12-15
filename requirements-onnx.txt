@@ -1,0 +1,11 @@
+# Lean ONNX-only production runtime dependencies for Text-to-ERD FastAPI backend.
+# Excludes torch, training, evaluation, and notebook packages.
+fastapi==0.165.1
+uvicorn==0.55.0
+pydantic==2.14.4
+numpy==2.5.5
+onnxruntime==1.32.0
+spacy==3.8.18
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+transformers==5.26.0
+tokenizers==0.23.3

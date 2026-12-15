@@ -1,0 +1,271 @@
+{
+  "dataset_version": "ner_expansion_p3a_2",
+  "created_date": "2026-12-14",
+  "description": "Isolated Model 1 NER dataset combining frozen semantic_ner_v3_curated (77 train / 15 val / 9 test) with 34 human-reviewed P3A.2 expansion documents (111 train / 15 val / 9 test).",
+  "source_artifacts": {
+    "curated_v3_train": {
+      "path": "data/processed/semantic_ner_v3_curated/train.jsonl",
+      "sha256": "72daaf20d8d552da4ae3e2f0ef6a237e44f8fb3bae06358069ae31e4a3e0ee8f"
+    },
+    "curated_v3_validation": {
+      "path": "data/processed/semantic_ner_v3_curated/validation.jsonl",
+      "sha256": "ab36808526572d3a705c6b9c5e268a300b2de3baef7a88aa45279264c6d9b248"
+    },
+    "curated_v3_test": {
+      "path": "data/processed/semantic_ner_v3_curated/test.jsonl",
+      "sha256": "5e0f1ac7331c9334ac66f8d2c36e912e2c24849acd6d5dfd07a6b4b23182ce5c"
+    },
+    "p3a1_candidates": {
+      "path": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+      "sha256": "5b44c477f30e399f1d61ac56e573f6ce20621ff094ae8d4efae0f2fea68ccf6d"
+    },
+    "human_review_record": {
+      "path": "data/annotation/ner_expansion_p3a_2_human_review_record.json",
+      "sha256": "d133e9b37ac74457ed3c1c08173712499405e39510b359238ff0f798ee63052f"
+    }
+  },
+  "output_files": {
+    "approved_p3a_2_only": {
+      "path": "data/processed/ner_expansion_p3a_2/approved_p3a_2_only.jsonl",
+      "sha256": "90840d44f59dc3c7dcb87f3b803d70bda9441c8f52b2dd7eccdd49474f615594"
+    },
+    "train": {
+      "path": "data/processed/ner_expansion_p3a_2/train.jsonl",
+      "sha256": "915fc47563b12c8b69bcdec24f2609432344722b79333dfcfd22a0a091fe4fac"
+    },
+    "validation": {
+      "path": "data/processed/ner_expansion_p3a_2/validation.jsonl",
+      "sha256": "ab36808526572d3a705c6b9c5e268a300b2de3baef7a88aa45279264c6d9b248"
+    },
+    "test": {
+      "path": "data/processed/ner_expansion_p3a_2/test.jsonl",
+      "sha256": "5e0f1ac7331c9334ac66f8d2c36e912e2c24849acd6d5dfd07a6b4b23182ce5c"
+    },
+    "document_provenance": {
+      "path": "data/processed/ner_expansion_p3a_2/document_provenance.jsonl",
+      "sha256": "44922dd0ff7255ba948300494d57a8306259072fada1d53620e05c90d660631b"
+    }
+  },
+  "splits": {
+    "approved_p3a_2_only": {
+      "num_documents": 34,
+      "total_tokens_with_special": 1714,
+      "non_special_tokens": 1646,
+      "max_doc_tokens": 122,
+      "entity_spans": 236,
+      "attr_spans": 97,
+      "bio_token_counts": {
+        "B-ATTR": 97,
+        "B-ENTITY": 236,
+        "I-ATTR": 90,
+        "I-ENTITY": 154,
+        "O": 1069
+      },
+      "distinct_domains": 34,
+      "domain_counts": {
+        "academic_mentorship": 1,
+        "agricultural_seedbank": 1,
+        "archival_cinema": 1,
+        "audio_engineering": 1,
+        "bakery_supply_chain": 1,
+        "biotech_lab": 1,
+        "clean_energy_wind": 1,
+        "clinical_trials": 1,
+        "coffee_roastery": 1,
+        "commercial_aviation": 1,
+        "construction_engineering": 1,
+        "datacenter_ops": 1,
+        "disaster_relief": 1,
+        "ecommerce_addresses": 1,
+        "ev_charging_network": 1,
+        "fire_safety": 1,
+        "geology_museum": 1,
+        "greenhouse_horticulture": 1,
+        "hospital_emergency": 1,
+        "insurance_underwriting": 1,
+        "legal_claims": 1,
+        "municipal_permitting": 1,
+        "municipal_transit": 1,
+        "observatory_astronomy": 1,
+        "port_freight": 1,
+        "postal_logistics": 1,
+        "printing_press": 1,
+        "public_symphony": 1,
+        "public_water_utility": 1,
+        "rail_dispatch": 1,
+        "real_estate_listings": 1,
+        "software_context_pure_negative": 1,
+        "textile_dyeing": 1,
+        "university_research_grants": 1
+      },
+      "annotation_status_counts": {
+        "human_reviewed": 34
+      }
+    },
+    "train": {
+      "num_documents": 111,
+      "total_tokens_with_special": 5283,
+      "non_special_tokens": 5061,
+      "max_doc_tokens": 122,
+      "entity_spans": 830,
+      "attr_spans": 345,
+      "bio_token_counts": {
+        "B-ATTR": 345,
+        "B-ENTITY": 830,
+        "I-ATTR": 338,
+        "I-ENTITY": 472,
+        "O": 3076
+      },
+      "distinct_domains": 78,
+      "domain_counts": {
+        "academic_mentorship": 1,
+        "agricultural_seedbank": 1,
+        "archival_cinema": 1,
+        "art_auction": 1,
+        "audio_engineering": 1,
+        "audio_publishing": 1,
+        "automotive": 1,
+        "bakery_supply_chain": 1,
+        "banking": 2,
+        "benefits": 1,
+        "biotech_lab": 1,
+        "booking": 2,
+        "certification": 1,
+        "clean_energy_wind": 1,
+        "clinical_trials": 1,
+        "cloud_iam": 1,
+        "coffee_roastery": 1,
+        "commercial_aviation": 1,
+        "community_forum": 1,
+        "conferences": 1,
+        "construction_engineering": 1,
+        "culinary": 1,
+        "datacenter_ops": 1,
+        "disaster_relief": 1,
+        "e-commerce": 4,
+        "ecommerce_addresses": 1,
+        "education": 2,
+        "employee_management": 1,
+        "ev_charging_network": 1,
+        "event_management": 3,
+        "events": 1,
+        "facilities": 1,
+        "fintech": 1,
+        "fire_safety": 1,
+        "fitness": 3,
+        "geology_museum": 1,
+        "greenhouse_horticulture": 1,
+        "healthcare": 4,
+        "helpdesk": 1,
+        "hospital": 2,
+        "hospital_emergency": 1,
+        "hospitality": 2,
+        "insurance": 5,
+        "insurance_underwriting": 1,
+        "inventory": 3,
+        "legal_claims": 1,
+        "library": 2,
+        "logistics": 6,
+        "media": 1,
+        "municipal_permitting": 1,
+        "municipal_transit": 1,
+        "music_school": 1,
+        "nonprofit": 1,
+        "observatory_astronomy": 1,
+        "optometry": 1,
+        "port_freight": 1,
+        "postal_logistics": 1,
+        "printing_press": 1,
+        "procurement": 1,
+        "public_symphony": 1,
+        "public_water_utility": 1,
+        "rail_dispatch": 1,
+        "rail_transit": 1,
+        "real_estate": 1,
+        "real_estate_listings": 1,
+        "recruiting": 1,
+        "restaurant": 4,
+        "retail": 2,
+        "saas": 1,
+        "school_admin": 1,
+        "software_context_pure_negative": 1,
+        "task_tracking": 1,
+        "textile_dyeing": 1,
+        "transit_card": 1,
+        "university": 3,
+        "university_research_grants": 1,
+        "veterinary": 1,
+        "wholesale": 1
+      },
+      "annotation_status_counts": {
+        "candidate_pending_human_review": 42,
+        "draft_unverified": 35,
+        "human_reviewed": 34
+      }
+    },
+    "validation": {
+      "num_documents": 15,
+      "total_tokens_with_special": 654,
+      "non_special_tokens": 624,
+      "max_doc_tokens": 70,
+      "entity_spans": 107,
+      "attr_spans": 58,
+      "bio_token_counts": {
+        "B-ATTR": 58,
+        "B-ENTITY": 107,
+        "I-ATTR": 54,
+        "I-ENTITY": 49,
+        "O": 356
+      },
+      "distinct_domains": 12,
+      "domain_counts": {
+        "banking": 1,
+        "blood_bank": 1,
+        "book_club": 1,
+        "booking": 2,
+        "coworking": 1,
+        "dental": 1,
+        "franchises": 1,
+        "insurance": 1,
+        "library": 2,
+        "manufacturing": 1,
+        "publishing": 1,
+        "university": 2
+      },
+      "annotation_status_counts": {
+        "candidate_pending_human_review": 7,
+        "draft_unverified": 8
+      }
+    },
+    "test": {
+      "num_documents": 9,
+      "total_tokens_with_special": 389,
+      "non_special_tokens": 371,
+      "max_doc_tokens": 52,
+      "entity_spans": 64,
+      "attr_spans": 11,
+      "bio_token_counts": {
+        "B-ATTR": 11,
+        "B-ENTITY": 64,
+        "I-ATTR": 9,
+        "I-ENTITY": 20,
+        "O": 267
+      },
+      "distinct_domains": 9,
+      "domain_counts": {
+        "cinema": 1,
+        "credit_union": 1,
+        "esports": 1,
+        "laboratory": 1,
+        "marina": 1,
+        "museum": 1,
+        "radio_station": 1,
+        "telehealth": 1,
+        "travel": 1
+      },
+      "annotation_status_counts": {
+        "candidate_pending_human_review": 9
+      }
+    }
+  }
+}

@@ -1,0 +1,2630 @@
+{
+  "record_version": "p3a_2_human_review_v1",
+  "review_date": "2026-12-14",
+  "reviewed_by": "human_reviewer",
+  "source_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+  "source_candidate_sha256": "5b44c477f30e399f1d61ac56e573f6ce20621ff094ae8d4efae0f2fea68ccf6d",
+  "total_documents_reviewed": 34,
+  "high_confidence_approved": 28,
+  "uncertain_adjudicated": 6,
+  "documents": [
+    {
+      "doc_id": "p3a1_ner_001",
+      "category": "narrative_prose",
+      "domain": "municipal_transit",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Operational narrative intro with background nouns (commuters, winter weather, service reliability) contrasted against modeled entities/attributes.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "During peak winter commuting hours, regional planners review passenger crowding and weather delays to keep service reliable. Each tram line serves multiple stations, and each station can belong to multiple tram lines. Every tram line has a route code and operating status. Every station records a station name and accessibility rating.",
+      "approved_entity_spans": [
+        {
+          "text": "tram line",
+          "start_char": 130,
+          "end_char": 139
+        },
+        {
+          "text": "stations",
+          "start_char": 156,
+          "end_char": 164
+        },
+        {
+          "text": "station",
+          "start_char": 175,
+          "end_char": 182
+        },
+        {
+          "text": "tram lines",
+          "start_char": 206,
+          "end_char": 216
+        },
+        {
+          "text": "tram line",
+          "start_char": 224,
+          "end_char": 233
+        },
+        {
+          "text": "station",
+          "start_char": 279,
+          "end_char": 286
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "route code",
+          "start_char": 240,
+          "end_char": 250
+        },
+        {
+          "text": "operating status",
+          "start_char": 255,
+          "end_char": 271
+        },
+        {
+          "text": "station name",
+          "start_char": 297,
+          "end_char": 309
+        },
+        {
+          "text": "accessibility rating",
+          "start_char": 314,
+          "end_char": 334
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_002",
+      "category": "narrative_prose",
+      "domain": "clean_energy_wind",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Prose intro describing grid safety and environmental compliance before concrete data-model rules.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Before commissioning offshore energy infrastructure, safety inspectors audit local sea currents, bird migration patterns, and noise regulations. Each wind farm contains multiple wind turbines, and each wind turbine belongs to one wind farm. Every wind turbine stores a serial code, rotor diameter, and rated capacity. Each wind farm tracks a site name and commissioning date.",
+      "approved_entity_spans": [
+        {
+          "text": "wind farm",
+          "start_char": 150,
+          "end_char": 159
+        },
+        {
+          "text": "wind turbines",
+          "start_char": 178,
+          "end_char": 191
+        },
+        {
+          "text": "wind turbine",
+          "start_char": 202,
+          "end_char": 214
+        },
+        {
+          "text": "wind farm",
+          "start_char": 230,
+          "end_char": 239
+        },
+        {
+          "text": "wind turbine",
+          "start_char": 247,
+          "end_char": 259
+        },
+        {
+          "text": "wind farm",
+          "start_char": 323,
+          "end_char": 332
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "serial code",
+          "start_char": 269,
+          "end_char": 280
+        },
+        {
+          "text": "rotor diameter",
+          "start_char": 282,
+          "end_char": 296
+        },
+        {
+          "text": "rated capacity",
+          "start_char": 302,
+          "end_char": 316
+        },
+        {
+          "text": "site name",
+          "start_char": 342,
+          "end_char": 351
+        },
+        {
+          "text": "commissioning date",
+          "start_char": 356,
+          "end_char": 374
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_003",
+      "category": "narrative_prose",
+      "domain": "disaster_relief",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Background logistics prose separated from modeled warehouse/aid-kit/volunteer entities.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Following severe coastal storms, municipal responders coordinate road clearances, emergency broadcasts, and temporary fuel rationing across affected neighborhoods. Each relief depot stocks multiple aid kits, and each aid kit is dispatched from one relief depot. Every aid kit has a kit code and expiration date. A volunteer can assemble multiple aid kits, and each volunteer has a full name and phone number.",
+      "approved_entity_spans": [
+        {
+          "text": "relief depot",
+          "start_char": 169,
+          "end_char": 181
+        },
+        {
+          "text": "aid kits",
+          "start_char": 198,
+          "end_char": 206
+        },
+        {
+          "text": "aid kit",
+          "start_char": 217,
+          "end_char": 224
+        },
+        {
+          "text": "relief depot",
+          "start_char": 248,
+          "end_char": 260
+        },
+        {
+          "text": "aid kit",
+          "start_char": 268,
+          "end_char": 275
+        },
+        {
+          "text": "volunteer",
+          "start_char": 314,
+          "end_char": 323
+        },
+        {
+          "text": "aid kits",
+          "start_char": 346,
+          "end_char": 354
+        },
+        {
+          "text": "volunteer",
+          "start_char": 365,
+          "end_char": 374
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "kit code",
+          "start_char": 282,
+          "end_char": 290
+        },
+        {
+          "text": "expiration date",
+          "start_char": 295,
+          "end_char": 310
+        },
+        {
+          "text": "full name",
+          "start_char": 381,
+          "end_char": 390
+        },
+        {
+          "text": "phone number",
+          "start_char": 395,
+          "end_char": 407
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_004",
+      "category": "narrative_prose",
+      "domain": "public_water_utility",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Background seasonal demand narrative contrasted with modeled reservoir/water_meter/household entities.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "During prolonged summer droughts, civic committees publish conservation advisories and monitor reservoir evaporation across neighboring valleys. Each pumping station supplies multiple neighborhoods, and each neighborhood receives service from one pumping station. Every water meter is installed at one household and records a meter number and last reading.",
+      "approved_entity_spans": [
+        {
+          "text": "pumping station",
+          "start_char": 150,
+          "end_char": 165
+        },
+        {
+          "text": "neighborhoods",
+          "start_char": 184,
+          "end_char": 197
+        },
+        {
+          "text": "neighborhood",
+          "start_char": 208,
+          "end_char": 220
+        },
+        {
+          "text": "pumping station",
+          "start_char": 247,
+          "end_char": 262
+        },
+        {
+          "text": "water meter",
+          "start_char": 270,
+          "end_char": 281
+        },
+        {
+          "text": "household",
+          "start_char": 302,
+          "end_char": 311
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "meter number",
+          "start_char": 326,
+          "end_char": 338
+        },
+        {
+          "text": "last reading",
+          "start_char": 343,
+          "end_char": 355
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_005",
+      "category": "narrative_prose",
+      "domain": "archival_cinema",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Editorial background prose about climate control and nitrate degradation vs actual entities.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Historic film preservation requires strict humidity control, cold-storage monitoring, and careful chemical inspection before public festivals begin. Each archive vault holds multiple film reels, and each film reel belongs to one archive vault. Every film reel records a reel identifier, runtime minutes, and color format.",
+      "approved_entity_spans": [
+        {
+          "text": "archive vault",
+          "start_char": 154,
+          "end_char": 167
+        },
+        {
+          "text": "film reels",
+          "start_char": 183,
+          "end_char": 193
+        },
+        {
+          "text": "film reel",
+          "start_char": 204,
+          "end_char": 213
+        },
+        {
+          "text": "archive vault",
+          "start_char": 229,
+          "end_char": 242
+        },
+        {
+          "text": "film reel",
+          "start_char": 250,
+          "end_char": 259
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "reel identifier",
+          "start_char": 270,
+          "end_char": 285
+        },
+        {
+          "text": "runtime minutes",
+          "start_char": 287,
+          "end_char": 302
+        },
+        {
+          "text": "color format",
+          "start_char": 308,
+          "end_char": 320
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_006",
+      "category": "entity_vs_attribute",
+      "domain": "postal_logistics",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Standalone attribute nouns (email, postal code, region, phone number) in separate sentences must remain ATTR, never ENTITY.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each sorting hub operates in a region and manages multiple delivery vans. Each delivery van belongs to one sorting hub and carries a license plate. Every driver has an email, a phone number, and a postal code.",
+      "approved_entity_spans": [
+        {
+          "text": "sorting hub",
+          "start_char": 5,
+          "end_char": 16
+        },
+        {
+          "text": "delivery vans",
+          "start_char": 59,
+          "end_char": 72
+        },
+        {
+          "text": "delivery van",
+          "start_char": 79,
+          "end_char": 91
+        },
+        {
+          "text": "sorting hub",
+          "start_char": 107,
+          "end_char": 118
+        },
+        {
+          "text": "driver",
+          "start_char": 154,
+          "end_char": 160
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "region",
+          "start_char": 31,
+          "end_char": 37
+        },
+        {
+          "text": "license plate",
+          "start_char": 133,
+          "end_char": 146
+        },
+        {
+          "text": "email",
+          "start_char": 168,
+          "end_char": 173
+        },
+        {
+          "text": "phone number",
+          "start_char": 177,
+          "end_char": 189
+        },
+        {
+          "text": "postal code",
+          "start_char": 197,
+          "end_char": 208
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_007",
+      "category": "entity_vs_attribute",
+      "domain": "agricultural_seedbank",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Compound temporal attributes (collection year, germination rate, storage temperature) must be single ATTR spans, not split into ENTITY + ATTR.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each seed vault preserves multiple seed lots, and each seed lot belongs to one seed vault. Every seed lot records a collection year, germination rate, and storage temperature. Each botanist tracks a badge number and work email.",
+      "approved_entity_spans": [
+        {
+          "text": "seed vault",
+          "start_char": 5,
+          "end_char": 15
+        },
+        {
+          "text": "seed lots",
+          "start_char": 35,
+          "end_char": 44
+        },
+        {
+          "text": "seed lot",
+          "start_char": 55,
+          "end_char": 63
+        },
+        {
+          "text": "seed vault",
+          "start_char": 79,
+          "end_char": 89
+        },
+        {
+          "text": "seed lot",
+          "start_char": 97,
+          "end_char": 105
+        },
+        {
+          "text": "botanist",
+          "start_char": 181,
+          "end_char": 189
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "collection year",
+          "start_char": 116,
+          "end_char": 131
+        },
+        {
+          "text": "germination rate",
+          "start_char": 133,
+          "end_char": 149
+        },
+        {
+          "text": "storage temperature",
+          "start_char": 155,
+          "end_char": 174
+        },
+        {
+          "text": "badge number",
+          "start_char": 199,
+          "end_char": 211
+        },
+        {
+          "text": "work email",
+          "start_char": 216,
+          "end_char": 226
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_008",
+      "category": "entity_vs_attribute",
+      "domain": "commercial_aviation",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Scalar properties (tail number, model year, seating capacity, call sign) tagged strictly as ATTR vs managed aircraft/hangar entities.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each hangar shelters multiple aircraft, and each aircraft is assigned to one hangar. Every aircraft has a unique tail number, a model year, and a seating capacity. Each hangar records a zone code and ceiling height.",
+      "approved_entity_spans": [
+        {
+          "text": "hangar",
+          "start_char": 5,
+          "end_char": 11
+        },
+        {
+          "text": "aircraft",
+          "start_char": 30,
+          "end_char": 38
+        },
+        {
+          "text": "aircraft",
+          "start_char": 49,
+          "end_char": 57
+        },
+        {
+          "text": "hangar",
+          "start_char": 77,
+          "end_char": 83
+        },
+        {
+          "text": "aircraft",
+          "start_char": 91,
+          "end_char": 99
+        },
+        {
+          "text": "hangar",
+          "start_char": 169,
+          "end_char": 175
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "tail number",
+          "start_char": 113,
+          "end_char": 124
+        },
+        {
+          "text": "model year",
+          "start_char": 128,
+          "end_char": 138
+        },
+        {
+          "text": "seating capacity",
+          "start_char": 146,
+          "end_char": 162
+        },
+        {
+          "text": "zone code",
+          "start_char": 186,
+          "end_char": 195
+        },
+        {
+          "text": "ceiling height",
+          "start_char": 200,
+          "end_char": 214
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_009",
+      "category": "entity_vs_attribute",
+      "domain": "insurance_underwriting",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Contrast scalar attributes (email, tax identifier, street address, premium amount) against entities (policyholder, policy).",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each policyholder holds multiple policies, and each policy belongs to one policyholder. Every policyholder has a tax identifier, street address, and email. Every policy specifies a policy number, start date, and premium amount.",
+      "approved_entity_spans": [
+        {
+          "text": "policyholder",
+          "start_char": 5,
+          "end_char": 17
+        },
+        {
+          "text": "policies",
+          "start_char": 33,
+          "end_char": 41
+        },
+        {
+          "text": "policy",
+          "start_char": 52,
+          "end_char": 58
+        },
+        {
+          "text": "policyholder",
+          "start_char": 74,
+          "end_char": 86
+        },
+        {
+          "text": "policyholder",
+          "start_char": 94,
+          "end_char": 106
+        },
+        {
+          "text": "policy",
+          "start_char": 162,
+          "end_char": 168
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "tax identifier",
+          "start_char": 113,
+          "end_char": 127
+        },
+        {
+          "text": "street address",
+          "start_char": 129,
+          "end_char": 143
+        },
+        {
+          "text": "email",
+          "start_char": 149,
+          "end_char": 154
+        },
+        {
+          "text": "policy number",
+          "start_char": 181,
+          "end_char": 194
+        },
+        {
+          "text": "start date",
+          "start_char": 196,
+          "end_char": 206
+        },
+        {
+          "text": "premium amount",
+          "start_char": 212,
+          "end_char": 226
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_010",
+      "category": "entity_vs_attribute",
+      "domain": "geology_museum",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Single-word scalar attributes (weight, hardness, origin, color) remain ATTR while mineral_sample and display_case are ENTITY.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each display case exhibits multiple mineral samples, and each mineral sample sits inside one display case. Every mineral sample records a weight, hardness, origin, and color.",
+      "approved_entity_spans": [
+        {
+          "text": "display case",
+          "start_char": 5,
+          "end_char": 17
+        },
+        {
+          "text": "mineral samples",
+          "start_char": 36,
+          "end_char": 51
+        },
+        {
+          "text": "mineral sample",
+          "start_char": 62,
+          "end_char": 76
+        },
+        {
+          "text": "display case",
+          "start_char": 93,
+          "end_char": 105
+        },
+        {
+          "text": "mineral sample",
+          "start_char": 113,
+          "end_char": 127
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "weight",
+          "start_char": 138,
+          "end_char": 144
+        },
+        {
+          "text": "hardness",
+          "start_char": 146,
+          "end_char": 154
+        },
+        {
+          "text": "origin",
+          "start_char": 156,
+          "end_char": 162
+        },
+        {
+          "text": "color",
+          "start_char": 168,
+          "end_char": 173
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_011",
+      "category": "compound_noun_boundaries",
+      "domain": "ev_charging_network",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Multi-word entity compounds (charging station, power connector, fleet vehicle) kept intact as single B-ENTITY/I-ENTITY spans without splitting modifiers.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each charging station provides multiple power connectors, and each power connector belongs to one charging station. A fleet vehicle can use multiple charging stations, and each charging station serves multiple fleet vehicles. Every fleet vehicle has a unique registration code.",
+      "approved_entity_spans": [
+        {
+          "text": "charging station",
+          "start_char": 5,
+          "end_char": 21
+        },
+        {
+          "text": "power connectors",
+          "start_char": 40,
+          "end_char": 56
+        },
+        {
+          "text": "power connector",
+          "start_char": 67,
+          "end_char": 82
+        },
+        {
+          "text": "charging station",
+          "start_char": 98,
+          "end_char": 114
+        },
+        {
+          "text": "fleet vehicle",
+          "start_char": 118,
+          "end_char": 131
+        },
+        {
+          "text": "charging stations",
+          "start_char": 149,
+          "end_char": 166
+        },
+        {
+          "text": "charging station",
+          "start_char": 177,
+          "end_char": 193
+        },
+        {
+          "text": "fleet vehicles",
+          "start_char": 210,
+          "end_char": 224
+        },
+        {
+          "text": "fleet vehicle",
+          "start_char": 232,
+          "end_char": 245
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "registration code",
+          "start_char": 259,
+          "end_char": 276
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_012",
+      "category": "compound_noun_boundaries",
+      "domain": "biotech_lab",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Prevent verb-merge into entity span (e.g., 'biochemist prepares' must tag only 'biochemist' as ENTITY, 'prepares' as O) and preserve 'culture plate' / 'cold freezer' compounds.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each cold freezer stores multiple culture plates, and each culture plate is housed in one cold freezer. Each culture plate is labeled by one biochemist, and a biochemist prepares multiple culture plates.",
+      "approved_entity_spans": [
+        {
+          "text": "cold freezer",
+          "start_char": 5,
+          "end_char": 17
+        },
+        {
+          "text": "culture plates",
+          "start_char": 34,
+          "end_char": 48
+        },
+        {
+          "text": "culture plate",
+          "start_char": 59,
+          "end_char": 72
+        },
+        {
+          "text": "cold freezer",
+          "start_char": 90,
+          "end_char": 102
+        },
+        {
+          "text": "culture plate",
+          "start_char": 109,
+          "end_char": 122
+        },
+        {
+          "text": "biochemist",
+          "start_char": 141,
+          "end_char": 151
+        },
+        {
+          "text": "biochemist",
+          "start_char": 159,
+          "end_char": 169
+        },
+        {
+          "text": "culture plates",
+          "start_char": 188,
+          "end_char": 202
+        }
+      ],
+      "approved_attr_spans": [],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_013",
+      "category": "compound_noun_boundaries",
+      "domain": "port_freight",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Intact compound nouns (cargo vessel, shipping container, customs manifest) and clean separation from trailing verbs ('loads', 'carries').",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each cargo vessel carries multiple shipping containers, and each shipping container travels on one cargo vessel. Each shipping container has a container code and gross weight. A freight clerk inspects multiple shipping containers, and each freight clerk compiles a customs manifest.",
+      "approved_entity_spans": [
+        {
+          "text": "cargo vessel",
+          "start_char": 5,
+          "end_char": 17
+        },
+        {
+          "text": "shipping containers",
+          "start_char": 35,
+          "end_char": 54
+        },
+        {
+          "text": "shipping container",
+          "start_char": 65,
+          "end_char": 83
+        },
+        {
+          "text": "cargo vessel",
+          "start_char": 99,
+          "end_char": 111
+        },
+        {
+          "text": "shipping container",
+          "start_char": 118,
+          "end_char": 136
+        },
+        {
+          "text": "freight clerk",
+          "start_char": 178,
+          "end_char": 191
+        },
+        {
+          "text": "shipping containers",
+          "start_char": 210,
+          "end_char": 229
+        },
+        {
+          "text": "freight clerk",
+          "start_char": 240,
+          "end_char": 253
+        },
+        {
+          "text": "customs manifest",
+          "start_char": 265,
+          "end_char": 281
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "container code",
+          "start_char": 143,
+          "end_char": 157
+        },
+        {
+          "text": "gross weight",
+          "start_char": 162,
+          "end_char": 174
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_014",
+      "category": "compound_noun_boundaries",
+      "domain": "fire_safety",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Consistent compound boundaries (fire extinguisher, inspection report, office floor) without splitting 'fire' from 'extinguisher'.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each office floor mounts multiple fire extinguishers, and each fire extinguisher belongs to one office floor. Each fire extinguisher undergoes multiple safety checks, and every safety check belongs to one fire extinguisher and records a check date.",
+      "approved_entity_spans": [
+        {
+          "text": "office floor",
+          "start_char": 5,
+          "end_char": 17
+        },
+        {
+          "text": "fire extinguishers",
+          "start_char": 34,
+          "end_char": 52
+        },
+        {
+          "text": "fire extinguisher",
+          "start_char": 63,
+          "end_char": 80
+        },
+        {
+          "text": "office floor",
+          "start_char": 96,
+          "end_char": 108
+        },
+        {
+          "text": "fire extinguisher",
+          "start_char": 115,
+          "end_char": 132
+        },
+        {
+          "text": "safety checks",
+          "start_char": 152,
+          "end_char": 165
+        },
+        {
+          "text": "safety check",
+          "start_char": 177,
+          "end_char": 189
+        },
+        {
+          "text": "fire extinguisher",
+          "start_char": 205,
+          "end_char": 222
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "check date",
+          "start_char": 237,
+          "end_char": 247
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_015",
+      "category": "noun_verb_homographs",
+      "domain": "datacenter_ops",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Homographs 'monitor' and 'alert' used as ENTITY nouns vs verbs ('monitors', 'alerts') in adjacent clauses.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each server rack houses multiple monitors, and each monitor monitors multiple nodes. A node triggers multiple alerts, and each alert belongs to one node and stores a severity level.",
+      "approved_entity_spans": [
+        {
+          "text": "server rack",
+          "start_char": 5,
+          "end_char": 16
+        },
+        {
+          "text": "monitors",
+          "start_char": 33,
+          "end_char": 41
+        },
+        {
+          "text": "monitor",
+          "start_char": 52,
+          "end_char": 59
+        },
+        {
+          "text": "nodes",
+          "start_char": 78,
+          "end_char": 83
+        },
+        {
+          "text": "node",
+          "start_char": 87,
+          "end_char": 91
+        },
+        {
+          "text": "alerts",
+          "start_char": 110,
+          "end_char": 116
+        },
+        {
+          "text": "alert",
+          "start_char": 127,
+          "end_char": 132
+        },
+        {
+          "text": "node",
+          "start_char": 148,
+          "end_char": 152
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "severity level",
+          "start_char": 166,
+          "end_char": 180
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_016",
+      "category": "noun_verb_homographs",
+      "domain": "municipal_permitting",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Homograph 'permit' used as ENTITY ('each permit') vs verb ('permits') and 'record' as verb ('records').",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each zoning board issues multiple permits, and each permit is approved by one zoning board. A permit permits one contractor to build on one parcel, and each permit records an issue date and fee.",
+      "approved_entity_spans": [
+        {
+          "text": "zoning board",
+          "start_char": 5,
+          "end_char": 17
+        },
+        {
+          "text": "permits",
+          "start_char": 34,
+          "end_char": 41
+        },
+        {
+          "text": "permit",
+          "start_char": 52,
+          "end_char": 58
+        },
+        {
+          "text": "zoning board",
+          "start_char": 78,
+          "end_char": 90
+        },
+        {
+          "text": "permit",
+          "start_char": 94,
+          "end_char": 100
+        },
+        {
+          "text": "contractor",
+          "start_char": 113,
+          "end_char": 123
+        },
+        {
+          "text": "parcel",
+          "start_char": 140,
+          "end_char": 146
+        },
+        {
+          "text": "permit",
+          "start_char": 157,
+          "end_char": 163
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "issue date",
+          "start_char": 175,
+          "end_char": 185
+        },
+        {
+          "text": "fee",
+          "start_char": 190,
+          "end_char": 193
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_017",
+      "category": "noun_verb_homographs",
+      "domain": "audio_engineering",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Homographs 'filter' and 'track' used as ENTITY nouns vs verbs ('filters', 'tracks').",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each mixing board connects multiple filters, and one filter filters multiple audio tracks. Each audio track belongs to one session and tracks a duration and sample rate.",
+      "approved_entity_spans": [
+        {
+          "text": "mixing board",
+          "start_char": 5,
+          "end_char": 17
+        },
+        {
+          "text": "filters",
+          "start_char": 36,
+          "end_char": 43
+        },
+        {
+          "text": "filter",
+          "start_char": 53,
+          "end_char": 59
+        },
+        {
+          "text": "audio tracks",
+          "start_char": 77,
+          "end_char": 89
+        },
+        {
+          "text": "audio track",
+          "start_char": 96,
+          "end_char": 107
+        },
+        {
+          "text": "session",
+          "start_char": 123,
+          "end_char": 130
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "duration",
+          "start_char": 144,
+          "end_char": 152
+        },
+        {
+          "text": "sample rate",
+          "start_char": 157,
+          "end_char": 168
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_018",
+      "category": "noun_verb_homographs",
+      "domain": "rail_dispatch",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Homographs 'relay' and 'switch' as ENTITY nouns vs verbs ('relays', 'switches').",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each signal tower controls multiple relays, and one relay relays status signals for multiple switches. Each switch belongs to one track segment and has a switch number.",
+      "approved_entity_spans": [
+        {
+          "text": "signal tower",
+          "start_char": 5,
+          "end_char": 17
+        },
+        {
+          "text": "relays",
+          "start_char": 36,
+          "end_char": 42
+        },
+        {
+          "text": "relay",
+          "start_char": 52,
+          "end_char": 57
+        },
+        {
+          "text": "switches",
+          "start_char": 93,
+          "end_char": 101
+        },
+        {
+          "text": "switch",
+          "start_char": 108,
+          "end_char": 114
+        },
+        {
+          "text": "track segment",
+          "start_char": 130,
+          "end_char": 143
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "switch number",
+          "start_char": 154,
+          "end_char": 167
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_019",
+      "category": "role_modifiers",
+      "domain": "construction_engineering",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Pre-nominal role modifier 'lead' and predicate role 'as lead for' kept O so 'engineer' stays a single clean ENTITY rather than spawning a spurious 'lead' table.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each bridge project has one lead engineer, and each engineer serves as lead for at most one bridge project. Separately, an engineer can audit multiple bridge projects, and each bridge project can be audited by multiple engineers.",
+      "approved_entity_spans": [
+        {
+          "text": "bridge project",
+          "start_char": 5,
+          "end_char": 19
+        },
+        {
+          "text": "engineer",
+          "start_char": 33,
+          "end_char": 41
+        },
+        {
+          "text": "engineer",
+          "start_char": 52,
+          "end_char": 60
+        },
+        {
+          "text": "bridge project",
+          "start_char": 92,
+          "end_char": 106
+        },
+        {
+          "text": "engineer",
+          "start_char": 123,
+          "end_char": 131
+        },
+        {
+          "text": "bridge projects",
+          "start_char": 151,
+          "end_char": 166
+        },
+        {
+          "text": "bridge project",
+          "start_char": 177,
+          "end_char": 191
+        },
+        {
+          "text": "engineers",
+          "start_char": 219,
+          "end_char": 228
+        }
+      ],
+      "approved_attr_spans": [],
+      "explicit_o_decisions": [
+        {
+          "text": "lead",
+          "start_char": 28,
+          "end_char": 32,
+          "approved_label": "O"
+        },
+        {
+          "text": "lead",
+          "start_char": 71,
+          "end_char": 75,
+          "approved_label": "O"
+        }
+      ],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_020",
+      "category": "role_modifiers",
+      "domain": "academic_mentorship",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Role modifiers 'primary' and 'backup' remain O so 'advisor' is not fragmented into separate tables.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each doctoral candidate has one primary advisor and one backup advisor. An advisor can mentor multiple doctoral candidates, and each advisor has a faculty code and office room.",
+      "approved_entity_spans": [
+        {
+          "text": "doctoral candidate",
+          "start_char": 5,
+          "end_char": 23
+        },
+        {
+          "text": "advisor",
+          "start_char": 40,
+          "end_char": 47
+        },
+        {
+          "text": "advisor",
+          "start_char": 63,
+          "end_char": 70
+        },
+        {
+          "text": "advisor",
+          "start_char": 75,
+          "end_char": 82
+        },
+        {
+          "text": "doctoral candidates",
+          "start_char": 103,
+          "end_char": 122
+        },
+        {
+          "text": "advisor",
+          "start_char": 133,
+          "end_char": 140
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "faculty code",
+          "start_char": 147,
+          "end_char": 159
+        },
+        {
+          "text": "office room",
+          "start_char": 164,
+          "end_char": 175
+        }
+      ],
+      "explicit_o_decisions": [
+        {
+          "text": "primary",
+          "start_char": 32,
+          "end_char": 39,
+          "approved_label": "O"
+        },
+        {
+          "text": "backup",
+          "start_char": 56,
+          "end_char": 62,
+          "approved_label": "O"
+        }
+      ],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_021",
+      "category": "role_modifiers",
+      "domain": "clinical_trials",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Role modifier 'chief' kept O so 'investigator' remains unified across both roles.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each clinical trial designates one chief investigator, and an investigator serves as chief of at most one clinical trial. In addition, an investigator can co-author multiple clinical trials, and each clinical trial involves multiple investigators.",
+      "approved_entity_spans": [
+        {
+          "text": "clinical trial",
+          "start_char": 5,
+          "end_char": 19
+        },
+        {
+          "text": "investigator",
+          "start_char": 41,
+          "end_char": 53
+        },
+        {
+          "text": "investigator",
+          "start_char": 62,
+          "end_char": 74
+        },
+        {
+          "text": "clinical trial",
+          "start_char": 106,
+          "end_char": 120
+        },
+        {
+          "text": "investigator",
+          "start_char": 138,
+          "end_char": 150
+        },
+        {
+          "text": "clinical trials",
+          "start_char": 174,
+          "end_char": 189
+        },
+        {
+          "text": "clinical trial",
+          "start_char": 200,
+          "end_char": 214
+        },
+        {
+          "text": "investigators",
+          "start_char": 233,
+          "end_char": 246
+        }
+      ],
+      "approved_attr_spans": [],
+      "explicit_o_decisions": [
+        {
+          "text": "chief",
+          "start_char": 35,
+          "end_char": 40,
+          "approved_label": "O"
+        },
+        {
+          "text": "chief",
+          "start_char": 85,
+          "end_char": 90,
+          "approved_label": "O"
+        }
+      ],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_022",
+      "category": "long_multi_sentence",
+      "domain": "observatory_astronomy",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Multi-paragraph 7-sentence description combining atmospheric background prose with 4 modeled entities and 8 attributes.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "High-altitude astronomical facilities contend with cloud cover, wind shear, and light pollution throughout every observing season. Nightly staff monitor atmospheric transparency and mirror cooling schedules before domes open at dusk. Each observatory operates multiple telescopes, and each telescope belongs to one observatory. Every telescope has a unique aperture code, mirror diameter, and focal length. An astronomer can reserve multiple telescopes, and each telescope can be reserved by multiple astronomers. Every astronomer records a full name, affiliation, and email. Each observation log belongs to one telescope and one astronomer, storing a target name and exposure seconds.",
+      "approved_entity_spans": [
+        {
+          "text": "observatory",
+          "start_char": 239,
+          "end_char": 250
+        },
+        {
+          "text": "telescopes",
+          "start_char": 269,
+          "end_char": 279
+        },
+        {
+          "text": "telescope",
+          "start_char": 290,
+          "end_char": 299
+        },
+        {
+          "text": "observatory",
+          "start_char": 315,
+          "end_char": 326
+        },
+        {
+          "text": "telescope",
+          "start_char": 334,
+          "end_char": 343
+        },
+        {
+          "text": "astronomer",
+          "start_char": 410,
+          "end_char": 420
+        },
+        {
+          "text": "telescopes",
+          "start_char": 442,
+          "end_char": 452
+        },
+        {
+          "text": "telescope",
+          "start_char": 463,
+          "end_char": 472
+        },
+        {
+          "text": "astronomers",
+          "start_char": 501,
+          "end_char": 512
+        },
+        {
+          "text": "astronomer",
+          "start_char": 520,
+          "end_char": 530
+        },
+        {
+          "text": "observation log",
+          "start_char": 581,
+          "end_char": 596
+        },
+        {
+          "text": "telescope",
+          "start_char": 612,
+          "end_char": 621
+        },
+        {
+          "text": "astronomer",
+          "start_char": 630,
+          "end_char": 640
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "aperture code",
+          "start_char": 357,
+          "end_char": 370
+        },
+        {
+          "text": "mirror diameter",
+          "start_char": 372,
+          "end_char": 387
+        },
+        {
+          "text": "focal length",
+          "start_char": 393,
+          "end_char": 405
+        },
+        {
+          "text": "full name",
+          "start_char": 541,
+          "end_char": 550
+        },
+        {
+          "text": "affiliation",
+          "start_char": 552,
+          "end_char": 563
+        },
+        {
+          "text": "email",
+          "start_char": 569,
+          "end_char": 574
+        },
+        {
+          "text": "target name",
+          "start_char": 652,
+          "end_char": 663
+        },
+        {
+          "text": "exposure seconds",
+          "start_char": 668,
+          "end_char": 684
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_023",
+      "category": "long_multi_sentence",
+      "domain": "greenhouse_horticulture",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Long 7-sentence description mixing environmental prose and software framing with 4 core domain entities.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Our research center plans to build a web application to modernize greenhouse climate routines and simplify daily watering procedures. Technicians review seasonal sunlight forecasts and fertilizer guidelines before starting morning shifts. Each nursery complex contains multiple glass bays, and each glass bay belongs to one nursery complex. Every glass bay records a bay code and target humidity. Each glass bay houses multiple plant batches, and each plant batch grows in one glass bay. Every plant batch has a cultivar name and planting date. A grower can tend multiple plant batches, and each plant batch can be tended by multiple growers.",
+      "approved_entity_spans": [
+        {
+          "text": "nursery complex",
+          "start_char": 244,
+          "end_char": 259
+        },
+        {
+          "text": "glass bays",
+          "start_char": 278,
+          "end_char": 288
+        },
+        {
+          "text": "glass bay",
+          "start_char": 299,
+          "end_char": 308
+        },
+        {
+          "text": "nursery complex",
+          "start_char": 324,
+          "end_char": 339
+        },
+        {
+          "text": "glass bay",
+          "start_char": 347,
+          "end_char": 356
+        },
+        {
+          "text": "glass bay",
+          "start_char": 402,
+          "end_char": 411
+        },
+        {
+          "text": "plant batches",
+          "start_char": 428,
+          "end_char": 441
+        },
+        {
+          "text": "plant batch",
+          "start_char": 452,
+          "end_char": 463
+        },
+        {
+          "text": "glass bay",
+          "start_char": 477,
+          "end_char": 486
+        },
+        {
+          "text": "plant batch",
+          "start_char": 494,
+          "end_char": 505
+        },
+        {
+          "text": "grower",
+          "start_char": 547,
+          "end_char": 553
+        },
+        {
+          "text": "plant batches",
+          "start_char": 572,
+          "end_char": 585
+        },
+        {
+          "text": "plant batch",
+          "start_char": 596,
+          "end_char": 607
+        },
+        {
+          "text": "growers",
+          "start_char": 634,
+          "end_char": 641
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "bay code",
+          "start_char": 367,
+          "end_char": 375
+        },
+        {
+          "text": "target humidity",
+          "start_char": 380,
+          "end_char": 395
+        },
+        {
+          "text": "cultivar name",
+          "start_char": 512,
+          "end_char": 525
+        },
+        {
+          "text": "planting date",
+          "start_char": 530,
+          "end_char": 543
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_024",
+      "category": "long_multi_sentence",
+      "domain": "public_symphony",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Long 7-sentence narrative with operational background and 4 clean entities (concert_hall, performance, ticket, subscriber).",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Before every autumn gala, acoustics engineers test stage curtains, lobby lighting, and intermission crowd flow across historic venues. Each concert hall hosts multiple performances, and each performance takes place in one concert hall. Every concert hall has a hall name and seat capacity. Every performance records a program title and performance date. Each performance issues multiple tickets, and each ticket is valid for one performance and has a seat number and face price. A subscriber can purchase multiple tickets, and each ticket is purchased by at most one subscriber. Every subscriber has a member number and email.",
+      "approved_entity_spans": [
+        {
+          "text": "concert hall",
+          "start_char": 140,
+          "end_char": 152
+        },
+        {
+          "text": "performances",
+          "start_char": 168,
+          "end_char": 180
+        },
+        {
+          "text": "performance",
+          "start_char": 191,
+          "end_char": 202
+        },
+        {
+          "text": "concert hall",
+          "start_char": 222,
+          "end_char": 234
+        },
+        {
+          "text": "concert hall",
+          "start_char": 242,
+          "end_char": 254
+        },
+        {
+          "text": "performance",
+          "start_char": 296,
+          "end_char": 307
+        },
+        {
+          "text": "performance",
+          "start_char": 359,
+          "end_char": 370
+        },
+        {
+          "text": "tickets",
+          "start_char": 387,
+          "end_char": 394
+        },
+        {
+          "text": "ticket",
+          "start_char": 405,
+          "end_char": 411
+        },
+        {
+          "text": "performance",
+          "start_char": 429,
+          "end_char": 440
+        },
+        {
+          "text": "subscriber",
+          "start_char": 481,
+          "end_char": 491
+        },
+        {
+          "text": "tickets",
+          "start_char": 514,
+          "end_char": 521
+        },
+        {
+          "text": "ticket",
+          "start_char": 532,
+          "end_char": 538
+        },
+        {
+          "text": "subscriber",
+          "start_char": 567,
+          "end_char": 577
+        },
+        {
+          "text": "subscriber",
+          "start_char": 585,
+          "end_char": 595
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "hall name",
+          "start_char": 261,
+          "end_char": 270
+        },
+        {
+          "text": "seat capacity",
+          "start_char": 275,
+          "end_char": 288
+        },
+        {
+          "text": "program title",
+          "start_char": 318,
+          "end_char": 331
+        },
+        {
+          "text": "performance date",
+          "start_char": 336,
+          "end_char": 352
+        },
+        {
+          "text": "seat number",
+          "start_char": 451,
+          "end_char": 462
+        },
+        {
+          "text": "face price",
+          "start_char": 467,
+          "end_char": 477
+        },
+        {
+          "text": "member number",
+          "start_char": 602,
+          "end_char": 615
+        },
+        {
+          "text": "email",
+          "start_char": 620,
+          "end_char": 625
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_025",
+      "category": "hard_negatives",
+      "domain": "bakery_supply_chain",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Incidental substance nouns ('flour', 'dough') and software requester/platform ('company', 'online portal') stay O; only modeled entities ('mill', 'bakery', 'shipment') are ENTITY.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "A regional company wants to build an online portal for artisan baking logistics. Each mill supplies flour to multiple bakeries, and each bakery buys flour from multiple mills. Each shipment leaves one mill, arrives at one bakery, and records a dispatch date and weight.",
+      "approved_entity_spans": [
+        {
+          "text": "mill",
+          "start_char": 86,
+          "end_char": 90
+        },
+        {
+          "text": "bakeries",
+          "start_char": 118,
+          "end_char": 126
+        },
+        {
+          "text": "bakery",
+          "start_char": 137,
+          "end_char": 143
+        },
+        {
+          "text": "mills",
+          "start_char": 169,
+          "end_char": 174
+        },
+        {
+          "text": "shipment",
+          "start_char": 181,
+          "end_char": 189
+        },
+        {
+          "text": "mill",
+          "start_char": 201,
+          "end_char": 205
+        },
+        {
+          "text": "bakery",
+          "start_char": 222,
+          "end_char": 228
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "dispatch date",
+          "start_char": 244,
+          "end_char": 257
+        },
+        {
+          "text": "weight",
+          "start_char": 262,
+          "end_char": 268
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_026",
+      "category": "hard_negatives",
+      "domain": "textile_dyeing",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Incidental medium/process nouns ('rainwater', 'steam', 'dye') remain O; modeled equipment ('vat', 'boiler', 'fabric_lot') are ENTITY.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each boiler circulates steam to multiple vats, and each vat relies on one boiler. Each vat processes multiple fabric lots, and every fabric lot has a lot number and shade code.",
+      "approved_entity_spans": [
+        {
+          "text": "boiler",
+          "start_char": 5,
+          "end_char": 11
+        },
+        {
+          "text": "vats",
+          "start_char": 41,
+          "end_char": 45
+        },
+        {
+          "text": "vat",
+          "start_char": 56,
+          "end_char": 59
+        },
+        {
+          "text": "boiler",
+          "start_char": 74,
+          "end_char": 80
+        },
+        {
+          "text": "vat",
+          "start_char": 87,
+          "end_char": 90
+        },
+        {
+          "text": "fabric lots",
+          "start_char": 110,
+          "end_char": 121
+        },
+        {
+          "text": "fabric lot",
+          "start_char": 133,
+          "end_char": 143
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "lot number",
+          "start_char": 150,
+          "end_char": 160
+        },
+        {
+          "text": "shade code",
+          "start_char": 165,
+          "end_char": 175
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_027",
+      "category": "hard_negatives",
+      "domain": "software_context_pure_negative",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Requester organization, software platform, dashboard, and high-level workflow nouns remain O; only actual managed entities ('tenant', 'lease') are ENTITY.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "A startup intends to launch a mobile platform and web dashboard to streamline rental workflows and reporting. Each tenant signs multiple leases, and each lease belongs to one tenant and stores a monthly rent and start date.",
+      "approved_entity_spans": [
+        {
+          "text": "tenant",
+          "start_char": 115,
+          "end_char": 121
+        },
+        {
+          "text": "leases",
+          "start_char": 137,
+          "end_char": 143
+        },
+        {
+          "text": "lease",
+          "start_char": 154,
+          "end_char": 159
+        },
+        {
+          "text": "tenant",
+          "start_char": 175,
+          "end_char": 181
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "monthly rent",
+          "start_char": 195,
+          "end_char": 207
+        },
+        {
+          "text": "start date",
+          "start_char": 212,
+          "end_char": 222
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_028",
+      "category": "hard_negatives",
+      "domain": "printing_press",
+      "original_candidate_status": "candidate_pending_human_review",
+      "human_decision": "approved",
+      "decision_summary": "Approved proposed ENTITY and ATTR spans as specified in P3A.1.",
+      "rationale": "Incidental consumables ('ink', 'paper') and descriptive adjectives ('high-speed', 'digital') remain O; modeled entities ('press', 'print_job', 'operator') are ENTITY.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each high-speed press applies ink onto paper for multiple print jobs, and each print job runs on one press. An operator supervises multiple presses, and every print job tracks a job number and page count.",
+      "approved_entity_spans": [
+        {
+          "text": "press",
+          "start_char": 16,
+          "end_char": 21
+        },
+        {
+          "text": "print jobs",
+          "start_char": 58,
+          "end_char": 68
+        },
+        {
+          "text": "print job",
+          "start_char": 79,
+          "end_char": 88
+        },
+        {
+          "text": "press",
+          "start_char": 101,
+          "end_char": 106
+        },
+        {
+          "text": "operator",
+          "start_char": 111,
+          "end_char": 119
+        },
+        {
+          "text": "presses",
+          "start_char": 140,
+          "end_char": 147
+        },
+        {
+          "text": "print job",
+          "start_char": 159,
+          "end_char": 168
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "job number",
+          "start_char": 178,
+          "end_char": 188
+        },
+        {
+          "text": "page count",
+          "start_char": 193,
+          "end_char": 203
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_unc_001",
+      "category": "entity_vs_attribute",
+      "domain": "real_estate_listings",
+      "original_candidate_status": "uncertain_needs_human_review",
+      "human_decision": "approved_with_adjudication",
+      "decision_summary": "neighborhood = ATTR",
+      "rationale": "Human adjudication approved Option A: 'neighborhood' appears as a single scalar location property without its own attributes or inverse multiplicity, so it is tagged ATTR.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each listing represents one property in a neighborhood and records an asking price and square footage. An agent can manage multiple listings.",
+      "approved_entity_spans": [
+        {
+          "text": "listing",
+          "start_char": 5,
+          "end_char": 12
+        },
+        {
+          "text": "property",
+          "start_char": 28,
+          "end_char": 36
+        },
+        {
+          "text": "agent",
+          "start_char": 106,
+          "end_char": 111
+        },
+        {
+          "text": "listings",
+          "start_char": 132,
+          "end_char": 140
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "neighborhood",
+          "start_char": 42,
+          "end_char": 54
+        },
+        {
+          "text": "asking price",
+          "start_char": 70,
+          "end_char": 82
+        },
+        {
+          "text": "square footage",
+          "start_char": 87,
+          "end_char": 101
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_unc_002",
+      "category": "hard_negatives",
+      "domain": "coffee_roastery",
+      "original_candidate_status": "uncertain_needs_human_review",
+      "human_decision": "approved_with_adjudication",
+      "decision_summary": "packages = O",
+      "rationale": "Human adjudication approved Option A: 'packages' in 'packs coffee into packages' is an incidental packaging noun with no attributes, identity, or further relationships, so it remains O.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each roastery packs coffee into packages for multiple grocery stores, and each grocery store orders from multiple roasteries. Every grocery store has a store code and city.",
+      "approved_entity_spans": [
+        {
+          "text": "roastery",
+          "start_char": 5,
+          "end_char": 13
+        },
+        {
+          "text": "grocery stores",
+          "start_char": 54,
+          "end_char": 68
+        },
+        {
+          "text": "grocery store",
+          "start_char": 79,
+          "end_char": 92
+        },
+        {
+          "text": "roasteries",
+          "start_char": 114,
+          "end_char": 124
+        },
+        {
+          "text": "grocery store",
+          "start_char": 132,
+          "end_char": 145
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "store code",
+          "start_char": 152,
+          "end_char": 162
+        },
+        {
+          "text": "city",
+          "start_char": 167,
+          "end_char": 171
+        }
+      ],
+      "explicit_o_decisions": [
+        {
+          "text": "packages",
+          "start_char": 32,
+          "end_char": 40,
+          "approved_label": "O"
+        },
+        {
+          "text": "coffee",
+          "start_char": 20,
+          "end_char": 26,
+          "approved_label": "O"
+        }
+      ],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_unc_003",
+      "category": "role_modifiers",
+      "domain": "hospital_emergency",
+      "original_candidate_status": "uncertain_needs_human_review",
+      "human_decision": "approved_with_adjudication",
+      "decision_summary": "emergency contact = ENTITY",
+      "rationale": "Human adjudication approved Option A: 'emergency contact' owns its own attributes ('contact name', 'contact phone') and explicit cardinality ('at most one'), so it is tagged ENTITY.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each patient registers at most one emergency contact, and each emergency contact stores a contact name and contact phone. Every patient has a chart number.",
+      "approved_entity_spans": [
+        {
+          "text": "patient",
+          "start_char": 5,
+          "end_char": 12
+        },
+        {
+          "text": "emergency contact",
+          "start_char": 35,
+          "end_char": 52
+        },
+        {
+          "text": "emergency contact",
+          "start_char": 63,
+          "end_char": 80
+        },
+        {
+          "text": "patient",
+          "start_char": 128,
+          "end_char": 135
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "contact name",
+          "start_char": 90,
+          "end_char": 102
+        },
+        {
+          "text": "contact phone",
+          "start_char": 107,
+          "end_char": 120
+        },
+        {
+          "text": "chart number",
+          "start_char": 142,
+          "end_char": 154
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_unc_004",
+      "category": "compound_noun_boundaries",
+      "domain": "ecommerce_addresses",
+      "original_candidate_status": "uncertain_needs_human_review",
+      "human_decision": "approved_with_adjudication",
+      "decision_summary": "address = ENTITY; billing and shipping = O",
+      "rationale": "Human adjudication approved Option A: 'address' is the unified ENTITY table while role modifiers 'billing' and 'shipping' remain O so downstream P1.2/P3A.1 role-modifier retention separates the two foreign-key roles without duplicating address tables.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each invoice references one billing address and one shipping address. Every address records a street line, postal code, and country.",
+      "approved_entity_spans": [
+        {
+          "text": "invoice",
+          "start_char": 5,
+          "end_char": 12
+        },
+        {
+          "text": "address",
+          "start_char": 36,
+          "end_char": 43
+        },
+        {
+          "text": "address",
+          "start_char": 61,
+          "end_char": 68
+        },
+        {
+          "text": "address",
+          "start_char": 76,
+          "end_char": 83
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "street line",
+          "start_char": 94,
+          "end_char": 105
+        },
+        {
+          "text": "postal code",
+          "start_char": 107,
+          "end_char": 118
+        },
+        {
+          "text": "country",
+          "start_char": 124,
+          "end_char": 131
+        }
+      ],
+      "explicit_o_decisions": [
+        {
+          "text": "billing",
+          "start_char": 28,
+          "end_char": 35,
+          "approved_label": "O"
+        },
+        {
+          "text": "shipping",
+          "start_char": 52,
+          "end_char": 60,
+          "approved_label": "O"
+        }
+      ],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_unc_005",
+      "category": "noun_verb_homographs",
+      "domain": "legal_claims",
+      "original_candidate_status": "uncertain_needs_human_review",
+      "human_decision": "approved_with_adjudication",
+      "decision_summary": "audit = ENTITY",
+      "rationale": "Human adjudication approved Option A: 'audit' has its own attribute ('audit date') and explicit cardinality ('at most one audit'), so it is tagged ENTITY.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "An examiner audits multiple claims, and each claim can trigger at most one audit with an audit date.",
+      "approved_entity_spans": [
+        {
+          "text": "examiner",
+          "start_char": 3,
+          "end_char": 11
+        },
+        {
+          "text": "claims",
+          "start_char": 28,
+          "end_char": 34
+        },
+        {
+          "text": "claim",
+          "start_char": 45,
+          "end_char": 50
+        },
+        {
+          "text": "audit",
+          "start_char": 75,
+          "end_char": 80
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "audit date",
+          "start_char": 89,
+          "end_char": 99
+        }
+      ],
+      "explicit_o_decisions": [],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    },
+    {
+      "doc_id": "p3a1_ner_unc_006",
+      "category": "narrative_prose",
+      "domain": "university_research_grants",
+      "original_candidate_status": "uncertain_needs_human_review",
+      "human_decision": "approved_with_adjudication",
+      "decision_summary": "agency = ENTITY; sponsoring = O",
+      "rationale": "Human adjudication approved Option A: 'agency' is tagged ENTITY and pre-nominal modifier 'sponsoring' remains O so mentions across sentences unify cleanly onto one 'agency' entity.",
+      "review_date": "2026-12-14",
+      "reviewed_by": "human_reviewer",
+      "raw_text": "Each grant is funded by one sponsoring agency, and each agency awards multiple grants. Every grant has a grant number and total budget.",
+      "approved_entity_spans": [
+        {
+          "text": "grant",
+          "start_char": 5,
+          "end_char": 10
+        },
+        {
+          "text": "agency",
+          "start_char": 39,
+          "end_char": 45
+        },
+        {
+          "text": "agency",
+          "start_char": 56,
+          "end_char": 62
+        },
+        {
+          "text": "grants",
+          "start_char": 79,
+          "end_char": 85
+        },
+        {
+          "text": "grant",
+          "start_char": 93,
+          "end_char": 98
+        }
+      ],
+      "approved_attr_spans": [
+        {
+          "text": "grant number",
+          "start_char": 105,
+          "end_char": 117
+        },
+        {
+          "text": "total budget",
+          "start_char": 122,
+          "end_char": 134
+        }
+      ],
+      "explicit_o_decisions": [
+        {
+          "text": "sponsoring",
+          "start_char": 28,
+          "end_char": 38,
+          "approved_label": "O"
+        }
+      ],
+      "provenance": {
+        "source_type": "p3a_2_human_reviewed_ner_expansion",
+        "origin_candidate_file": "data/annotation/ner_expansion_p3a_1_candidates.jsonl",
+        "annotation_status": "human_reviewed",
+        "annotator": "p3a_1_preparation_script",
+        "reviewed_by": "human_reviewer",
+        "review_date": "2026-12-14",
+        "based_on_benchmark": false
+      }
+    }
+  ]
+}

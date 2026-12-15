@@ -1,0 +1,4187 @@
+{
+  "total_questionable_synthetic_draft_rows": 245,
+  "by_split_and_reason": {
+    "train::bare_plural_or_unquantified_overclaim_as_1:1": 4,
+    "train::bare_plural_or_unquantified_overclaim_as_1:N": 72,
+    "train::bare_plural_or_unquantified_overclaim_as_M:N": 10,
+    "train::bare_plural_or_unquantified_overclaim_as_N:1": 82,
+    "train::one_sided_evidence_overclaim_as_1:1": 2,
+    "train::one_sided_evidence_overclaim_as_1:N": 24,
+    "train::one_sided_evidence_overclaim_as_M:N": 4,
+    "train::one_sided_evidence_overclaim_as_N:1": 25,
+    "validation::bare_plural_or_unquantified_overclaim_as_1:1": 3,
+    "validation::bare_plural_or_unquantified_overclaim_as_1:N": 6,
+    "validation::bare_plural_or_unquantified_overclaim_as_M:N": 2,
+    "validation::bare_plural_or_unquantified_overclaim_as_N:1": 5,
+    "validation::one_sided_evidence_overclaim_as_1:N": 2,
+    "validation::one_sided_evidence_overclaim_as_M:N": 1,
+    "validation::one_sided_evidence_overclaim_as_N:1": 3
+  },
+  "rows": [
+    {
+      "split": "train",
+      "pair_id": "rel_exp_034_s0_ent_1_ent_2",
+      "doc_id": "rel_exp_034",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]security alert[/E1] is triggered by one [E2]firewall rule[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_007_s2_ent_1_ent_6",
+      "doc_id": "rel_exp_007",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "MANY"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_M:N",
+      "marked_text": "Curators tag [E1]tracks[/E1] with [E2]moods[/E2], and a mood can describe many tracks."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_005_s0_ent_1_ent_2",
+      "doc_id": "exp_005",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Technicians[/E1] process [E2]blood samples[/E2] collected from donors at collection centers."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_005_s0_ent_2_ent_3",
+      "doc_id": "exp_005",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Technicians process [E1]blood samples[/E1] collected from [E2]donors[/E2] at collection centers."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_005_s0_ent_2_ent_4",
+      "doc_id": "exp_005",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Technicians process [E1]blood samples[/E1] collected from donors at [E2]collection centers[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_005_s2_ent_5_ent_2",
+      "doc_id": "exp_005",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:1",
+      "marked_text": "[E1]Diagnostic reports[/E1] summarize findings for a [E2]blood sample[/E2] and include a result value and reference range."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_045_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_045",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:1",
+      "marked_text": "Each [E1]guest[/E1] receives one [E2]digital keycard[/E2], and each digital keycard unlocks a single suite."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_045_s1_ent_4_ent_5",
+      "doc_id": "rel_exp_045",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:1",
+      "marked_text": "Each guest receives one [E1]digital keycard[/E1], and each digital keycard unlocks a single [E2]suite[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_031_s1_ent_4_ent_5",
+      "doc_id": "rel_exp_031",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Players unlock [E1]achievements[/E1] through [E2]quests[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_036_s0_ent_1_ent_2",
+      "doc_id": "exp_036",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Underwriters[/E1] evaluate [E2]insured properties[/E2] for property policies."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_036_s0_ent_2_ent_3",
+      "doc_id": "exp_036",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:1",
+      "marked_text": "Underwriters evaluate [E1]insured properties[/E1] for [E2]property policies[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_004_s0_ent_1_ent_3",
+      "doc_id": "exp_004",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Outpatients[/E1] visit clinics for [E2]consultations[/E2] with physicians."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_004_s0_ent_2_ent_3",
+      "doc_id": "exp_004",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "Outpatients visit [E1]clinics[/E1] for [E2]consultations[/E2] with physicians."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_004_s0_ent_3_ent_4",
+      "doc_id": "exp_004",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Outpatients visit clinics for [E1]consultations[/E1] with [E2]physicians[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_004_s1_ent_3_ent_5",
+      "doc_id": "exp_004",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:1",
+      "marked_text": "Each [E1]consultation[/E1] generates a [E2]visit summary[/E2] containing diagnosis notes and blood pressure."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_004_s2_ent_4_ent_6",
+      "doc_id": "exp_004",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Physicians[/E1] order [E2]lab tests[/E2] during consultations, and every lab test has a test code and priority."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_004_s2_ent_6_ent_3",
+      "doc_id": "exp_004",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Physicians order [E1]lab tests[/E1] during [E2]consultations[/E2], and every lab test has a test code and priority."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_026_s0_ent_1_ent_2",
+      "doc_id": "exp_026",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:1",
+      "marked_text": "[E1]Delivery vans[/E1] are assigned to [E2]drivers[/E2] for daily routes."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_026_s0_ent_2_ent_3",
+      "doc_id": "exp_026",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "Delivery vans are assigned to [E1]drivers[/E1] for daily [E2]routes[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_026_s2_ent_4_ent_5",
+      "doc_id": "exp_026",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Service records[/E1] log [E2]inspections[/E2] performed on delivery vans with an inspection date and cost."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_026_s2_ent_5_ent_1",
+      "doc_id": "exp_026",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Service records log [E1]inspections[/E1] performed on [E2]delivery vans[/E2] with an inspection date and cost."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_026_s0_ent_1_ent_2",
+      "doc_id": "rel_exp_026",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]apartment unit[/E1] belongs to one [E2]residential building[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_012_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_012",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "Each [E1]weather station[/E1] logs many [E2]daily forecasts[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_031_s0_ent_1_ent_2",
+      "doc_id": "exp_031",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_M:N",
+      "marked_text": "[E1]Diners[/E1] book [E2]dining tables[/E2] at a restaurant, where each dining table has a table number and seating capacity."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_031_s0_ent_2_ent_3",
+      "doc_id": "exp_031",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Diners book [E1]dining tables[/E1] at a [E2]restaurant[/E2], where each dining table has a table number and seating capacity."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_031_s1_ent_4_ent_5",
+      "doc_id": "exp_031",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Waiters[/E1] take [E2]table orders[/E2] for menu items."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_029_s0_ent_1_ent_2",
+      "doc_id": "exp_029",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Recruiters[/E1] open [E2]job postings[/E2] with a job title and salary band."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_029_s1_ent_3_ent_4",
+      "doc_id": "exp_029",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Candidates[/E1] apply to job postings by submitting [E2]resumes[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_029_s2_ent_5_ent_6",
+      "doc_id": "exp_029",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Hiring managers[/E1] conduct [E2]interviews[/E2] for candidates, recording an interview date and feedback score."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_029_s2_ent_6_ent_3",
+      "doc_id": "exp_029",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Hiring managers conduct [E1]interviews[/E1] for [E2]candidates[/E2], recording an interview date and feedback score."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_001_s0_ent_1_ent_2",
+      "doc_id": "pilot_001",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "A [E1]university[/E1] has many [E2]departments[/E2], and each department has a name and building."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_001_s1_ent_2_ent_3",
+      "doc_id": "pilot_001",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "Each [E1]department[/E1] offers multiple [E2]courses[/E2] with a unique course code, title, and credits."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_001_s2_ent_2_ent_4",
+      "doc_id": "pilot_001",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "A [E1]department[/E1] also has many [E2]students[/E2], where each student has a full name, email, and records a phone number."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_046_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_046",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]booking[/E1] is confirmed by one [E2]travel agent[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_023_s0_ent_2_ent_3",
+      "doc_id": "exp_023",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Maintenance crews withdraw [E1]spare parts[/E1] from [E2]stockrooms[/E2] for repair jobs."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_082_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_082",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]pledge[/E1] belongs to one [E2]fundraising drive[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_021_s0_ent_1_ent_3",
+      "doc_id": "exp_021",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Warehouses[/E1] store pallets inside numbered [E2]storage bins[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_021_s0_ent_2_ent_3",
+      "doc_id": "exp_021",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Warehouses store [E1]pallets[/E1] inside numbered [E2]storage bins[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_021_s2_ent_4_ent_2",
+      "doc_id": "exp_021",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Stock movements[/E1] transfer [E2]pallets[/E2] between storage bins, recording a quantity and movement timestamp."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_070_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_070",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]sculpture[/E1] is displayed in one [E2]gallery wing[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_074_s1_ent_3_ent_2",
+      "doc_id": "rel_exp_074",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]telemetry packet[/E1] is sent by one [E2]satellite[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_078_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_078",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]crane[/E1] is leased to one [E2]building site[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_033_s0_ent_1_ent_2",
+      "doc_id": "exp_033",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Franchise owners[/E1] operate [E2]food trucks[/E2] that rotate across street zones."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_033_s2_ent_4_ent_2",
+      "doc_id": "exp_033",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Daily sales logs[/E1] record total revenue and order count for each [E2]food truck[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_032_s1_ent_4_ent_5",
+      "doc_id": "rel_exp_032",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "A [E1]publisher[/E1] distributes multiple [E2]expansions[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_042_s0_ent_1_ent_2",
+      "doc_id": "rel_exp_042",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]column[/E1] belongs to one [E2]magazine section[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_007_s0_ent_1_ent_2",
+      "doc_id": "exp_007",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Dispatchers[/E1] assign [E2]ambulances[/E2] to emergency calls received from callers."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_007_s0_ent_3_ent_4",
+      "doc_id": "exp_007",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Dispatchers assign ambulances to [E1]emergency calls[/E1] received from [E2]callers[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_007_s2_ent_5_ent_2",
+      "doc_id": "exp_007",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_M:N",
+      "marked_text": "[E1]Paramedics[/E1] staff [E2]ambulances[/E2] and complete incident logs after each trip."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_007_s2_ent_5_ent_6",
+      "doc_id": "exp_007",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Paramedics[/E1] staff ambulances and complete [E2]incident logs[/E2] after each trip."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_040_s0_ent_1_ent_2",
+      "doc_id": "exp_040",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Leagues[/E1] organize [E2]tournaments[/E2] with competing sports teams."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_040_s2_ent_4_ent_5",
+      "doc_id": "exp_040",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Referees[/E1] officiate [E2]matches[/E2] between sports teams, recording a match date and final score."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_027_s0_ent_1_ent_2",
+      "doc_id": "exp_027",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Refrigerated trucks[/E1] carry [E2]vaccine batches[/E2] between regional hubs."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_027_s2_ent_4_ent_1",
+      "doc_id": "exp_027",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Temperature sensors[/E1] inside [E2]refrigerated trucks[/E2] emit sensor readings with a temperature value and recorded time."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_027_s2_ent_4_ent_5",
+      "doc_id": "exp_027",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Temperature sensors[/E1] inside refrigerated trucks emit [E2]sensor readings[/E2] with a temperature value and recorded time."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_066_s1_ent_3_ent_2",
+      "doc_id": "rel_exp_066",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]vaccination record[/E1] belongs to one [E2]pet[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_008_s0_ent_1_ent_2",
+      "doc_id": "exp_008",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Subscribers[/E1] choose [E2]subscription plans[/E2] with a plan tier and monthly fee."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_008_s1_ent_3_ent_4",
+      "doc_id": "exp_008",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "Each [E1]subscription[/E1] generates monthly [E2]shipments[/E2] containing curated items."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_008_s1_ent_4_ent_5",
+      "doc_id": "exp_008",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_M:N",
+      "marked_text": "Each subscription generates monthly [E1]shipments[/E1] containing [E2]curated items[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_016_s0_ent_2_ent_3",
+      "doc_id": "exp_016",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Students reserve [E1]study rooms[/E1] inside [E2]library branches[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_016_s2_ent_4_ent_2",
+      "doc_id": "exp_016",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Reservations[/E1] specify a start time and end time for a [E2]study room[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_032_s0_ent_1_ent_2",
+      "doc_id": "exp_032",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Corporate clients[/E1] book [E2]catering events[/E2] with a catering company."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_032_s0_ent_2_ent_3",
+      "doc_id": "exp_032",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Corporate clients book [E1]catering events[/E1] with a [E2]catering company[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_086_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_086",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]player[/E1] is contracted to one [E2]club[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_022_s0_ent_1_ent_2",
+      "doc_id": "exp_022",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Suppliers[/E1] fulfill [E2]purchase orders[/E2] placed by retail stores."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_022_s0_ent_2_ent_3",
+      "doc_id": "exp_022",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Suppliers fulfill [E1]purchase orders[/E1] placed by [E2]retail stores[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_094_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_094",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]rainfall gauge[/E1] reports to one [E2]regional observatory[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_062_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_062",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]metro car[/E1] belongs to one [E2]train set[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_038_s0_ent_1_ent_2",
+      "doc_id": "exp_038",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Organizers[/E1] host [E2]tech conferences[/E2] across multiple conference tracks."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_038_s0_ent_2_ent_3",
+      "doc_id": "exp_038",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "Organizers host [E1]tech conferences[/E1] across multiple [E2]conference tracks[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_038_s1_ent_4_ent_5",
+      "doc_id": "exp_038",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_M:N",
+      "marked_text": "[E1]Speakers[/E1] present [E2]sessions[/E2] within conference tracks, where each session has a talk title and start time."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_038_s1_ent_5_ent_3",
+      "doc_id": "exp_038",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Speakers present [E1]sessions[/E1] within [E2]conference tracks[/E2], where each session has a talk title and start time."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_020_s0_ent_2_ent_4",
+      "doc_id": "exp_020",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Members book [E1]hot desks[/E1] and meeting rooms across [E2]coworking locations[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_020_s0_ent_3_ent_4",
+      "doc_id": "exp_020",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Members book hot desks and [E1]meeting rooms[/E1] across [E2]coworking locations[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_015_s0_ent_1_ent_3",
+      "doc_id": "exp_015",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Partner libraries[/E1] exchange rare volumes through [E2]interlibrary transfers[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_098_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_098",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]thermostat[/E1] belongs to one [E2]heating zone[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_001_s0_ent_1_ent_2",
+      "doc_id": "exp_001",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Instructors[/E1] publish [E2]online courses[/E2] organized into sequential modules."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_001_s0_ent_2_ent_3",
+      "doc_id": "exp_001",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "Instructors publish [E1]online courses[/E1] organized into sequential [E2]modules[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_001_s2_ent_3_ent_4",
+      "doc_id": "exp_001",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Modules[/E1] contain [E2]video lessons[/E2] that track duration and video URL."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_001_s3_ent_5_ent_6",
+      "doc_id": "exp_001",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Learners[/E1] subscribe to online courses and earn [E2]certificates[/E2] with a unique certificate code."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_001_s3_ent_2_ent_6",
+      "doc_id": "exp_001",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "Learners subscribe to [E1]online courses[/E1] and earn [E2]certificates[/E2] with a unique certificate code."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_044_s0_ent_3_ent_4",
+      "doc_id": "rel_exp_044",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Reporters and photographers cover [E1]stories[/E1] for [E2]editors[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_028_s0_ent_3_ent_4",
+      "doc_id": "rel_exp_028",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Buyers and sellers sign [E1]closing documents[/E1] through [E2]escrow agents[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_039_s0_ent_1_ent_3",
+      "doc_id": "exp_039",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Promoters[/E1] book concert venues for [E2]live concerts[/E2] by bands."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_039_s0_ent_2_ent_3",
+      "doc_id": "exp_039",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "Promoters book [E1]concert venues[/E1] for [E2]live concerts[/E2] by bands."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_002_s0_ent_1_ent_2",
+      "doc_id": "exp_002",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Academic departments[/E1] schedule final [E2]exams[/E2] in campus halls."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_002_s0_ent_2_ent_3",
+      "doc_id": "exp_002",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Academic departments schedule final [E1]exams[/E1] in [E2]campus halls[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_002_s2_ent_4_ent_2",
+      "doc_id": "exp_002",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_M:N",
+      "marked_text": "[E1]Proctors[/E1] supervise [E2]exams[/E2], and each proctor holds a staff ID and phone number."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_002_s3_ent_5_ent_6",
+      "doc_id": "exp_002",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Examinees[/E1] submit [E2]answer sheets[/E2] that are graded with a numeric score."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_018_s0_ent_1_ent_2",
+      "doc_id": "exp_018",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Tour operators[/E1] publish [E2]guided tours[/E2] led by certified guides."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_011_s0_ent_1_ent_2",
+      "doc_id": "exp_011",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Cardholders[/E1] apply for [E2]credit cards[/E2] issued by a bank."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_011_s0_ent_2_ent_3",
+      "doc_id": "exp_011",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Cardholders apply for [E1]credit cards[/E1] issued by a [E2]bank[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_011_s2_ent_1_ent_5",
+      "doc_id": "exp_011",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Cardholders[/E1] make purchases at merchants, generating [E2]monthly statements[/E2] with a statement balance and due date."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_054_s0_ent_1_ent_2",
+      "doc_id": "rel_exp_054",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]wind turbine[/E1] connects to one [E2]regional grid[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_058_s0_ent_1_ent_2",
+      "doc_id": "rel_exp_058",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]data plan[/E1] is assigned to one [E2]subscriber account[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_008_s0_ent_1_ent_2",
+      "doc_id": "pilot_008",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Professors[/E1] lead [E2]research groups[/E2] within a university, and each professor has an employee ID and rank."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_008_s0_ent_2_ent_3",
+      "doc_id": "pilot_008",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Professors lead [E1]research groups[/E1] within a [E2]university[/E2], and each professor has an employee ID and rank."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_008_s1_ent_2_ent_4",
+      "doc_id": "pilot_008",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "A [E1]research group[/E1] can win multiple [E2]grants[/E2], where each grant has a grant number, funding amount, and start date."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_008_s2_ent_5_ent_2",
+      "doc_id": "pilot_008",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Researchers[/E1] in a [E2]research group[/E2] author publications, and each publication has a DOI and title."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_008_s2_ent_5_ent_6",
+      "doc_id": "pilot_008",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_M:N",
+      "marked_text": "[E1]Researchers[/E1] in a research group author [E2]publications[/E2], and each publication has a DOI and title."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_009_s0_ent_1_ent_2",
+      "doc_id": "pilot_009",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Pharmacists[/E1] fulfill [E2]prescriptions[/E2] for patients at a clinic."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_009_s0_ent_1_ent_4",
+      "doc_id": "pilot_009",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Pharmacists[/E1] fulfill prescriptions for patients at a [E2]clinic[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_009_s0_ent_2_ent_3",
+      "doc_id": "pilot_009",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Pharmacists fulfill [E1]prescriptions[/E1] for [E2]patients[/E2] at a clinic."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_009_s2_ent_2_ent_5",
+      "doc_id": "pilot_009",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_M:N",
+      "marked_text": "A [E1]prescription[/E1] lists one or more [E2]medications[/E2], and each medication has a drug code, generic name, and dosage."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_013_s0_ent_1_ent_2",
+      "doc_id": "exp_013",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Investors[/E1] manage [E2]investment portfolios[/E2] containing multiple securities."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_013_s0_ent_2_ent_3",
+      "doc_id": "exp_013",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_M:N",
+      "marked_text": "Investors manage [E1]investment portfolios[/E1] containing multiple [E2]securities[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_013_s2_ent_4_ent_6",
+      "doc_id": "exp_013",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Buy orders[/E1] and sell orders are executed through [E2]brokers[/E2] with a share count, execution price, and commission."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_013_s2_ent_5_ent_6",
+      "doc_id": "exp_013",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Buy orders and [E1]sell orders[/E1] are executed through [E2]brokers[/E2] with a share count, execution price, and commission."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_090_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_090",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]scene[/E1] belongs to one [E2]shooting schedule[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_017_s0_ent_1_ent_2",
+      "doc_id": "exp_017",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_M:N",
+      "marked_text": "[E1]Renters[/E1] book [E2]rental vehicles[/E2] from airport depots, where each rental vehicle has a license plate and mileage."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_017_s0_ent_2_ent_3",
+      "doc_id": "exp_017",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Renters book [E1]rental vehicles[/E1] from [E2]airport depots[/E2], where each rental vehicle has a license plate and mileage."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_008_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_008",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_M:N",
+      "marked_text": "Producers and [E1]sound engineers[/E1] collaborate on many [E2]sessions[/E2], and each session involves multiple producers."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_008_s1_ent_4_ent_5",
+      "doc_id": "rel_exp_008",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Every [E1]user account[/E1] is linked to one [E2]subscription tier[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_007_s0_ent_1_ent_2",
+      "doc_id": "pilot_007",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Airlines[/E1] schedule [E2]flights[/E2] between airports, where each airport has an airport code and city."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_007_s0_ent_2_ent_3",
+      "doc_id": "pilot_007",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_M:N",
+      "marked_text": "Airlines schedule [E1]flights[/E1] between [E2]airports[/E2], where each airport has an airport code and city."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_007_s2_ent_4_ent_5",
+      "doc_id": "pilot_007",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Passengers[/E1] purchase [E2]tickets[/E2] for flights, and each ticket has a seat number, price, and status."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_007_s2_ent_5_ent_2",
+      "doc_id": "pilot_007",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Passengers purchase [E1]tickets[/E1] for [E2]flights[/E2], and each ticket has a seat number, price, and status."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_019_s0_ent_1_ent_2",
+      "doc_id": "exp_019",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Cruise lines[/E1] operate [E2]cruise ships[/E2] with numbered cabins."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_019_s0_ent_2_ent_3",
+      "doc_id": "exp_019",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "Cruise lines operate [E1]cruise ships[/E1] with numbered [E2]cabins[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_019_s1_ent_3_ent_4",
+      "doc_id": "exp_019",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Each [E1]cabin[/E1] belongs to a [E2]cabin deck[/E2] and specifies a cabin number and occupancy limit."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_019_s2_ent_5_ent_3",
+      "doc_id": "exp_019",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_M:N",
+      "marked_text": "[E1]Passengers[/E1] reserve [E2]cabins[/E2] on voyages, where each voyage records a departure port and sail date."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_019_s2_ent_5_ent_6",
+      "doc_id": "exp_019",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_M:N",
+      "marked_text": "[E1]Passengers[/E1] reserve cabins on [E2]voyages[/E2], where each voyage records a departure port and sail date."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_060_s0_ent_1_ent_2",
+      "doc_id": "rel_exp_060",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Subscribers[/E1] place [E2]calls[/E2] through cell towers, and each call uses one cell tower."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_060_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_060",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Subscribers place [E1]calls[/E1] through [E2]cell towers[/E2], and each call uses one cell tower."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_030_s0_ent_1_ent_2",
+      "doc_id": "exp_030",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Managers[/E1] write [E2]performance reviews[/E2] for staff members during review cycles."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_030_s0_ent_2_ent_3",
+      "doc_id": "exp_030",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Managers write [E1]performance reviews[/E1] for [E2]staff members[/E2] during review cycles."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_030_s0_ent_2_ent_4",
+      "doc_id": "exp_030",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Managers write [E1]performance reviews[/E1] for staff members during [E2]review cycles[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_016_s0_ent_1_ent_2",
+      "doc_id": "rel_exp_016",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "ONE"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "[E1]Listeners[/E1] post [E2]comments[/E2] on episodes, and each comment is written by one listener."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_016_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_016",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Listeners post [E1]comments[/E1] on [E2]episodes[/E2], and each comment is written by one listener."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_036_s0_ent_1_ent_3",
+      "doc_id": "rel_exp_036",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Routers[/E1] and switches connect to one [E2]core gateway[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_036_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_036",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Routers and [E1]switches[/E1] connect to one [E2]core gateway[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_036_s1_ent_4_ent_5",
+      "doc_id": "rel_exp_036",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "A [E1]scanner[/E1] logs multiple [E2]vulnerabilities[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_004_s0_ent_1_ent_2",
+      "doc_id": "pilot_004",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "A [E1]bank[/E1] operates multiple [E2]branches[/E2], and each branch has a branch code and city."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_004_s1_ent_3_ent_4",
+      "doc_id": "pilot_004",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Account holders[/E1] open [E2]bank accounts[/E2] at a branch, where each account holder has a full name and tax ID."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_004_s1_ent_4_ent_2",
+      "doc_id": "pilot_004",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Account holders open [E1]bank accounts[/E1] at a [E2]branch[/E2], where each account holder has a full name and tax ID."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_004_s3_ent_4_ent_5",
+      "doc_id": "pilot_004",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "An [E1]account[/E1] can have many [E2]transactions[/E2], and each transaction records an amount, timestamp, and transaction type."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_004_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_004",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "A [E1]city hub[/E1] manages many [E2]charging stations[/E2], and each charging station serves multiple scooters."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_004_s1_ent_4_ent_5",
+      "doc_id": "rel_exp_004",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "A city hub manages many [E1]charging station[/E1]s, and each charging station serves multiple [E2]scooters[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_088_s0_ent_1_ent_3",
+      "doc_id": "rel_exp_088",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Coaches[/E1] and trainers travel with one [E2]squad[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_088_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_088",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Coaches and [E1]trainers[/E1] travel with one [E2]squad[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_052_s0_ent_1_ent_3",
+      "doc_id": "rel_exp_052",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Machinists[/E1] and welders report to one [E2]floor supervisor[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_052_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_052",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Machinists and [E1]welders[/E1] report to one [E2]floor supervisor[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_096_s0_ent_1_ent_3",
+      "doc_id": "rel_exp_096",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Barometers[/E1] and anemometers log readings at one [E2]weather station[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_096_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_096",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Barometers and [E1]anemometers[/E1] log readings at one [E2]weather station[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_020_s0_ent_1_ent_2",
+      "doc_id": "rel_exp_020",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]fitness class[/E1] is scheduled in one [E2]studio room[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_020_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_020",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "A [E1]gym chain[/E1] operates multiple [E2]branches[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_002_s0_ent_1_ent_3",
+      "doc_id": "rel_exp_002",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Drivers[/E1] and passengers submit [E2]support tickets[/E2] through dispatchers."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_002_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_002",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "Drivers and [E1]passengers[/E1] submit [E2]support tickets[/E2] through dispatchers."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_002_s0_ent_3_ent_4",
+      "doc_id": "rel_exp_002",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Drivers and passengers submit [E1]support tickets[/E1] through [E2]dispatchers[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_002_s1_ent_5_ent_1",
+      "doc_id": "rel_exp_002",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "[E1]Fleet managers[/E1] oversee many [E2]drivers[/E2], while each driver belongs to one fleet zone."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_002_s1_ent_1_ent_6",
+      "doc_id": "rel_exp_002",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Fleet managers oversee many [E1]driver[/E1]s, while each driver belongs to one [E2]fleet zone[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_003_s0_ent_1_ent_2",
+      "doc_id": "pilot_003",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Customers[/E1] create [E2]accounts[/E2] with a unique email and shipping address."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_003_s1_ent_1_ent_3",
+      "doc_id": "pilot_003",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "A [E1]customer[/E1] can place many [E2]orders[/E2], where each order records an order date and total amount."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_003_s2_ent_3_ent_4",
+      "doc_id": "pilot_003",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "Each [E1]order[/E1] contains one or more [E2]order items[/E2], and each order item references a product with a quantity and unit price."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_003_s2_ent_4_ent_5",
+      "doc_id": "pilot_003",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Each order contains one or more [E1]order items[/E1], and each order item references a [E2]product[/E2] with a quantity and unit price."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_100_s0_ent_1_ent_3",
+      "doc_id": "rel_exp_100",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Cameras[/E1] and doorbells stream alerts to one [E2]home hub[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_100_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_100",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Cameras and [E1]doorbells[/E1] stream alerts to one [E2]home hub[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_010_s0_ent_1_ent_2",
+      "doc_id": "pilot_010",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Sellers[/E1] register [E2]stores[/E2] on an online marketplace, where each seller has a seller ID and business name."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_010_s0_ent_2_ent_3",
+      "doc_id": "pilot_010",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Sellers register [E1]stores[/E1] on an online [E2]marketplace[/E2], where each seller has a seller ID and business name."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_010_s1_ent_2_ent_4",
+      "doc_id": "pilot_010",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "Each [E1]store[/E1] lists many [E2]products[/E2], and each product has a product title and price."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_010_s2_ent_5_ent_6",
+      "doc_id": "pilot_010",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Buyers[/E1] write [E2]reviews[/E2] for products, where each review includes a rating, comment, and created date."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_010_s2_ent_6_ent_4",
+      "doc_id": "pilot_010",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Buyers write [E1]reviews[/E1] for [E2]products[/E2], where each review includes a rating, comment, and created date."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_038_s0_ent_1_ent_2",
+      "doc_id": "rel_exp_038",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]court hearing[/E1] belongs to one [E2]legal case[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_038_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_038",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Paralegals[/E1] draft [E2]briefs[/E2] for attorneys."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_038_s1_ent_4_ent_5",
+      "doc_id": "rel_exp_038",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Paralegals draft [E1]briefs[/E1] for [E2]attorneys[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_068_s0_ent_1_ent_2",
+      "doc_id": "rel_exp_068",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Pet owners[/E1] book [E2]visits[/E2] with veterinarians, and each visit involves one veterinarian."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_068_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_068",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Pet owners book [E1]visits[/E1] with [E2]veterinarians[/E2], and each visit involves one veterinarian."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_056_s0_ent_1_ent_3",
+      "doc_id": "rel_exp_056",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Generators[/E1] and capacitors feed one [E2]transformer station[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_056_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_056",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Generators and [E1]capacitors[/E1] feed one [E2]transformer station[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_024_s0_ent_1_ent_3",
+      "doc_id": "rel_exp_024",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Runways[/E1] and hangars belong to one [E2]airport[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_024_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_024",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Runways and [E1]hangars[/E1] belong to one [E2]airport[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_024_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_024",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "An [E1]airport[/E1] manages multiple [E2]terminals[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_037_s0_ent_1_ent_2",
+      "doc_id": "exp_037",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Agents[/E1] sell [E2]life policies[/E2] to clients, recording a policy code and face value."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_037_s0_ent_2_ent_3",
+      "doc_id": "exp_037",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Agents sell [E1]life policies[/E1] to [E2]clients[/E2], recording a policy code and face value."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_037_s1_ent_3_ent_4",
+      "doc_id": "exp_037",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Clients[/E1] designate [E2]beneficiaries[/E2] on life policies with a relationship type and payout percentage."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_037_s1_ent_4_ent_2",
+      "doc_id": "exp_037",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Clients designate [E1]beneficiaries[/E1] on [E2]life policies[/E2] with a relationship type and payout percentage."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_028_s0_ent_1_ent_2",
+      "doc_id": "exp_028",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Employees[/E1] belong to [E2]company divisions[/E2] and submit weekly timesheets."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_028_s0_ent_1_ent_3",
+      "doc_id": "exp_028",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Employees[/E1] belong to company divisions and submit [E2]weekly timesheets[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_028_s2_ent_3_ent_4",
+      "doc_id": "exp_028",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Weekly timesheets[/E1] log hours worked and overtime hours, while [E2]payroll runs[/E2] compute net pay."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_064_s0_ent_1_ent_3",
+      "doc_id": "rel_exp_064",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Buses[/E1] and trams depart from one [E2]central depot[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_064_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_064",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Buses and [E1]trams[/E1] depart from one [E2]central depot[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_006_s0_ent_1_ent_2",
+      "doc_id": "pilot_006",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "A [E1]hotel[/E1] manages multiple [E2]room types[/E2], and each room type has a type name, capacity, and nightly rate."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_006_s1_ent_3_ent_2",
+      "doc_id": "pilot_006",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]room[/E1] belongs to one [E2]room type[/E2] and has a unique room number and floor."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_006_s2_ent_4_ent_5",
+      "doc_id": "pilot_006",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Guests[/E1] make [E2]bookings[/E2] for rooms, where each guest provides a passport number and email."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_006_s2_ent_5_ent_3",
+      "doc_id": "pilot_006",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Guests make [E1]bookings[/E1] for [E2]rooms[/E2], where each guest provides a passport number and email."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_076_s0_ent_1_ent_3",
+      "doc_id": "rel_exp_076",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Rockets[/E1] and probes depart from one [E2]launch pad[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_076_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_076",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Rockets and [E1]probes[/E1] depart from one [E2]launch pad[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_024_s0_ent_1_ent_2",
+      "doc_id": "exp_024",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Couriers[/E1] pick up [E2]parcels[/E2] from senders and deliver them to recipients."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_024_s0_ent_2_ent_3",
+      "doc_id": "exp_024",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Couriers pick up [E1]parcels[/E1] from [E2]senders[/E2] and deliver them to recipients."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_024_s0_ent_2_ent_4",
+      "doc_id": "exp_024",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Couriers pick up [E1]parcels[/E1] from senders and deliver them to [E2]recipients[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_035_s0_ent_1_ent_2",
+      "doc_id": "exp_035",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Enrollees[/E1] select [E2]health plans[/E2] offered by insurers, where each health plan defines a deductible and copay."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_035_s0_ent_2_ent_3",
+      "doc_id": "exp_035",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Enrollees select [E1]health plans[/E1] offered by [E2]insurers[/E2], where each health plan defines a deductible and copay."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_035_s1_ent_4_ent_5",
+      "doc_id": "exp_035",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Medical providers[/E1] submit [E2]reimbursement claims[/E2] for enrollees."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_035_s1_ent_5_ent_1",
+      "doc_id": "exp_035",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Medical providers submit [E1]reimbursement claims[/E1] for [E2]enrollees[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_003_s0_ent_1_ent_2",
+      "doc_id": "exp_003",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "A university [E1]housing office[/E1] manages [E2]dormitories[/E2], each identified by a building name and street address."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_003_s1_ent_2_ent_3",
+      "doc_id": "exp_003",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "Every [E1]dormitory[/E1] contains [E2]dorm rooms[/E2] with a room number and monthly rent."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_003_s2_ent_4_ent_5",
+      "doc_id": "exp_003",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Residents[/E1] sign [E2]housing contracts[/E2] for dorm rooms with a move-in date and deposit."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_003_s2_ent_5_ent_3",
+      "doc_id": "exp_003",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Residents sign [E1]housing contracts[/E1] for [E2]dorm rooms[/E2] with a move-in date and deposit."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_040_s0_ent_1_ent_3",
+      "doc_id": "rel_exp_040",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Plaintiffs[/E1] and defendants submit [E2]evidence items[/E2] to one court clerk."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_040_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_040",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "Plaintiffs and [E1]defendants[/E1] submit [E2]evidence items[/E2] to one court clerk."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_040_s0_ent_3_ent_4",
+      "doc_id": "rel_exp_040",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Plaintiffs and defendants submit [E1]evidence items[/E1] to one [E2]court clerk[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_048_s0_ent_1_ent_3",
+      "doc_id": "rel_exp_048",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Concierges[/E1] and bellhops assist guests at one [E2]front desk[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_048_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_048",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Concierges and [E1]bellhops[/E1] assist guests at one [E2]front desk[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_048_s1_ent_4_ent_5",
+      "doc_id": "rel_exp_048",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "A [E1]cruise line[/E1] sails multiple [E2]ships[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_002_s0_ent_1_ent_2",
+      "doc_id": "pilot_002",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "A [E1]hospital[/E1] employs many [E2]doctors[/E2], and each doctor belongs to one medical department."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_002_s0_ent_2_ent_3",
+      "doc_id": "pilot_002",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "A hospital employs many [E1]doctors[/E1], and each doctor belongs to one [E2]medical department[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_002_s3_ent_4_ent_5",
+      "doc_id": "pilot_002",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "A [E1]patient[/E1] can book multiple [E2]appointments[/E2] with doctors, and each appointment has an appointment date and notes."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_002_s3_ent_5_ent_2",
+      "doc_id": "pilot_002",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "A patient can book multiple [E1]appointments[/E1] with [E2]doctors[/E2], and each appointment has an appointment date and notes."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_022_s0_ent_1_ent_2",
+      "doc_id": "rel_exp_022",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]flight[/E1] is assigned to one [E2]departure gate[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_022_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_022",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Passengers[/E1] purchase [E2]boarding passes[/E2] for flights."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_022_s1_ent_4_ent_1",
+      "doc_id": "rel_exp_022",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Passengers purchase [E1]boarding passes[/E1] for [E2]flights[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_080_s0_ent_1_ent_3",
+      "doc_id": "rel_exp_080",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Electricians[/E1] and plumbers work on one [E2]project phase[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_080_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_080",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Electricians and [E1]plumbers[/E1] work on one [E2]project phase[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_014_s0_ent_1_ent_2",
+      "doc_id": "exp_014",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Archivists[/E1] catalog historical [E2]manuscripts[/E2] into digital collections."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_014_s0_ent_2_ent_3",
+      "doc_id": "exp_014",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Archivists catalog historical [E1]manuscripts[/E1] into [E2]digital collections[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_014_s2_ent_4_ent_5",
+      "doc_id": "exp_014",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Researchers[/E1] request [E2]access permits[/E2] for digital collections with a permit number and expiry date."
+    },
+    {
+      "split": "train",
+      "pair_id": "exp_014_s2_ent_5_ent_3",
+      "doc_id": "exp_014",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Researchers request [E1]access permits[/E1] for [E2]digital collections[/E2] with a permit number and expiry date."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_005_s0_ent_1_ent_2",
+      "doc_id": "pilot_005",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "A [E1]library[/E1] tracks [E2]books[/E2] by ISBN, title, and publication year."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_005_s1_ent_2_ent_3",
+      "doc_id": "pilot_005",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "Each [E1]book[/E1] can have multiple physical [E2]book copies[/E2], and every book copy has a unique barcode and shelf location."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_005_s2_ent_4_ent_5",
+      "doc_id": "pilot_005",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Members[/E1] borrow book copies through [E2]loans[/E2], where each member has a membership number and full name."
+    },
+    {
+      "split": "train",
+      "pair_id": "pilot_005_s2_ent_3_ent_5",
+      "doc_id": "pilot_005",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "Members borrow [E1]book copies[/E1] through [E2]loans[/E2], where each member has a membership number and full name."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_072_s0_ent_1_ent_3",
+      "doc_id": "rel_exp_072",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Donors[/E1] and sponsors fund galleries through [E2]endowments[/E2]."
+    },
+    {
+      "split": "train",
+      "pair_id": "rel_exp_072_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_072",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "Donors and [E1]sponsors[/E1] fund galleries through [E2]endowments[/E2]."
+    },
+    {
+      "split": "validation",
+      "pair_id": "rel_exp_079_s0_ent_1_ent_2",
+      "doc_id": "rel_exp_079",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "Every [E1]inspector[/E1] files one [E2]safety signoff[/E2] per site, and each safety signoff belongs to one site."
+    },
+    {
+      "split": "validation",
+      "pair_id": "rel_exp_079_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_079",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Every inspector files one [E1]safety signoff[/E1] per [E2]site[/E2], and each safety signoff belongs to one site."
+    },
+    {
+      "split": "validation",
+      "pair_id": "rel_exp_047_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_047",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "MANY"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_M:N",
+      "marked_text": "[E1]Hotels[/E1] partner with [E2]shuttle services[/E2], and a shuttle service serves multiple hotels."
+    },
+    {
+      "split": "validation",
+      "pair_id": "rel_exp_030_s0_ent_1_ent_2",
+      "doc_id": "rel_exp_030",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "Each [E1]match[/E1] belongs to one [E2]tournament[/E2]."
+    },
+    {
+      "split": "validation",
+      "pair_id": "rel_exp_006_s2_ent_3_ent_5",
+      "doc_id": "rel_exp_006",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_M:N",
+      "marked_text": "[E1]Listeners[/E1] stream [E2]tracks[/E2] through smart speakers."
+    },
+    {
+      "split": "validation",
+      "pair_id": "rel_exp_011_s0_ent_1_ent_3",
+      "doc_id": "rel_exp_011",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "[E1]Irrigation valves[/E1] and moisture probes report to one [E2]field gateway[/E2]."
+    },
+    {
+      "split": "validation",
+      "pair_id": "rel_exp_011_s0_ent_2_ent_3",
+      "doc_id": "rel_exp_011",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Irrigation valves and [E1]moisture probes[/E1] report to one [E2]field gateway[/E2]."
+    },
+    {
+      "split": "validation",
+      "pair_id": "exp_012_s0_ent_1_ent_2",
+      "doc_id": "exp_012",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Borrowers[/E1] submit [E2]loan applications[/E2] to loan officers, providing annual income and employment status."
+    },
+    {
+      "split": "validation",
+      "pair_id": "exp_012_s0_ent_2_ent_3",
+      "doc_id": "exp_012",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Borrowers submit [E1]loan applications[/E1] to [E2]loan officers[/E2], providing annual income and employment status."
+    },
+    {
+      "split": "validation",
+      "pair_id": "exp_012_s2_ent_2_ent_4",
+      "doc_id": "exp_012",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:1",
+      "marked_text": "Approved [E1]loan applications[/E1] become active [E2]loans[/E2] with an interest rate and disbursement date."
+    },
+    {
+      "split": "validation",
+      "pair_id": "exp_025_s0_ent_1_ent_3",
+      "doc_id": "exp_025",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Shipping companies[/E1] load cargo containers onto [E2]cargo vessels[/E2] at seaports."
+    },
+    {
+      "split": "validation",
+      "pair_id": "exp_025_s0_ent_2_ent_3",
+      "doc_id": "exp_025",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Shipping companies load [E1]cargo containers[/E1] onto [E2]cargo vessels[/E2] at seaports."
+    },
+    {
+      "split": "validation",
+      "pair_id": "exp_025_s0_ent_3_ent_4",
+      "doc_id": "exp_025",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "M:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_M:N",
+      "marked_text": "Shipping companies load cargo containers onto [E1]cargo vessels[/E1] at [E2]seaports[/E2]."
+    },
+    {
+      "split": "validation",
+      "pair_id": "exp_025_s2_ent_5_ent_2",
+      "doc_id": "exp_025",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:1",
+      "marked_text": "[E1]Customs declarations[/E1] accompany [E2]cargo containers[/E2] and record a tariff code and declared value."
+    },
+    {
+      "split": "validation",
+      "pair_id": "rel_exp_019_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_019",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Nutritionists[/E1] design [E2]meal plans[/E2] for many members, and a member can follow multiple meal plans."
+    },
+    {
+      "split": "validation",
+      "pair_id": "exp_010_s0_ent_1_ent_2",
+      "doc_id": "exp_010",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Buyers[/E1] submit [E2]return requests[/E2] for delivered orders, stating a return reason."
+    },
+    {
+      "split": "validation",
+      "pair_id": "exp_010_s0_ent_2_ent_3",
+      "doc_id": "exp_010",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_N:1",
+      "marked_text": "Buyers submit [E1]return requests[/E1] for delivered [E2]orders[/E2], stating a return reason."
+    },
+    {
+      "split": "validation",
+      "pair_id": "exp_010_s1_ent_4_ent_2",
+      "doc_id": "exp_010",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "[E1]Warehouse inspectors[/E1] review each [E2]return request[/E2] and inspect returned items."
+    },
+    {
+      "split": "validation",
+      "pair_id": "exp_010_s1_ent_2_ent_5",
+      "doc_id": "exp_010",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:N",
+      "marked_text": "Warehouse inspectors review each [E1]return request[/E1] and inspect [E2]returned items[/E2]."
+    },
+    {
+      "split": "validation",
+      "pair_id": "exp_010_s2_ent_2_ent_6",
+      "doc_id": "exp_010",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:1",
+      "extracted_evidence": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "bare_plural_or_unquantified_overclaim_as_1:1",
+      "marked_text": "Approved [E1]return requests[/E1] trigger [E2]refunds[/E2] with a refund amount and processed date."
+    },
+    {
+      "split": "validation",
+      "pair_id": "rel_exp_001_s1_ent_3_ent_4",
+      "doc_id": "rel_exp_001",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "1:N",
+      "extracted_evidence": [
+        "MANY",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_1:N",
+      "marked_text": "A [E1]passenger[/E1] requests multiple [E2]rides[/E2], and each ride is assigned to one driver."
+    },
+    {
+      "split": "validation",
+      "pair_id": "rel_exp_001_s1_ent_4_ent_1",
+      "doc_id": "rel_exp_001",
+      "source_type": "synthetic_draft",
+      "annotation_status": "draft_unverified",
+      "original_label": "N:1",
+      "extracted_evidence": [
+        "ONE",
+        "UNKNOWN"
+      ],
+      "transformed_targets": null,
+      "conversion_rule": "excluded_evidence_mismatch",
+      "retained": false,
+      "exclusion_reason": "one_sided_evidence_overclaim_as_N:1",
+      "marked_text": "A passenger requests multiple [E1]ride[/E1]s, and each ride is assigned to one [E2]driver[/E2]."
+    }
+  ]
+}

@@ -1,3 +1,29 @@
+[project]
+name = "text-to-erd"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.165.1",
+    "uvicorn==0.55.0",
+    "pydantic==2.14.4",
+    "numpy==2.5.5",
+    "onnxruntime==1.32.0",
+    "spacy==3.8.18",
+    "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+    "transformers==5.26.0",
+    "tokenizers==0.23.3",
+]
+
+[project.optional-dependencies]
+onnx = [
+    "onnx>=1.23.2",
+    "onnxruntime>=1.32.0",
+    "onnxscript>=0.7.2",
+]
+
+[tool.vercel]
+entrypoint = "api.index:app"
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]

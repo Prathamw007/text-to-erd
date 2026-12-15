@@ -1,0 +1,1477 @@
+{
+  "source_datasets": {
+    "ner": "/Users/pratham/Desktop/Projects/text-to-erd/data/processed/semantic_ner_v3",
+    "relation": "/Users/pratham/Desktop/Projects/text-to-erd/data/processed/semantic_relation_v3"
+  },
+  "curated_datasets": {
+    "ner": "/Users/pratham/Desktop/Projects/text-to-erd/data/processed/semantic_ner_v3_curated",
+    "relation": "/Users/pratham/Desktop/Projects/text-to-erd/data/processed/semantic_relation_v3_curated"
+  },
+  "safeguards": {
+    "originals_modified": false,
+    "level2_semantic_labels_silently_modified": false,
+    "level3_ambiguous_items_silently_modified": false,
+    "held_out_test_used_for_training": false,
+    "batch001_leakage_hits": 0
+  },
+  "split_counts": {
+    "ner": {
+      "train": {
+        "original": 77,
+        "curated": 77
+      },
+      "validation": {
+        "original": 15,
+        "curated": 15
+      },
+      "test": {
+        "original": 10,
+        "curated": 9
+      }
+    },
+    "relation": {
+      "train": {
+        "original": 656,
+        "curated": 655
+      },
+      "validation": {
+        "original": 98,
+        "curated": 98
+      },
+      "test": {
+        "original": 43,
+        "curated": 39
+      }
+    }
+  },
+  "level1_mechanical_fixes": [
+    {
+      "doc_id": "sem3_tr_09",
+      "rule": "ner_software_context_offset_bug",
+      "level": "Level 1",
+      "removed_tokens": [
+        {
+          "idx": 7,
+          "span": [
+            30,
+            34
+          ],
+          "text": "task",
+          "old_tag": "B-ENTITY",
+          "new_tag": "O"
+        }
+      ],
+      "added_tokens": [
+        {
+          "idx": 20,
+          "span": [
+            99,
+            103
+          ],
+          "text": "task",
+          "old_tag": "O",
+          "new_tag": "B-ENTITY"
+        }
+      ],
+      "reason": "Deterministic occ=1 -> occ=2 offset fix: 'task' at (30,34) was inside software compound 'internal task tracker' while 'task' at (99,103) in 'Each task' was untagged O."
+    }
+  ],
+  "level1_exclusions_and_quarantine": [
+    {
+      "dataset": "semantic_ner_v3_curated",
+      "split": "test",
+      "record_id": "sem_test_02",
+      "action": "quarantined_to_leakage_file",
+      "level": "Level 1",
+      "reason": "Direct domain ('legal'), entity ('law firm'/'attorney'), and clause ('law firm employs many attorneys', Jaccard=0.5833) overlap with legacy train rel_exp_037."
+    },
+    {
+      "dataset": "semantic_relation_v3_curated",
+      "split": "train",
+      "record_id": "sem3_tr_12_rel_1",
+      "doc_id": "sem3_tr_12",
+      "action": "removed_near_duplicate_from_train_copy",
+      "level": "Level 1",
+      "reason": "Near-duplicate within train of legacy rel_exp_063_s0_ent_1_ent_2 ('Each commuter holds one transit/NFC card, and each card belongs to one commuter', Jaccard=0.643/0.714)."
+    },
+    {
+      "dataset": "semantic_relation_v3_curated",
+      "split": "test",
+      "record_id": "sem_test_02_rel_1",
+      "doc_id": "sem_test_02",
+      "action": "quarantined_to_leakage_file",
+      "level": "Level 1",
+      "reason": "Belongs to leaked test document sem_test_02 (domain/entity/clause overlap with legacy train rel_exp_037, Jaccard=0.5833)."
+    },
+    {
+      "dataset": "semantic_relation_v3_curated",
+      "split": "test",
+      "record_id": "sem_test_02_rel_2",
+      "doc_id": "sem_test_02",
+      "action": "quarantined_to_leakage_file",
+      "level": "Level 1",
+      "reason": "Belongs to leaked test document sem_test_02 (domain/entity/clause overlap with legacy train rel_exp_037, Jaccard=0.5833)."
+    },
+    {
+      "dataset": "semantic_relation_v3_curated",
+      "split": "test",
+      "record_id": "sem_test_02_rel_3",
+      "doc_id": "sem_test_02",
+      "action": "quarantined_to_leakage_file",
+      "level": "Level 1",
+      "reason": "Belongs to leaked test document sem_test_02 (domain/entity/clause overlap with legacy train rel_exp_037, Jaccard=0.5833)."
+    },
+    {
+      "dataset": "semantic_relation_v3_curated",
+      "split": "test",
+      "record_id": "sem_test_02_rel_4",
+      "doc_id": "sem_test_02",
+      "action": "quarantined_to_leakage_file",
+      "level": "Level 1",
+      "reason": "Belongs to leaked test document sem_test_02 (domain/entity/clause overlap with legacy train rel_exp_037, Jaccard=0.5833)."
+    }
+  ],
+  "pre_curation_validation_summary": {
+    "ner_dataset": "/Users/pratham/Desktop/Projects/text-to-erd/data/processed/semantic_ner_v3",
+    "rel_dataset": "/Users/pratham/Desktop/Projects/text-to-erd/data/processed/semantic_relation_v3",
+    "ner_total_docs": 102,
+    "ner_splits": {
+      "train": 77,
+      "validation": 15,
+      "test": 10
+    },
+    "rel_total_pairs": 797,
+    "rel_splits": {
+      "train": 656,
+      "validation": 98,
+      "test": 43
+    },
+    "finding_counts_by_check": {
+      "ner_orphan_software_displayed_attr": 3,
+      "ner_modifier_boundary_inconsistency": 1,
+      "ner_software_context_offset_bug": 1,
+      "rel_policy_P4b_one_sided_1n_missing_inverse": 50,
+      "rel_policy_P2_one_sided_n1": 21,
+      "rel_policy_P4a_bare_plural_1n": 1,
+      "rel_policy_P1_bare_plural_no_quantifier": 5,
+      "rel_policy_P3_maintain_plural_for_multiple": 6,
+      "rel_policy_P5_conditional_single_event": 1,
+      "rel_missing_ner_entity_ref": 1,
+      "rel_contradictory_bidirectional_1n": 1
+    },
+    "finding_counts_by_level": {
+      "Level 3": 3,
+      "Level 2": 86,
+      "Level 1": 2
+    },
+    "leakage_counts_by_check": {
+      "cross_split_sentence_near_duplicate_test_vs_train": 3,
+      "cross_split_sentence_near_duplicate_validation_vs_train": 4,
+      "within_train_near_duplicate_sentence": 3
+    },
+    "batch001_leakage_hits": 0
+  },
+  "post_curation_validation_summary": {
+    "ner_dataset": "/Users/pratham/Desktop/Projects/text-to-erd/data/processed/semantic_ner_v3_curated",
+    "rel_dataset": "/Users/pratham/Desktop/Projects/text-to-erd/data/processed/semantic_relation_v3_curated",
+    "ner_total_docs": 101,
+    "ner_splits": {
+      "train": 77,
+      "validation": 15,
+      "test": 9
+    },
+    "rel_total_pairs": 792,
+    "rel_splits": {
+      "train": 655,
+      "validation": 98,
+      "test": 39
+    },
+    "finding_counts_by_check": {
+      "ner_orphan_software_displayed_attr": 3,
+      "ner_modifier_boundary_inconsistency": 1,
+      "rel_policy_P4b_one_sided_1n_missing_inverse": 48,
+      "rel_policy_P2_one_sided_n1": 21,
+      "rel_policy_P4a_bare_plural_1n": 1,
+      "rel_policy_P1_bare_plural_no_quantifier": 5,
+      "rel_policy_P3_maintain_plural_for_multiple": 5,
+      "rel_policy_P5_conditional_single_event": 1,
+      "rel_contradictory_bidirectional_1n": 1
+    },
+    "finding_counts_by_level": {
+      "Level 3": 3,
+      "Level 2": 83
+    },
+    "leakage_counts_by_check": {
+      "cross_split_sentence_near_duplicate_validation_vs_train": 4,
+      "within_train_near_duplicate_sentence": 2
+    },
+    "batch001_leakage_hits": 0
+  },
+  "approved_decisions_applied": {
+    "relation_records_changed": 81,
+    "relation_marker_boundaries_aligned": 2,
+    "ner_records_changed": 7,
+    "records_skipped_quarantined": 3,
+    "dec06_governance": {
+      "sem_test_02": "quarantined_in_quarantined_test_leakage.jsonl",
+      "frozen_template_similar_test_docs": [
+        "sem_test_04",
+        "sem3_test_09",
+        "sem_test_01",
+        "sem2_test_07",
+        "sem3_test_10"
+      ],
+      "caveat": "Held-out test sentences for these 5 documents remain frozen verbatim to preserve longitudinal benchmark integrity; report template-similarity caveat (Jaccard 0.526-0.643 against training templates) when evaluating."
+    },
+    "dec07_governance": {
+      "decision": "OPTION_C_RETAIN_EXISTING_ATTR",
+      "annotation_principle": "NER ATTR classification identifies genuine domain properties independently of syntactic ownership. Attribute-to-entity ownership is handled downstream by the inference pipeline.",
+      "retained_records": [
+        {
+          "dataset": "semantic_ner_v3_curated",
+          "split": "train",
+          "record_id": "sem_fit_03",
+          "review_id": "SNR-002",
+          "decision_id": "DEC-07",
+          "action": "retained_unchanged_option_c",
+          "retained_attr_spans": [
+            "workout duration",
+            "calorie target"
+          ]
+        },
+        {
+          "dataset": "semantic_ner_v3_curated",
+          "split": "train",
+          "record_id": "sem_med_01",
+          "review_id": "SNR-003",
+          "decision_id": "DEC-07",
+          "action": "retained_unchanged_option_c",
+          "retained_attr_spans": [
+            "video resolution",
+            "bitrate"
+          ]
+        },
+        {
+          "dataset": "semantic_ner_v3_curated",
+          "split": "validation",
+          "record_id": "sem_val_03",
+          "review_id": "SNR-004",
+          "decision_id": "DEC-07",
+          "action": "retained_unchanged_option_c",
+          "retained_attr_spans": [
+            "daily output"
+          ]
+        }
+      ]
+    },
+    "relation_audit_trail": [
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_log_02_rel_1",
+        "review_id": "SRR-001",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_log_02_rel_2",
+        "review_id": "SRR-002",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_log_02_rel_4",
+        "review_id": "SRR-003",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_fit_02_rel_1",
+        "review_id": "SRR-004",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_ins_02_rel_1",
+        "review_id": "SRR-005",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_ins_02_rel_2",
+        "review_id": "SRR-006",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_ins_02_rel_3",
+        "review_id": "SRR-007",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_ret_02_rel_1",
+        "review_id": "SRR-008",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_ret_02_rel_2",
+        "review_id": "SRR-009",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_res_02_rel_1",
+        "review_id": "SRR-010",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_res_02_rel_2",
+        "review_id": "SRR-011",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_res_02_rel_3",
+        "review_id": "SRR-012",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_res_02_rel_4",
+        "review_id": "SRR-013",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_aca_02_rel_1",
+        "review_id": "SRR-014",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_aca_02_rel_2",
+        "review_id": "SRR-015",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_flt_01_rel_1",
+        "review_id": "SRR-017",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_fin_01_rel_1",
+        "review_id": "SRR-018",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_fin_01_rel_2",
+        "review_id": "SRR-019",
+        "decision_id": "DEC-02",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_fin_01_rel_3",
+        "review_id": "SRR-020",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_re_01_rel_5",
+        "review_id": "SRR-021",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem2_tr_03_rel_6",
+        "review_id": "SRR-023",
+        "decision_id": "DEC-02",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem2_tr_04_rel_3",
+        "review_id": "SRR-024",
+        "decision_id": "DEC-02",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem2_tr_04_rel_4",
+        "review_id": "SRR-025",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem2_tr_05_rel_2",
+        "review_id": "SRR-026",
+        "decision_id": "DEC-02",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem2_tr_05_rel_3",
+        "review_id": "SRR-027",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem2_tr_07_rel_2",
+        "review_id": "SRR-028",
+        "decision_id": "DEC-02",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem2_tr_07_rel_3",
+        "review_id": "SRR-029",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem2_tr_10_rel_4",
+        "review_id": "SRR-032",
+        "decision_id": "DEC-02",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_01_rel_2",
+        "review_id": "SRR-033",
+        "decision_id": "DEC-02",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_02_rel_1",
+        "review_id": "SRR-034",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_02_rel_2",
+        "review_id": "SRR-035",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_03_rel_1",
+        "review_id": "SRR-036",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_03_rel_2",
+        "review_id": "SRR-037",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_03_rel_4",
+        "review_id": "SRR-038",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_03_rel_5",
+        "review_id": "SRR-039",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_03_rel_6",
+        "review_id": "SRR-040",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_04_rel_2",
+        "review_id": "SRR-042",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_04_rel_3",
+        "review_id": "SRR-043",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_05_rel_1",
+        "review_id": "SRR-044",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_05_rel_2",
+        "review_id": "SRR-045",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_05_rel_4",
+        "review_id": "SRR-046",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_05_rel_5",
+        "review_id": "SRR-047",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_05_rel_7",
+        "review_id": "SRR-048",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_06_rel_1",
+        "review_id": "SRR-049",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_06_rel_2",
+        "review_id": "SRR-050",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_07_rel_1",
+        "review_id": "SRR-052",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_07_rel_4",
+        "review_id": "SRR-053",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_07_rel_6",
+        "review_id": "SRR-054",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_07_rel_7",
+        "review_id": "SRR-055",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_08_rel_2",
+        "review_id": "SRR-056",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_08_rel_4",
+        "review_id": "SRR-058",
+        "decision_id": "DEC-02",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_09_rel_1",
+        "review_id": "SRR-059",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_09_rel_2",
+        "review_id": "SRR-060",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_09_rel_4",
+        "review_id": "SRR-061",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_09_rel_7",
+        "review_id": "SRR-062",
+        "decision_id": "DEC-02",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_10_rel_1",
+        "review_id": "SRR-063",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_10_rel_2",
+        "review_id": "SRR-064",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_10_rel_3",
+        "review_id": "SRR-065",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_10_rel_5",
+        "review_id": "SRR-066",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_10_rel_6",
+        "review_id": "SRR-067",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_10_rel_7",
+        "review_id": "SRR-068",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_11_rel_1",
+        "review_id": "SRR-069",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem3_tr_12_rel_2",
+        "review_id": "SRR-070",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "validation",
+        "record_id": "sem_val_03_rel_1",
+        "review_id": "SRR-071",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "validation",
+        "record_id": "sem2_val_02_rel_2",
+        "review_id": "SRR-072",
+        "decision_id": "DEC-02",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "validation",
+        "record_id": "sem2_val_02_rel_3",
+        "review_id": "SRR-073",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "validation",
+        "record_id": "sem3_val_02_rel_1",
+        "review_id": "SRR-074",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "validation",
+        "record_id": "sem3_val_02_rel_2",
+        "review_id": "SRR-075",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "validation",
+        "record_id": "sem3_val_02_rel_4",
+        "review_id": "SRR-076",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "validation",
+        "record_id": "sem3_val_02_rel_5",
+        "review_id": "SRR-077",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "validation",
+        "record_id": "sem3_val_02_rel_6",
+        "review_id": "SRR-078",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "test",
+        "record_id": "sem_test_04_rel_1",
+        "review_id": "SRR-082",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "test",
+        "record_id": "sem2_test_06_rel_5",
+        "review_id": "SRR-084",
+        "decision_id": "DEC-02",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "test",
+        "record_id": "sem2_test_07_rel_2",
+        "review_id": "SRR-085",
+        "decision_id": "DEC-02",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "test",
+        "record_id": "sem2_test_07_rel_3",
+        "review_id": "SRR-086",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "test",
+        "record_id": "sem2_test_08_rel_1",
+        "review_id": "SRR-087",
+        "decision_id": "DEC-04",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "test",
+        "record_id": "sem3_test_09_rel_1",
+        "review_id": "SRR-088",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "test",
+        "record_id": "sem3_test_09_rel_2",
+        "review_id": "SRR-089",
+        "decision_id": "DEC-03",
+        "original_annotation": "1:N (id=2)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "test",
+        "record_id": "sem3_test_09_rel_4",
+        "review_id": "SRR-090",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "test",
+        "record_id": "sem3_test_10_rel_3",
+        "review_id": "SRR-091",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "test",
+        "record_id": "sem3_test_10_rel_4",
+        "review_id": "SRR-092",
+        "decision_id": "DEC-01",
+        "original_annotation": "N:1 (id=3)",
+        "new_annotation": "UNKNOWN (id=5)",
+        "text_modified": false
+      }
+    ],
+    "relation_marker_alignment_audit_trail": [
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem_fin_01_rel_1",
+        "decision_id": "DEC-05_MARKER_ALIGN",
+        "old_marked_text": "A [E1]regulator[/E1] audits multiple [E2]financial platforms[/E2].",
+        "new_marked_text": "A [E1]regulator[/E1] audits multiple financial [E2]platforms[/E2].",
+        "old_target_entity_name": "financial_platforms",
+        "new_target_entity_name": "platforms",
+        "retokenized_len": 14
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "split": "train",
+        "record_id": "sem2_tr_09_rel_5",
+        "decision_id": "DEC-08_MARKER_ALIGN",
+        "old_marked_text": "The application should also allow [E1]coordinators[/E1] to manage [E2]campaign listings[/E2].",
+        "new_marked_text": "The application should also allow [E1]coordinators[/E1] to manage [E2]campaign[/E2] listings.",
+        "old_target_entity_name": "campaign_listings",
+        "new_target_entity_name": "campaign",
+        "retokenized_len": 18
+      }
+    ],
+    "ner_audit_trail": [
+      {
+        "dataset": "semantic_ner_v3_curated",
+        "split": "train",
+        "record_id": "sem_log_01",
+        "review_id": "SNR-007",
+        "decision_id": "DEC-09",
+        "summary": "Tag 'delivery status' -> ATTR",
+        "token_diffs": [
+          {
+            "token_idx": 29,
+            "char_span": [
+              148,
+              156
+            ],
+            "token_text": "delivery",
+            "old_tag": "O",
+            "new_tag": "B-ATTR"
+          },
+          {
+            "token_idx": 30,
+            "char_span": [
+              157,
+              163
+            ],
+            "token_text": "status",
+            "old_tag": "O",
+            "new_tag": "I-ATTR"
+          }
+        ]
+      },
+      {
+        "dataset": "semantic_ner_v3_curated",
+        "split": "train",
+        "record_id": "sem_fit_01",
+        "review_id": "SNR-008",
+        "decision_id": "DEC-10",
+        "summary": "Tag 'class schedules' -> ENTITY",
+        "token_diffs": [
+          {
+            "token_idx": 25,
+            "char_span": [
+              150,
+              155
+            ],
+            "token_text": "class",
+            "old_tag": "O",
+            "new_tag": "B-ENTITY"
+          },
+          {
+            "token_idx": 26,
+            "char_span": [
+              156,
+              165
+            ],
+            "token_text": "schedules",
+            "old_tag": "O",
+            "new_tag": "I-ENTITY"
+          }
+        ]
+      },
+      {
+        "dataset": "semantic_ner_v3_curated",
+        "split": "train",
+        "record_id": "sem_ins_01",
+        "review_id": "SNR-009",
+        "decision_id": "DEC-10",
+        "summary": "Tag 'case notes' -> ENTITY",
+        "token_diffs": [
+          {
+            "token_idx": 29,
+            "char_span": [
+              148,
+              152
+            ],
+            "token_text": "case",
+            "old_tag": "O",
+            "new_tag": "B-ENTITY"
+          },
+          {
+            "token_idx": 30,
+            "char_span": [
+              153,
+              158
+            ],
+            "token_text": "notes",
+            "old_tag": "O",
+            "new_tag": "I-ENTITY"
+          }
+        ]
+      },
+      {
+        "dataset": "semantic_ner_v3_curated",
+        "split": "train",
+        "record_id": "sem_ret_01",
+        "review_id": "SNR-010",
+        "decision_id": "DEC-09",
+        "summary": "Tag 'product pricing' -> ATTR",
+        "token_diffs": [
+          {
+            "token_idx": 31,
+            "char_span": [
+              161,
+              168
+            ],
+            "token_text": "product",
+            "old_tag": "O",
+            "new_tag": "B-ATTR"
+          },
+          {
+            "token_idx": 32,
+            "char_span": [
+              169,
+              176
+            ],
+            "token_text": "pricing",
+            "old_tag": "O",
+            "new_tag": "I-ATTR"
+          }
+        ]
+      },
+      {
+        "dataset": "semantic_ner_v3_curated",
+        "split": "train",
+        "record_id": "sem_res_01",
+        "review_id": "SNR-011",
+        "decision_id": "DEC-09",
+        "summary": "Tag 'availability' -> ATTR",
+        "token_diffs": [
+          {
+            "token_idx": 25,
+            "char_span": [
+              138,
+              150
+            ],
+            "token_text": "availability",
+            "old_tag": "O",
+            "new_tag": "B-ATTR"
+          }
+        ]
+      },
+      {
+        "dataset": "semantic_ner_v3_curated",
+        "split": "train",
+        "record_id": "sem_fin_01",
+        "review_id": "SNR-005",
+        "decision_id": "DEC-05",
+        "summary": "Strip modifier 'financial' -> O; retain 'platforms' -> ENTITY",
+        "token_diffs": [
+          {
+            "token_idx": 6,
+            "char_span": [
+              28,
+              37
+            ],
+            "token_text": "financial",
+            "old_tag": "B-ENTITY",
+            "new_tag": "O"
+          },
+          {
+            "token_idx": 7,
+            "char_span": [
+              38,
+              47
+            ],
+            "token_text": "platforms",
+            "old_tag": "I-ENTITY",
+            "new_tag": "B-ENTITY"
+          }
+        ]
+      },
+      {
+        "dataset": "semantic_ner_v3_curated",
+        "split": "train",
+        "record_id": "sem2_tr_09",
+        "review_id": "SNR-006",
+        "decision_id": "DEC-08",
+        "summary": "Tag 'campaign' -> ENTITY and 'listings' -> O in 'campaign listings'",
+        "token_diffs": [
+          {
+            "token_idx": 33,
+            "char_span": [
+              189,
+              197
+            ],
+            "token_text": "campaign",
+            "old_tag": "B-ENTITY",
+            "new_tag": "B-ENTITY"
+          },
+          {
+            "token_idx": 34,
+            "char_span": [
+              198,
+              206
+            ],
+            "token_text": "listings",
+            "old_tag": "I-ENTITY",
+            "new_tag": "O"
+          }
+        ]
+      }
+    ],
+    "skipped_records": [
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "record_id": "sem_test_02_rel_2",
+        "review_id": "SRR-079",
+        "decision_id": "DEC-02",
+        "reason": "Already quarantined in quarantined_test_leakage.jsonl (sem_test_02 per DEC-06)"
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "record_id": "sem_test_02_rel_3",
+        "review_id": "SRR-080",
+        "decision_id": "DEC-03",
+        "reason": "Already quarantined in quarantined_test_leakage.jsonl (sem_test_02 per DEC-06)"
+      },
+      {
+        "dataset": "semantic_relation_v3_curated",
+        "record_id": "sem_test_02_rel_4",
+        "review_id": "SRR-081",
+        "decision_id": "DEC-03",
+        "reason": "Already quarantined in quarantined_test_leakage.jsonl (sem_test_02 per DEC-06)"
+      }
+    ]
+  },
+  "post_approved_decisions_validation_summary": {
+    "ner_dataset": "/Users/pratham/Desktop/Projects/text-to-erd/data/processed/semantic_ner_v3_curated",
+    "rel_dataset": "/Users/pratham/Desktop/Projects/text-to-erd/data/processed/semantic_relation_v3_curated",
+    "ner_total_docs": 101,
+    "ner_splits": {
+      "train": 77,
+      "validation": 15,
+      "test": 9
+    },
+    "rel_total_pairs": 792,
+    "rel_splits": {
+      "train": 655,
+      "validation": 98,
+      "test": 39
+    },
+    "finding_counts_by_check": {
+      "ner_orphan_software_displayed_attr": 3
+    },
+    "finding_counts_by_level": {
+      "Level 3": 3
+    },
+    "leakage_counts_by_check": {
+      "cross_split_sentence_near_duplicate_validation_vs_train": 4,
+      "within_train_near_duplicate_sentence": 2
+    },
+    "batch001_leakage_hits": 0
+  },
+  "post_approved_decisions_remaining_findings": {
+    "ner_findings": [
+      {
+        "dataset": "semantic_ner_v3_curated",
+        "split": "train",
+        "record_id": "sem_fit_03",
+        "check": "ner_orphan_software_displayed_attr",
+        "category": "C_ambiguous_semantic",
+        "level": "Level 3",
+        "severity": "Medium",
+        "detail": "ATTR span(s) ['workout duration', 'calorie target'] appear in software-display clause 'A software dashboard shows workout duration and calorie target' with no owning ENTITY."
+      },
+      {
+        "dataset": "semantic_ner_v3_curated",
+        "split": "train",
+        "record_id": "sem_med_01",
+        "check": "ner_orphan_software_displayed_attr",
+        "category": "C_ambiguous_semantic",
+        "level": "Level 3",
+        "severity": "Medium",
+        "detail": "ATTR span(s) ['video resolution', 'bitrate'] appear in software-display clause 'An app interface displays video resolution and bitrate' with no owning ENTITY."
+      },
+      {
+        "dataset": "semantic_ner_v3_curated",
+        "split": "validation",
+        "record_id": "sem_val_03",
+        "check": "ner_orphan_software_displayed_attr",
+        "category": "C_ambiguous_semantic",
+        "level": "Level 3",
+        "severity": "Medium",
+        "detail": "ATTR span(s) ['daily output'] appear in software-display clause 'An engineering platform shows daily output' with no owning ENTITY."
+      }
+    ],
+    "rel_findings": [],
+    "leakage_findings": [
+      {
+        "check": "cross_split_sentence_near_duplicate_validation_vs_train",
+        "category": "D_leakage_or_duplicate",
+        "level": "Level 2",
+        "severity": "Medium",
+        "eval_split": "validation",
+        "eval_pair_id": "rel_exp_071_s0_ent_1_ent_2",
+        "eval_doc_id": "rel_exp_071",
+        "train_pair_id": "rel_exp_063_s0_ent_1_ent_2",
+        "train_doc_id": "rel_exp_063",
+        "jaccard": 0.6667,
+        "eval_text": "Every [E1]patron[/E1] holds one [E2]membership card[/E2], and each membership card belongs to one patron.",
+        "train_text": "Every [E1]commuter[/E1] holds one [E2]transit card[/E2], and each transit card belongs to one commuter."
+      },
+      {
+        "check": "cross_split_sentence_near_duplicate_validation_vs_train",
+        "category": "D_leakage_or_duplicate",
+        "level": "Level 2",
+        "severity": "Medium",
+        "eval_split": "validation",
+        "eval_pair_id": "rel_exp_006_s1_ent_3_ent_4",
+        "eval_doc_id": "rel_exp_006",
+        "train_pair_id": "sem3_tr_06_rel_5",
+        "train_doc_id": "sem3_tr_06",
+        "jaccard": 0.6923,
+        "eval_text": "[E1]Listeners[/E1] follow many [E2]podcasts[/E2], and each podcast can be followed by many listeners.",
+        "train_text": "[E1]Listeners[/E1] can follow many [E2]albums[/E2], and each album can be followed by many listeners."
+      },
+      {
+        "check": "cross_split_sentence_near_duplicate_validation_vs_train",
+        "category": "D_leakage_or_duplicate",
+        "level": "Level 2",
+        "severity": "Medium",
+        "eval_split": "validation",
+        "eval_pair_id": "rel_exp_065_s1_ent_2_ent_3",
+        "eval_doc_id": "rel_exp_065",
+        "train_pair_id": "rel_exp_037_s1_ent_3_ent_4",
+        "train_doc_id": "rel_exp_037",
+        "jaccard": 0.5385,
+        "eval_text": "Each [E1]pet[/E1] has one [E2]microchip[/E2], and each microchip identifies a single pet.",
+        "train_text": "Each [E1]case file[/E1] has one [E2]docket number[/E2], and each docket number identifies a single case file."
+      },
+      {
+        "check": "cross_split_sentence_near_duplicate_validation_vs_train",
+        "category": "D_leakage_or_duplicate",
+        "level": "Level 2",
+        "severity": "Medium",
+        "eval_split": "validation",
+        "eval_pair_id": "sem3_val_01_rel_3",
+        "eval_doc_id": "sem3_val_01",
+        "train_pair_id": "sem3_tr_06_rel_4",
+        "train_doc_id": "sem3_tr_06",
+        "jaccard": 0.5294,
+        "eval_text": "A [E1]moderator[/E1] leads many [E2]circles[/E2], and each circle is led by one moderator.",
+        "train_text": "Coaches lead bootcamps; a [E1]coach[/E1] leads many [E2]bootcamps[/E2], and each bootcamp is led by one coach."
+      },
+      {
+        "check": "within_train_near_duplicate_sentence",
+        "category": "D_leakage_or_duplicate",
+        "level": "IGNORE_INTENTIONAL_CONTRAST",
+        "severity": "Info",
+        "pair_1": "MRB002-01",
+        "doc_1": "batch002_MRB002-01",
+        "pair_2": "MRB002-02",
+        "doc_2": "batch002_MRB002-02",
+        "jaccard": 0.75,
+        "is_intentional_batch002_contrast": true,
+        "text_1": "[E1]Mentors[/E1] advise [E2]apprentices[/E2], and each apprentice can work with multiple mentors.",
+        "text_2": "Each [E1]mentor[/E1] advises multiple [E2]apprentices[/E2], and each apprentice can work with multiple mentors."
+      },
+      {
+        "check": "within_train_near_duplicate_sentence",
+        "category": "D_leakage_or_duplicate",
+        "level": "IGNORE_INTENTIONAL_CONTRAST",
+        "severity": "Info",
+        "pair_1": "MRB002-15",
+        "doc_1": "batch002_MRB002-15",
+        "pair_2": "MRB002-16",
+        "doc_2": "batch002_MRB002-16",
+        "jaccard": 0.7857,
+        "is_intentional_batch002_contrast": true,
+        "text_1": "[E1]Opticians[/E1] fit [E2]prescription frames[/E2], and each prescription frame can be adjusted by multiple opticians.",
+        "text_2": "Each [E1]optician[/E1] fits multiple [E2]prescription frames[/E2], and each prescription frame can be adjusted by multiple opticians."
+      }
+    ]
+  }
+}

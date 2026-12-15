@@ -25,7 +25,7 @@ frontend/dist/
 *.swp
 *.swo
 
-# Large Model Checkpoints & Tokenizers (back up separately / Git LFS later)
+# Large Model Checkpoints, ONNX Exports & Tokenizers (host separately via Releases / HF Hub)
 models/**/*.safetensors
 models/**/*.bin
 models/**/*.pt
@@ -34,14 +34,23 @@ models/**/*.ckpt
 models/**/*.joblib
 models/**/*.pickle
 models/**/*.pkl
+models/**/*.onnx
+models/**/onnx_metadata.json
+models/onnx_exp_*/
 models/tokenizers/
 
 # External Raw Repositories & Large/Quarantined Third-Party Raw Data
 data/raw/
 data/external_candidates/raw_repos/
+data/external_candidates/tier1_staging/
+data/external_candidates/stage2_curation/
 
 # Temporary Scratch, Bundles & Processed Binary Caches
 scratch/
 *.zip
 *.pickle
 *.pkl
+.vercel
+.env*
+!.env.example
+!frontend/.env.example

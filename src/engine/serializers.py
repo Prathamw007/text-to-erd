@@ -112,4 +112,69 @@ def to_mermaid_erd(schema: dict) -> str:
         else:
             lines.append(f'    {src} }}o--o{{ {tgt} : "{lbl}"')
 
+    # Document unresolved conceptual relationships as non-cardinality Mermaid comments
+    # (Mermaid erDiagram syntax cannot draw an edge without inventing crow's-foot
+    # multiplicity; the frontend SVG overlay renders these as dashed conceptual lines).
+    for urel in schema.get("unresolved_relationships", []):
+        src = table_by_id[urel["source_table_id"]]["name"].upper()
+        tgt = table_by_id[urel["target_table_id"]]["name"].upper()
+        lbl = str(urel.get("label") or "relates to").replace('"', "'")
+        lines.append(f'    %% UNRESOLVED_CONCEPTUAL: {src} -- "{lbl} [UNKNOWN]" -- {tgt}')
+
+    return "\n".join(lines)
+
+
+def to_conceptual_mermaid_erd(schema: dict) -> str:
+    """Serialize RelationalSchema into a conceptual Mermaid erDiagram.
+
+    Shows only domain entities (omitting synthesized SQL junction tables and
+    synthesized foreign-key columns) and renders M:N relationships directly
+    between the two participating entities (`SRC }o--o{ TGT : "<label> (M:N)"`).
+    Unresolved UNKNOWN relationships are documented via comments and rendered
+    as dashed non-cardinality conceptual links by the frontend SVG overlay.
+    """
+    table_by_id = {t["id"]: t for t in schema["tables"]}
+    lines: list[str] = ["erDiagram"]
+
+    for tbl in schema["tables"]:
+        if tbl.get("is_junction"):
+            continue
+        ename = tbl["name"].upper()
+        lines.append(f"    {ename} {{")
+        for col in tbl["columns"]:
+            if col.get("is_foreign_key") and col.get("decision_source") == "rule_synthesized_fk":
+                continue
+            mtype = _mermaid_type(col["data_type"])
+            flags: list[str] = []
+            if col["is_primary_key"]:
+                flags.append("PK")
+            elif col["is_foreign_key"]:
+                flags.append("FK")
+            flag_str = f" {','.join(flags)}" if flags else ""
+            lines.append(f"        {mtype} {col['name']}{flag_str}")
+        lines.append("    }")
+
+    for rc in schema.get("relationship_constraints", []):
+        src = table_by_id[rc["source_table_id"]]["name"].upper()
+        tgt = table_by_id[rc["target_table_id"]]["name"].upper()
+        lbl = rc.get("label", "relates to").replace('"', "'")
+        card = rc["cardinality"]
+
+        if card == "1:1":
+            lines.append(f'    {src} ||--|| {tgt} : "{lbl} (1:1)"')
+        elif card == "1:N":
+            lines.append(f'    {src} ||--o{{ {tgt} : "{lbl} (1:N)"')
+        elif card == "N:1":
+            lines.append(f'    {src} }}o--|| {tgt} : "{lbl} (N:1)"')
+        elif card == "M:N":
+            lines.append(f'    {src} }}o--o{{ {tgt} : "{lbl} (M:N)"')
+        else:
+            lines.append(f'    {src} }}o--o{{ {tgt} : "{lbl}"')
+
+    for urel in schema.get("unresolved_relationships", []):
+        src = table_by_id[urel["source_table_id"]]["name"].upper()
+        tgt = table_by_id[urel["target_table_id"]]["name"].upper()
+        lbl = str(urel.get("label") or "relates to").replace('"', "'")
+        lines.append(f'    %% UNRESOLVED_CONCEPTUAL: {src} -- "{lbl} [UNKNOWN]" -- {tgt}')
+
     return "\n".join(lines)

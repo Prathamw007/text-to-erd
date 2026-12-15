@@ -1,187 +1,156 @@
 # Text-to-ERD
 
-**Text-to-ERD** is a hybrid Natural Language to Relational Schema and Entity-Relationship Diagram (ERD) system. Given a plain-English system description, it extracts domain entities, attributes, and relationships, predicts directional cardinalities, and deterministically generates normalized relational tables, primary/foreign keys, junction tables, executable SQL DDL, and both Conceptual and Physical Mermaid ER diagrams.
+**Turn plain-English system descriptions into normalized database schemas, executable SQL, and ER diagrams.**
 
-- **Live Web App:** [https://text-to-erd-frontend.vercel.app](https://text-to-erd-frontend.vercel.app)
-- **Backend Health Endpoint:** `https://text-to-erd-api.vercel.app/api/health`
-- **License:** [Apache License 2.0](LICENSE)
+Text-to-ERD reads a paragraph describing a domain—like a university, hospital, or e-commerce store—identifies the tables, columns, and relationships between them, and generates clean SQL `CREATE TABLE` statements alongside interactive **Conceptual** and **Physical** ER diagrams.
 
----
-
-## What It Produces
-
-- **Input:** A natural-language system description (10–5,000 characters), e.g.:
-  > *"A University has many Hostel Blocks. A Hostel Block can have many floors. A Floor has many rooms. A room can accommodate a lot of people."*
-- **Output:**
-  - Structured **entities** and **attributes** (with identifier hints and provenance offsets)
-  - Oriented **relationships** with directional multiplicity bounds (`ONE`, `MANY`, `UNKNOWN`) and resolution provenance (`explicit`, `inferred_one_sided_many`, `unresolved_unknown`)
-  - Normalized **relational schema** (tables, surrogate/natural PKs, FKs, M:N junction tables)
-  - Executable **SQL DDL** (`CREATE TABLE`, `PRIMARY KEY`, `FOREIGN KEY`)
-  - **Conceptual ERD** (entity-level relationships + dashed `UNKNOWN` links) and **Physical ERD** (FK columns and junction tables) rendered with Mermaid
-  - Interactive **clarification workflow** (`/api/rebuild-schema`) for genuinely `UNKNOWN` cardinalities
+- **Try the Live App:** [https://text-to-erd-frontend.vercel.app](https://text-to-erd-frontend.vercel.app)
+- **License:** [Apache 2.0](LICENSE)
 
 ---
 
-## Architecture
+## Example: What Goes In, What Comes Out
 
-Text-to-ERD separates learned neural extraction from deterministic relational modeling:
+**Input (plain English):**
+> *"A University has many Hostel Blocks. A Hostel Block can have many floors. A Floor has many rooms. A room can accommodate a lot of people."*
+
+**Output:**
+- **Entities & Relationships:** `university` (1:N) `hostel_block` (1:N) `floor` (1:N) `room` (1:N) `person`
+- **Executable SQL DDL:**
+  ```sql
+  CREATE TABLE university (
+      university_id INT PRIMARY KEY
+  );
+
+  CREATE TABLE hostel_block (
+      hostel_block_id INT PRIMARY KEY,
+      university_id INT NOT NULL,
+      FOREIGN KEY (university_id) REFERENCES university(university_id) ON DELETE RESTRICT
+  );
+  -- ...plus floor, room, and person with foreign keys
+  ```
+- **ER Diagrams:** Switch between a **Conceptual ERD** (clean entities and relationships) and a **Physical ERD** (foreign key columns and many-to-many junction tables).
+
+---
+
+## Key Features
+
+- **Natural Language to SQL & ERD:** Automatically extracts entities, attributes, primary keys, foreign keys, and many-to-many junction tables.
+- **Cross-Sentence Understanding:** Combines clues across multiple sentences.
+  - *"A student enrolls in many courses."* → infers **1:N** (`course` references `student`).
+  - Add *"A course can have many students."* → automatically upgrades to **M:N** and generates a `student_course` junction table.
+- **Honest About Ambiguity:** When the text doesn't give enough information to know a cardinality (e.g., *"A library manages books and members"*), Text-to-ERD **does not guess a fake foreign key**. Instead, it draws a dashed `UNKNOWN` link in the diagram and lets you pick `1:1`, `1:N`, `N:1`, or `M:N` with one click to rebuild the schema instantly.
+- **Fast, Lightweight Production Runtime:** Trained with PyTorch, but deployed on **ONNX Runtime** with zero PyTorch dependency in production.
+
+---
+
+## How It Works
+
+Instead of asking a large LLM to guess a whole schema in one shot, Text-to-ERD uses two small, specialized DistilBERT models paired with a deterministic database schema engine:
 
 ```mermaid
 flowchart LR
-    A["Plain-English Description"] --> B["spaCy Sentence & Clause Splitting"]
-    B --> C["Model 1: DistilBERT NER (ONNX)<br/>ENTITY & ATTR BIO Spans"]
-    C --> D["Probability-Gated Rules (R1/R2b/R3)<br/>& Semantic Refinement"]
-    D --> E["Entity Normalization,<br/>Lightweight Coreference &<br/>Predicate Orientation"]
-    E --> F["Model 2: Factored DistilBERT (ONNX)<br/>exist, dir_12 (E1->E2), dir_21 (E2->E1)"]
-    F --> G["Cross-Sentence Directional<br/>Lattice & Cardinality Policy<br/>(closed_world_many / strict)"]
-    G --> H["Deterministic Schema Engine<br/>PKs, FKs, Junction Tables"]
-    H --> I["SQL DDL + Conceptual &<br/>Physical Mermaid ERDs"]
+    A["Plain-English Text"] --> B["1. Find Entities & Attributes<br/>(DistilBERT NER)"]
+    B --> C["2. Clean Names & Pronouns<br/>(spaCy + Semantic Rules)"]
+    C --> D["3. Predict Relationships &<br/>Directional Cardinality<br/>(Factored DistilBERT)"]
+    D --> E["4. Combine Clues Across<br/>Sentences (Lattice)"]
+    E --> F["5. Generate Normalized Schema,<br/>SQL DDL & Mermaid ERDs"]
 ```
 
-### Pipeline Stages (Verified in Current Code)
-
-1. **Preprocessing & Tokenization** (`src/inference/pipeline.py`, `src/inference/spacy_utils.py`): Sentence splitting, semicolon/comma clause segmentation, and spaCy dependency parsing (`en_core_web_sm`).
-2. **Model 1 — Entity & Attribute Extraction** (`models/onnx/ner_p3a2`): Fine-tuned `distilbert-base-uncased` 5-class BIO token classifier (`O`, `B-ENTITY`, `I-ENTITY`, `B-ATTR`, `I-ATTR`) running on ONNX Runtime.
-3. **Probability-Gated NER Rules & Semantic Refinement** (`src/inference/semantic_refiner.py`): Combines spaCy syntax with Model 1 probabilities (R1 coordinated plural objects, R2b BIO-split subject rescue, R3 possessive singular attribute rescue) and filters software/system meta-context nouns.
-4. **Normalization, Coreference & Predicate Orientation** (`src/engine/schema_generator.py`, `src/inference/coreference.py`, `src/inference/predicate_orientation.py`): Lemmatized singular table names, intra-sentence-precedence lightweight coreference, and active/passive source→target predicate orientation.
-5. **Model 2 — Factored Relationship & Directional Cardinality** (`src/ml/relation_transformer/factored_model.py`, `models/onnx/relation_factored_stage2`): Shared DistilBERT encoder with `[CLS] ⊕ mean([E1]) ⊕ mean([E2])` entity-aware pooling and three independent heads:
-   - `exist`: `NO` / `YES`
-   - `dir_12` (E1→E2): `ONE` / `MANY` / `UNKNOWN`
-   - `dir_21` (E2→E1): `ONE` / `MANY` / `UNKNOWN`
-6. **Directional Lattice Aggregation & Cardinality Policy** (`src/engine/directional_lattice.py`): Aggregates observations across clauses and sentences per canonical entity pair and predicate cluster. Supports two policies:
-   - `closed_world_many` *(product default)*: Maps `MANY + UNKNOWN → 1:N` and `UNKNOWN + MANY → N:1` after cross-sentence aggregation while keeping `ONE + UNKNOWN`, `UNKNOWN + UNKNOWN`, and `CONFLICT` as `UNKNOWN`, and preserving explicit cross-sentence `MANY + MANY → M:N`.
-   - `strict` *(comparison baseline)*: Requires explicit bounds in both directions before emitting a concrete cardinality.
-7. **Deterministic Schema Engine & Serializers** (`src/engine/schema_generator.py`, `src/engine/serializers.py`): Synthesizes PKs, FKs, and M:N junction tables, preserves `UNKNOWN` relationships conceptually without inventing FKs, and emits SQL DDL + Conceptual/Physical Mermaid ERDs.
+1. **Entity & Attribute Extraction (Model 1):** A fine-tuned DistilBERT token classifier identifies which phrases are database tables (`ENTITY`) vs columns (`ATTR`), while filtering out filler words like *"the system"* or *"the platform"*.
+2. **Linguistic Cleanup:** spaCy normalizes plural names (`people` → `person`, `hostel blocks` → `hostel_block`), resolves simple cross-sentence pronouns (`it`, `its`, `each`), and keeps relationship labels readable even in passive voice.
+3. **Relationship & Cardinality Prediction (Model 2):** For each candidate entity pair, a second fine-tuned DistilBERT model makes three separate predictions:
+   - Does a relationship exist? (`YES` / `NO`)
+   - How many of B can relate to one A? (`ONE` / `MANY` / `UNKNOWN`)
+   - How many of A can relate to one B? (`ONE` / `MANY` / `UNKNOWN`)
+4. **Cross-Sentence Aggregation & Schema Generation:** Clues from every sentence are merged before deciding final cardinalities (`1:1`, `1:N`, `N:1`, `M:N`, or `UNKNOWN`). The deterministic schema engine then builds normalized tables, keys, SQL DDL, and Mermaid diagrams.
 
 ---
 
-## Technology Stack
+## Tech Stack
 
-- **Backend & Inference:** Python 3.12+, FastAPI, Uvicorn, Pydantic v2, ONNX Runtime (`onnxruntime`), Hugging Face `transformers` & `tokenizers`, NumPy, spaCy (`en_core_web_sm`)
-- **Model Training:** PyTorch (training & ONNX export only — production inference runs torch-free on ONNX Runtime)
-- **Models:** Fine-tuned `distilbert-base-uncased` (NER token classification + Factored 3-head relation classification)
-- **Frontend:** React 19, Vite 6, Tailwind CSS 4, Mermaid 11
-- **Deployment & Abuse Protection:** Vercel (separate frontend BFF + Python backend projects), Upstash Redis (sliding-window rate limits + atomic daily/monthly CPU budgets), Cloudflare Turnstile
-
----
-
-## Machine Learning Methodology
-
-- **Dataset Curation & Auditing:** Combined curated domain descriptions with human-reviewed annotation batches (`data/annotation/`) and license-verified external academic corpora, audited for BIO offset validity, cardinality policy consistency, deduplication, and train/validation/test leakage.
-- **Contrastive Supervision:** Targeted contrastive pairs were constructed to teach Model 2 the distinction between one-sided multiplicity (`UNKNOWN` under strict annotation) and explicitly established two-sided multiplicity (`M:N`).
-- **Separate Training (PyTorch):** Model 1 (NER) and Model 2 (Factored Relation) are trained independently in PyTorch with seed selection on validation F1/macro-F1.
-- **ONNX Export & Parity Validation:** Trained PyTorch checkpoints are exported to opset-17 ONNX models (`scripts/export_ner_p3a2_onnx.py`, `scripts/export_factored_relation_onnx.py`) and verified against PyTorch for 100% token/span and 3-head decoded label parity. Production inference imports zero PyTorch modules.
+| Layer | Technologies |
+|---|---|
+| **Frontend** | React 19, Vite 6, Tailwind CSS 4, Mermaid 11 |
+| **Backend API** | Python 3.12+, FastAPI, Uvicorn, Pydantic v2 |
+| **NLP & ML Inference** | ONNX Runtime, Hugging Face `transformers` / `tokenizers`, spaCy (`en_core_web_sm`), NumPy |
+| **Model Training** | PyTorch, DistilBERT (`distilbert-base-uncased`) |
+| **Hosting & Protection** | Vercel (separate Frontend BFF + Python API), Upstash Redis (rate limits & CPU budgets), Cloudflare Turnstile |
 
 ---
 
-## Frozen Benchmark Results (`Bench-Gen v1`)
+## Benchmark Summary
 
-Evaluated locally on the internal frozen 48-example generalization benchmark (`data/benchmarks/bench_gen_v1.json`) using the production ONNX models (`models/onnx/ner_p3a2` + `models/onnx/relation_factored_stage2`).
+We evaluate Text-to-ERD on an internal frozen benchmark of **48 multi-domain descriptions** (`data/benchmarks/bench_gen_v1.json`) covering varied cardinalities, passive voice, cross-sentence evidence, paraphrases, and genuinely unspecified relationships.
 
-> **Note:** `Bench-Gen v1` is an internal frozen evaluation benchmark authored under the `strict` cardinality policy. These numbers measure controlled progress on our benchmark suite and are not a claim of universal accuracy on arbitrary real-world text.
+> *Note: This is an internal benchmark used to track progress across model iterations, not a claim of universal accuracy on arbitrary text.*
 
-| Configuration | Policy | Exact E2E Structural Pass | Entity F1 | Attr F1 (name) | Rel Pair F1 | Card Acc | Card Macro-F1 | False M:N | FK F1 | Junction F1 |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Production ONNX Champion** (`ner_p3a2` + `relation_factored_stage2`) | `strict` | **40 / 48 (83.33%)** | **0.8681** | **0.8814** | **0.8667** | **98.72%** | **0.9802** | **0** | **0.9515** | **0.9333** |
-| **Production ONNX Champion** (`ner_p3a2` + `relation_factored_stage2`) | `closed_world_many` | **39 / 48 (81.25%)** | **0.8681** | **0.8814** | **0.8667** | **97.44%** | **0.9713** | **0** | **0.8991** | **0.9333** |
+| Evaluation Mode | Exact End-to-End Schema Match | Entity F1 | Attribute F1 | Relationship Pair F1 | Cardinality Accuracy | False M:N Rate |
+|---|---:|---:|---:|---:|---:|---:|
+| **Strict Policy** *(benchmark ground truth)* | **40 / 48 (83.33%)** | 0.8681 | 0.8814 | 0.8667 | **98.72%** | **0%** |
+| **Product Default** *(one-sided MANY → 1:N)* | **39 / 48 (81.25%)** | 0.8681 | 0.8814 | 0.8667 | **97.44%** | **0%** |
 
-*(Under `closed_world_many`, the 1-example E2E difference vs `strict` is `BG-22`, where one-sided `"Each beekeeper inspects multiple hives"` intentionally resolves to `1:N` instead of `UNKNOWN`.)*
-
----
-
-## Screenshots
-
-Application screenshots can be placed in `docs/screenshots/` once captured from the live UI.
+Both ONNX production models achieve **100% prediction parity** with their PyTorch checkpoints (`72/72` documents for NER; `119/119` pairs for relation classification).
 
 ---
 
-## Installation & Local Setup
+## Quickstart (Run Locally)
 
 ### Prerequisites
-- Python `>= 3.12`
-- Node.js `>= 20` and `npm`
+- Python **3.12+**
+- Node.js **20+** and `npm`
 
-### 1. Backend Setup
+### 1. Install Backend Dependencies
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-
-# Production ONNX-only runtime dependencies (no PyTorch required)
 pip install -r requirements-onnx.txt
-
-# Install spaCy English pipeline (if not already installed via pyproject.toml)
 python -m spacy download en_core_web_sm
 ```
 
-*(For model training or ONNX export, install PyTorch and `pip install -e ".[onnx]"` in your local dev environment.)*
-
-### 2. Frontend Setup
+### 2. Install Frontend Dependencies
 ```bash
 npm --prefix frontend install
 ```
 
-### 3. Environment Variables
-Copy the provided templates and fill in local values as needed:
+### 3. Configure Environment Variables (Optional for Local Dev)
 ```bash
 cp .env.example .env.local
 cp frontend/.env.example frontend/.env.local
 ```
 
-### 4. Obtain Production ONNX Models
-Place the two required ONNX model directories locally (see [Model Acquisition](#model-acquisition) below):
-- `models/onnx/ner_p3a2/`
-- `models/onnx/relation_factored_stage2/`
+### 4. Add the Two Production ONNX Models
+Large model weights (`~254 MB` each) are **not stored in Git**. To run inference locally, place these two directories in the repo:
+- `models/onnx/ner_p3a2/` (`model.onnx`, `config.json`, `tokenizer.json`, `tokenizer_config.json`)
+- `models/onnx/relation_factored_stage2/` (`model.onnx`, `config.json`, `factored_config.json`, `tokenizer.json`, `tokenizer_config.json`)
 
-### 5. Run Locally
-Start the FastAPI backend (ONNX + Factored + `closed_world_many`):
+> **Note on Model Hosting:** Public download archives (GitHub Releases / Hugging Face Hub) are not yet published. If you have trained local PyTorch checkpoints, you can export both ONNX models directly with:
+> ```bash
+> PYTHONPATH=. .venv/bin/python scripts/export_ner_p3a2_onnx.py
+> PYTHONPATH=. .venv/bin/python scripts/export_factored_relation_onnx.py
+> ```
+
+### 5. Start the App
+In terminal 1 (FastAPI backend):
 ```bash
 TEXT_TO_ERD_INFERENCE_BACKEND=onnx \
 TEXT_TO_ERD_REL_ARCH=factored \
 .venv/bin/uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-Start the Vite frontend in a second terminal:
+In terminal 2 (React + Vite frontend):
 ```bash
 npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Open `http://127.0.0.1:5173`. Verify backend health at `http://127.0.0.1:8000/api/health`.
+Open **http://127.0.0.1:5173** in your browser. You can check the active models and health at **http://127.0.0.1:8000/api/health**.
 
 ---
 
-## Model Acquisition
-
-Model weights (`~254 MB` per ONNX model) are **not committed to Git**. Production inference requires these two directories:
-
-- `models/onnx/ner_p3a2/` (`model.onnx`, `config.json`, `tokenizer.json`, `tokenizer_config.json`)
-- `models/onnx/relation_factored_stage2/` (`model.onnx`, `config.json`, `factored_config.json`, `tokenizer.json`, `tokenizer_config.json`)
-
-**Current status:** External release hosting (GitHub Releases / Hugging Face Hub) has not yet been published. Until versioned model archives are published, the ONNX artifacts must be obtained separately or exported locally from trained checkpoints using:
+## Running Tests & Training Scripts
 
 ```bash
-PYTHONPATH=. .venv/bin/python scripts/export_ner_p3a2_onnx.py
-PYTHONPATH=. .venv/bin/python scripts/export_factored_relation_onnx.py
-```
-
----
-
-## Training, Export, Evaluation & Tests
-
-All scripts are run from the repository root with `PYTHONPATH=.`:
-
-```bash
-# Train Model 1 (NER) & Model 2 (Factored Relation) — requires PyTorch
-PYTHONPATH=. .venv/bin/python scripts/train_and_eval_stage2_models.py
-PYTHONPATH=. .venv/bin/python scripts/train_factored_relation.py
-
-# Export trained PyTorch checkpoints to ONNX
-PYTHONPATH=. .venv/bin/python scripts/export_ner_p3a2_onnx.py
-PYTHONPATH=. .venv/bin/python scripts/export_factored_relation_onnx.py
-
-# Run frozen Bench-Gen v1 evaluation
-PYTHONPATH=. .venv/bin/python scripts/evaluate_bench_gen_v1_p2_3.py
-
-# Run backend ONNX, parity, cardinality policy, and deterministic tests
+# Backend ONNX, parity, cardinality policy, and schema engine tests
 PYTHONPATH=. .venv/bin/pytest -q \
   tests/test_ner_probability_gated_rules.py \
   tests/test_factored_onnx_runtime.py \
@@ -194,51 +163,52 @@ PYTHONPATH=. .venv/bin/pytest -q \
   tests/test_entity_normalization.py \
   tests/test_lightweight_coreference.py
 
-# Run frontend BFF security & CPU-budget tests
+# Frontend BFF security, rate-limit, and CPU-budget tests
 node --test frontend/api/_tests/protection.test.mjs
 
-# Build frontend production bundle
+# Production frontend build
 npm --prefix frontend run build
 ```
 
+Training & benchmark scripts (require PyTorch):
+- Train Model 1 (NER) & Stage 2 ablation: `scripts/train_and_eval_stage2_models.py`
+- Train Model 2 (Factored Relation): `scripts/train_factored_relation.py`
+- Evaluate on frozen `Bench-Gen v1`: `scripts/evaluate_bench_gen_v1_p2_3.py`
+
 ---
 
-## Deployment Overview (Vercel)
+## Deployment Architecture (Vercel)
 
-Text-to-ERD deploys as two separate Vercel projects:
+Text-to-ERD runs as two Vercel projects so the public website never exposes the ML API directly:
 
-1. **Backend (`api/index.py`, root `vercel.json`):** FastAPI + ONNX Runtime (`706 MB` bundle under Vercel Large Functions beta). Requires:
-   - `TEXT_TO_ERD_INFERENCE_BACKEND` (`onnx`)
-   - `TEXT_TO_ERD_REL_ARCH` (`factored`)
-   - `TEXT_TO_ERD_INTERNAL_SECRET` (shared secret validated via constant-time comparison)
-   - `TEXT_TO_ERD_CORS_ORIGINS` (allowed frontend origin)
-   - `VERCEL_SUPPORT_LARGE_FUNCTIONS` (`1`)
-   - Optional: `TEXT_TO_ERD_CARDINALITY_POLICY` (`closed_world_many` default, or `strict`), `TEXT_TO_ERD_NER_MODEL` (`p3a2` default)
-2. **Frontend + BFF Proxy (`frontend/`, `frontend/vercel.json`):** React/Vite SPA plus Vercel serverless routes (`frontend/api/generate-erd.js`, `frontend/api/rebuild-schema.js`) enforcing Cloudflare Turnstile, Upstash Redis sliding-window rate limits, atomic daily (`420,000 ms`) and effective monthly (`12,420,000 ms`) CPU budgets, and 64 KB body limits. Requires:
-   - `INTERNAL_API_BASE_URL`
-   - `TEXT_TO_ERD_INTERNAL_SECRET`
-   - `UPSTASH_REDIS_REST_URL`
-   - `UPSTASH_REDIS_REST_TOKEN`
-   - `TURNSTILE_SECRET_KEY`
-   - `TURNSTILE_ALLOWED_HOSTNAMES`
-   - `VITE_TURNSTILE_SITE_KEY` *(public)*
+1. **Frontend + BFF Proxy (`frontend/`):** Serves the React app and proxies `/api/generate-erd` and `/api/rebuild-schema` through Vercel serverless functions. Enforces Cloudflare Turnstile, Upstash Redis rate limits, daily (`7 min`) and monthly (`207 min` effective) CPU budgets, and `64 KB` payload limits.
+   - Required env vars: `INTERNAL_API_BASE_URL`, `TEXT_TO_ERD_INTERNAL_SECRET`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `TURNSTILE_SECRET_KEY`, `TURNSTILE_ALLOWED_HOSTNAMES`, `VITE_TURNSTILE_SITE_KEY` *(public)*.
+2. **Backend API (`api/index.py`):** Runs FastAPI + ONNX Runtime (`~706 MB` bundle under Vercel Large Functions beta). Rejects requests without a matching `X-Internal-API-Secret` header before loading models.
+   - Required env vars: `TEXT_TO_ERD_INFERENCE_BACKEND` (`onnx`), `TEXT_TO_ERD_REL_ARCH` (`factored`), `TEXT_TO_ERD_INTERNAL_SECRET`, `TEXT_TO_ERD_CORS_ORIGINS`, `VERCEL_SUPPORT_LARGE_FUNCTIONS` (`1`).
+
+See `.env.example` and `frontend/.env.example` for safe placeholder templates.
+
+---
+
+## Screenshots
+
+UI screenshots can be added to `docs/screenshots/`.
 
 ---
 
 ## Dataset Attribution
 
-Research and evaluation datasets referenced in this repository include open-licensed academic corpora:
+Evaluation and curated training workflows reference open-licensed academic corpora:
 - **ER2Text** (`AndreaAvignone/ER2Text`) — Apache License 2.0
-- **Mendeley User Stories → Domain Models** — Creative Commons Attribution 4.0 International (CC-BY-4.0)
-- **RE'24 Benchmark** (Maxim Bragilovski, Ashley T. van Can, Fabiano Dalpiaz, Arnon Sturm, Zenodo `10.5281/zenodo.12740518`) — CC-BY-4.0
+- **Mendeley User Stories → Domain Models** — CC-BY-4.0
+- **RE'24 Domain Modeling Benchmark** (Bragilovski, van Can, Dalpiaz, Sturm — Zenodo `10.5281/zenodo.12740518`) — CC-BY-4.0
 - **Text2UML Golden UML Dataset** (Zenodo `10.5281/zenodo.19599470`) — CC-BY-4.0
 - **LaserOverrider/text2uml** (Hugging Face) — Apache License 2.0
 
 ---
 
-## Current Limitations & Planned Work
+## Current Limitations & Planned Improvements
 
-- **Binary relationships only:** N-ary (ternary+) associations and UML inheritance/generalization hierarchies are not modeled in the relational schema engine.
-- **Temporal-clause candidate pairs:** Certain complex temporal clauses (e.g., `BG-37` in `Bench-Gen v1`) can still emit spurious candidate pairs; a general syntactic guard is planned as a follow-up.
-- **Model artifact hosting:** Public one-command download links for the two ONNX model directories (GitHub Releases / Hugging Face Hub) are planned next.
-- **Self-referential and synonym-split entities:** Multi-synonym references to the same entity across paragraphs (e.g., `collector` vs `buyer`) can occasionally split into separate tables.
+- **Binary relationships only:** Ternary (3-way) relationships and UML inheritance hierarchies are not yet supported.
+- **Public model download links:** Hosting the two production ONNX models on GitHub Releases or Hugging Face Hub for one-command setup is planned next.
+- **Complex wording edge cases:** Multi-synonym references to the same entity across paragraphs (e.g., calling the same role *"collector"* and *"buyer"*) or complex temporal clauses can occasionally produce extra tables or candidate pairs.

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test api/_tests/protection.test.mjs src/utils/unknownClarification.test.mjs"
   },
   "dependencies": {
     "@upstash/ratelimit": "^2.2.4",
